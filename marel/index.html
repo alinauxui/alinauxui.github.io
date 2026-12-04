@@ -9,7 +9,7 @@
 <meta property="og:title" content="Alina Rysmendieva — Marel LLC için web tasarımcı">
 <meta property="og:image" content="https://alinauxui.github.io/assets/hero_portrait.png">
 <script>
-(function(){var l='tr';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ru'||q==='tr'){l=q}else{var s=localStorage.getItem('marel-lang');if(s==='ru'||s==='tr')l=s}}catch(e){}document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l})();
+(function(){var l='tr';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ru'||q==='tr'){l=q}else{var s=localStorage.getItem('alina-lang');if(s==='ru'||s==='tr')l=s}}catch(e){}document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,7 +98,7 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 <p class="lead tr" style="margin-top:28px">Ben Alina Rysmendieva, Bişkek'te UX/UI ve web tasarımcıyım; mimarlık eğitimi aldım. İlanınızla ilgili her şeyi bu sayfada topladım: Marel web sitesi konsepti, yaptığım siteler ve sizin sitenizi nasıl hayata geçireceğim.</p>
 <p class="lead ru" style="margin-top:28px">Я Алина Рысмендиева, UX/UI и веб-дизайнер из Бишкека, по образованию архитектор. Собрала на этой странице всё, что относится к вашей вакансии: концепт сайта Marel, мои сайты и то, как я бы запустила ваш.</p>
 <div class="row">
-<a class="btn" href="concept.html"><span class="tr">Marel site konseptini aç</span><span class="ru">Открыть концепт сайта Marel</span></a>
+<a class="btn" href="concept.html" data-lang-link><span class="tr">Marel site konseptini aç</span><span class="ru">Открыть концепт сайта Marel</span></a>
 <a class="btn o" href="#contact"><span class="tr">İletişime geç</span><span class="ru">Связаться</span></a>
 </div>
 </div>
@@ -113,7 +113,7 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 <h2 style="margin:16px 0 20px"><span class="tr">Marel <span class="serif">site konsepti</span></span><span class="ru">Концепт <span class="serif">сайта Marel</span></span></h2>
 <p class="lead tr">İlanı, tazaeco.kg'yi ve Kırgızistan, Rusya ve Türkiye'deki rakip siteleri inceledim. Şirketin tüm faaliyet alanlarını tek bir sitede toplayan ve ziyaretçiyi teklif talebine yönlendiren bir ana sayfa hazırladım.</p>
 <p class="lead ru">Изучила вакансию, tazaeco.kg и сайты конкурентов в Кыргызстане, России и Турции. Собрала главную страницу, где все направления компании живут на одном сайте и ведут к заявке.</p>
-<div class="row"><a class="btn l" href="concept.html"><span class="tr">Konsepti incele</span><span class="ru">Смотреть концепт</span></a></div>
+<div class="row"><a class="btn l" href="concept.html" data-lang-link><span class="tr">Konsepti incele</span><span class="ru">Смотреть концепт</span></a></div>
 </div>
 <ul class="tr">
 <li>Beş faaliyet alanı: atık su arıtma (TazaEco), filtrasyon, kazanlar, çelik konstrüksiyon, yedek parça</li>
@@ -185,7 +185,7 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 <p class="ru">Продакт-дизайнер платформы менторства, удалённо. От идеи до MVP за 8 месяцев, стартап прошёл акселератор Antler.</p>
 <span><span class="tr">Behance'te incele →</span><span class="ru">Кейс на Behance →</span></span></div></a>
 </div>
-<div class="row"><a class="btn o" href="/"><span class="tr">Tüm portfolyo</span><span class="ru">Всё портфолио</span></a><a class="btn o" href="https://www.behance.net/rys2">Behance</a></div>
+<div class="row"><a class="btn o" href="/" data-lang-link><span class="tr">Tüm portfolyo</span><span class="ru">Всё портфолио</span></a><a class="btn o" href="https://www.behance.net/rys2">Behance</a></div>
 </div>
 </section>
 
@@ -229,8 +229,10 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 </footer>
 
 <script>
-document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-set');document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;document.title=l==='ru'?'Алина Рысмендиева — веб-дизайнер для Marel LLC':'Alina Rysmendieva — Marel LLC için web tasarımcı';try{localStorage.setItem('marel-lang',l)}catch(e){}})});
+document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-set');document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;document.title=l==='ru'?'Алина Рысмендиева — веб-дизайнер для Marel LLC':'Alina Rysmendieva — Marel LLC için web tasarımcı';try{localStorage.setItem('alina-lang',l)}catch(e){}})});
 if(document.documentElement.getAttribute('data-l')==='ru'){document.title='Алина Рысмендиева — веб-дизайнер для Marel LLC'}
+function syncLinks(){var l=document.documentElement.getAttribute('data-l');document.querySelectorAll('[data-lang-link]').forEach(function(a){var base=a.getAttribute('href').split('?')[0];a.setAttribute('href',base+'?lang='+l)})}
+syncLinks();document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',syncLinks)});
 </script>
 </body>
 </html>
