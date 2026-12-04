@@ -7,176 +7,307 @@
 <title>Marel — концепт корпоративного сайта</title>
 <meta name="description" content="Концепт сайта Marel LLC: очистка сточных вод, фильтрация воды, промышленные котлы, металлоконструкции и запчасти. Дизайн: Алина Рысмендиева.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F4F6F8;font-family:Inter,system-ui,sans-serif;color:#13212E}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F4F6F8;font-family:Inter,system-ui,sans-serif;color:#13212E;line-height:1.5}
 a{color:#0A5FA8;text-decoration:none}a:hover{color:#084C86}
-h1,h2,h3{font-family:Manrope,system-ui,sans-serif;margin:0}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;margin:0;line-height:1.15}
 p{margin:0}
+img{max-width:100%;display:block}
 input,select,textarea,button{font:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:#0A5FA8;color:#fff;padding:16px 28px;border-radius:8px;font-weight:600}
-.btn:hover{background:#084C86;color:#fff}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid #5B7186;color:#fff;padding:16px 24px;border-radius:8px;font-weight:600}
-.btn-ghost:hover{color:#fff;border-color:#9FB8CF}
-.h2{font-size:40px;font-weight:800}
-.grid{display:grid;gap:24px}
-.card{background:#fff;border:1px solid #DDE3E9;border-radius:14px}
-.dir{padding:28px 24px;display:flex;flex-direction:column;gap:16px;color:#13212E}
-.dir:hover{border-color:#0A5FA8;color:#13212E}
-.ico{width:48px;height:48px;border-radius:10px;background:#E6EFF7;display:flex;align-items:center;justify-content:center}
-.muted{color:#4A5866}
-.stat b{display:block;font-family:Manrope,sans-serif;font-size:44px;font-weight:800;color:#0A5FA8;margin-bottom:8px}
-.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px}
-label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
-input,select,textarea{padding:14px;border:1px solid #B8C3CE;border-radius:8px;font-size:16px;background:#fff;color:#13212E}
-.wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:30px;background:#1F8F4E;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-.nav a{color:#13212E}
-.hero>*{min-width:0}.hero h1{overflow-wrap:anywhere;hyphens:auto}.btn{flex-wrap:wrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 .concept{background:#FFF4D6;color:#5A4400;font-size:13px;text-align:center;padding:8px 16px}
-@media (max-width:720px){
- .hero h1{font-size:30px!important}
- .btn,.btn-ghost{padding:14px 20px}
- .hero h1{font-size:34px!important}
- .h2{font-size:30px}
- .nav{display:none!important}
- .hero{padding-top:48px!important;padding-bottom:48px!important}
- .heroimg{height:240px!important}
- .stat b{font-size:36px}
+.concept a{color:#5A4400;text-decoration:underline}
+/* header */
+header{background:#fff;border-bottom:1px solid #DDE3E9;position:sticky;top:0;z-index:20}
+.hbar{display:flex;align-items:center;gap:20px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;color:#13212E;font-family:Manrope,sans-serif;font-weight:800;font-size:22px;letter-spacing:2px}
+.logo:hover{color:#13212E}
+.nav{display:flex;gap:22px;font-size:15px;font-weight:500;flex:1}
+.nav a{color:#13212E}.nav a:hover{color:#0A5FA8}
+.langs{display:flex;gap:2px;font-size:13px;font-weight:600}
+.langs button{border:0;background:transparent;color:#4A5866;padding:8px 9px;border-radius:6px;cursor:pointer;min-height:36px}
+.langs button.on{background:#13212E;color:#fff}
+.langs button:disabled{opacity:.45;cursor:not-allowed}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:8px;background:#13212E;align-items:center;justify-content:center;cursor:pointer}
+.drawer{display:none;border-top:1px solid #DDE3E9;background:#fff}
+.drawer a{display:block;padding:14px 24px;color:#13212E;font-weight:600;border-bottom:1px solid #EEF1F4}
+header.open .drawer{display:block}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0A5FA8;color:#fff;padding:15px 26px;border-radius:8px;font-weight:600;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:#084C86;color:#fff}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #5B7186;color:#fff;padding:15px 22px;border-radius:8px;font-weight:600}
+.btn-ghost:hover{color:#fff;border-color:#9FB8CF}
+.btn-sm{padding:11px 18px;font-size:15px}
+/* hero */
+.hero{background:#13212E;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#9FB8CF}
+.hero h1{font-size:clamp(30px,4.4vw,54px);font-weight:800;margin:20px 0}
+.hero p{font-size:clamp(16px,1.5vw,19px);color:#C9D5E0;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero img{width:100%;border-radius:16px}
+/* sections */
+section.s{padding:88px 0}
+.h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.sub{font-size:18px;color:#4A5866;max-width:720px;margin-top:12px}
+.muted{color:#4A5866}
+.grid{display:grid;gap:20px}
+.dirs{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px}
+.card{background:#fff;border:1px solid #DDE3E9;border-radius:14px;overflow:hidden}
+.dir{display:flex;flex-direction:column;color:#13212E;transition:border-color .15s,transform .15s}
+.dir:hover{border-color:#0A5FA8;color:#13212E;transform:translateY(-2px)}
+.dir img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.dir div{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dir h3{font-size:18px}
+.dir p{font-size:15px;color:#4A5866;flex:1}
+.more{font-weight:600;color:#0A5FA8;font-size:15px}
+.white{background:#fff;border-top:1px solid #DDE3E9;border-bottom:1px solid #DDE3E9}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px}
+.stat b{display:block;font-family:Manrope,sans-serif;font-size:44px;font-weight:800;color:#0A5FA8;line-height:1.1;margin-bottom:8px}
+.projects{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.proj img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.proj .pb{padding:22px;display:flex;flex-direction:column;gap:8px}
+.tag{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#0A5FA8}
+.note{font-size:12px;color:#6B7C8D}
+.dark{background:#13212E;color:#fff}
+.steps{list-style:none;margin:40px 0 0;padding:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+.steps li{border-top:2px solid #5B9BD5;padding-top:18px;display:flex;flex-direction:column;gap:6px}
+.steps .n{font-family:Manrope,sans-serif;font-weight:700;color:#9FB8CF}
+.steps .t{font-size:18px;font-weight:600}
+.steps .d{font-size:15px;color:#C9D5E0}
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+form.card{padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px;border-radius:16px}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+input,select,textarea{padding:14px;border:1px solid #B8C3CE;border-radius:8px;font-size:16px;background:#fff;color:#13212E;width:100%}
+.full{grid-column:1/-1}
+.news{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.news a{display:flex;flex-direction:column;gap:8px;color:#13212E;border-top:1px solid #DDE3E9;padding-top:16px}
+.news a:hover span:last-child{color:#0A5FA8}
+footer{background:#0D1822;color:#C9D5E0}
+.fgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;font-size:15px}
+.fgrid b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+.fbot{border-top:1px solid #2A3B4B;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#9FB8CF}
+.fbot a{color:#9FB8CF;text-decoration:underline}
+.wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:30px;background:#1F8F4E;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:30}
+/* tablet */
+@media (max-width:1100px){
+ .dirs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .nav{gap:16px;font-size:14px}
+}
+@media (max-width:900px){
+ .nav,.hcta{display:none}
+ .burger{display:flex}
+ .hbar{justify-content:space-between}
+ .langs{margin-left:auto}
+ .hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:48px;padding-bottom:48px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .projects,.news{grid-template-columns:1fr}
+ .quote{grid-template-columns:1fr;gap:28px}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+/* phone */
+@media (max-width:600px){
+ .wrap{padding:0 16px}
+ section.s{padding:56px 0}
+ .logo{font-size:19px}
+ .logo svg{width:30px;height:30px}
+ .langs button{padding:8px 7px}
+ .dirs{grid-template-columns:1fr;gap:12px}
+ .dir{flex-direction:row;align-items:stretch}
+ .dir img{width:118px;aspect-ratio:auto;flex:none}
+ .dir div{padding:14px;gap:4px}
+ .dir h3{font-size:16px}
+ .dir p{font-size:13px}
+ .dir .more{display:none}
+ .cta{flex-direction:column}
+ .cta a{width:100%}
+ .stat b{font-size:32px}
+ .steps{grid-template-columns:1fr;gap:16px}
+ form.card{grid-template-columns:1fr;padding:20px}
+ .fgrid{grid-template-columns:1fr}
+ .wa{width:56px;height:56px;right:16px;bottom:16px}
 }
 </style>
 </head>
 <body>
 
-<div class="concept">Концепт сайта для Marel LLC. Не официальный сайт компании. Дизайн: <a href="./" style="color:#5A4400;text-decoration:underline">Алина Рысмендиева</a></div>
+<div class="concept"><span data-i="banner">Концепт сайта для Marel LLC. Не официальный сайт компании. Дизайн:</span> <a href="./" data-i="me">Алина Рысмендиева</a></div>
 
-<header style="background:#fff;border-bottom:1px solid #DDE3E9;position:sticky;top:0;z-index:5">
-<div class="wrap" style="padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:24px">
-<a href="#top" style="display:flex;align-items:center;gap:10px;color:#13212E">
-<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="6" fill="#13212E"/><path d="M9 26V11l9 9 9-9v15" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
-<span style="font-family:Manrope,sans-serif;font-weight:800;font-size:22px;letter-spacing:2px">MAREL</span>
-</a>
-<nav class="nav" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:500;flex:1 1 auto">
-<a href="#directions">Продукция</a><a href="#projects">Проекты</a><a href="#about">О компании</a><a href="#news">Новости</a><a href="#contacts">Контакты</a>
+<header id="hdr">
+<div class="wrap hbar">
+<a href="#top" class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="6" fill="#13212E"/><path d="M9 26V11l9 9 9-9v15" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>MAREL</a>
+<nav class="nav">
+<a href="#directions" data-i="n1">Продукция</a><a href="#projects" data-i="n2">Проекты</a><a href="#about" data-i="n3">О компании</a><a href="#news" data-i="n4">Новости</a><a href="#contacts" data-i="n5">Контакты</a>
 </nav>
-<div style="display:flex;gap:4px;font-size:13px;font-weight:600;margin-left:auto" aria-label="Язык сайта">
-<a href="#" style="padding:6px 8px;border-radius:6px;background:#13212E;color:#fff">RU</a>
-<a href="#" style="padding:6px 8px;color:#4A5866">KG</a>
-<a href="#" style="padding:6px 8px;color:#4A5866">TR</a>
-<a href="#" style="padding:6px 8px;color:#4A5866">EN</a>
+<div class="langs" role="group" aria-label="Language">
+<button type="button" data-l="ru">RU</button>
+<button type="button" disabled title="Кыргызская версия — после перевода от компании">KG</button>
+<button type="button" data-l="tr">TR</button>
+<button type="button" data-l="en">EN</button>
 </div>
-<a href="#quote" class="btn" style="padding:12px 20px;font-size:15px">Запросить КП</a>
+<a href="#quote" class="btn btn-sm hcta" data-i="kp">Запросить КП</a>
+<button type="button" class="burger" aria-label="Menu" aria-expanded="false" id="burger"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="drawer" id="drawer">
+<a href="#directions" data-i="n1">Продукция</a><a href="#projects" data-i="n2">Проекты</a><a href="#about" data-i="n3">О компании</a><a href="#news" data-i="n4">Новости</a><a href="#contacts" data-i="n5">Контакты</a><a href="#quote" data-i="kp" style="color:#0A5FA8">Запросить КП</a>
 </div>
 </header>
 
-<section id="top" style="background:#13212E;color:#fff">
-<div class="wrap hero" style="padding-top:88px;padding-bottom:88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:24px">
-<span style="font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#9FB8CF">Промышленное оборудование · Кыргызстан</span>
-<h1 style="font-size:54px;line-height:1.08;font-weight:800">Очистка воды, котлы и металлоконструкции для промышленных объектов</h1>
-<p style="font-size:19px;line-height:1.55;color:#C9D5E0;max-width:560px">Проектируем, производим и запускаем системы водоочистки и отопления, изготавливаем стальные конструкции и поставляем запчасти для оборудования.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="#quote" class="btn">Получить коммерческое предложение</a>
-<a href="#" class="btn-ghost"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5L3 21z"/></svg>Написать в WhatsApp</a>
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="eyebrow" data-i="eyebrow">Промышленное оборудование · Кыргызстан</span>
+<h1 data-i="h1">Очистка воды, котлы и металлоконструкции для промышленных объектов</h1>
+<p data-i="lead">Проектируем, производим и запускаем системы водоочистки и отопления, изготавливаем стальные конструкции и поставляем запчасти для оборудования.</p>
+<div class="cta">
+<a href="#quote" class="btn" data-i="cta1">Получить коммерческое предложение</a>
+<a href="#" class="btn-ghost"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5L3 21z"/></svg><span data-i="wa">Написать в WhatsApp</span></a>
 </div>
 </div>
-<div class="ph heroimg" style="flex:1 1 380px;height:420px;border-radius:16px;background:#1E3142;border:1px dashed #5B7186;color:#9FB8CF;font-size:15px;padding:24px">[ФОТО: очистное сооружение или цех Marel]</div>
-</div>
-</section>
-
-<section id="directions" class="wrap" style="padding-top:96px;padding-bottom:72px;display:flex;flex-direction:column;gap:40px">
-<div style="display:flex;flex-direction:column;gap:12px;max-width:720px">
-<h2 class="h2">Направления</h2>
-<p class="muted" style="font-size:18px;line-height:1.55">Пять направлений, у каждого своя страница с характеристиками, каталогом и примерами объектов. Водоочистка — под брендом TazaEco.</p>
-</div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
-<a href="#" class="card dir"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A5FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div><h3 style="font-size:19px;line-height:1.3">Очистка сточных вод · TazaEco</h3><p class="muted" style="font-size:15px;line-height:1.5;flex:1">Очистные сооружения под ключ: проект, производство, монтаж и пусконаладка.</p><span style="font-weight:600;color:#0A5FA8">Подробнее →</span></a>
-<a href="#" class="card dir"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A5FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5z"/></svg></div><h3 style="font-size:19px;line-height:1.3">Фильтрация воды</h3><p class="muted" style="font-size:15px;line-height:1.5;flex:1">Системы водоподготовки и фильтрации для технологических нужд.</p><span style="font-weight:600;color:#0A5FA8">Подробнее →</span></a>
-<a href="#" class="card dir"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A5FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V8l7-5 7 5v13H5zm4 0v-6h6v6M12 9v2"/></svg></div><h3 style="font-size:19px;line-height:1.3">Промышленные котлы</h3><p class="muted" style="font-size:15px;line-height:1.5;flex:1">Отопительные котлы для цехов, складов и объектов.</p><span style="font-weight:600;color:#0A5FA8">Подробнее →</span></a>
-<a href="#" class="card dir"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A5FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-8h6v8M5 9h14"/></svg></div><h3 style="font-size:19px;line-height:1.3">Стальные конструкции</h3><p class="muted" style="font-size:15px;line-height:1.5;flex:1">Производство металлоконструкций по чертежам заказчика.</p><span style="font-weight:600;color:#0A5FA8">Подробнее →</span></a>
-<a href="#" class="card dir"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A5FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><h3 style="font-size:19px;line-height:1.3">Запасные части</h3><p class="muted" style="font-size:15px;line-height:1.5;flex:1">Запчасти и комплектующие для оборудования.</p><span style="font-weight:600;color:#0A5FA8">Подробнее →</span></a>
+<img src="img/hero.svg" alt="" width="800" height="640">
 </div>
 </section>
 
-<section id="about" style="background:#fff;border-top:1px solid #DDE3E9;border-bottom:1px solid #DDE3E9">
-<div class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;gap:40px">
-<h2 class="h2">Почему Marel</h2>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px">
-<div class="stat"><b>15</b><p class="muted" style="line-height:1.5">систем водоочистки установлено в Бишкеке и регионах</p></div>
-<div class="stat"><b>25+</b><p class="muted" style="line-height:1.5">наименований оборудования в наличии и под заказ, с доставкой по всей стране</p></div>
-<div class="stat"><b>Под ключ</b><p class="muted" style="line-height:1.5">от обследования объекта и проекта до монтажа и сервиса</p></div>
-<div class="stat"><b>30–80</b><p class="muted" style="line-height:1.5">дней от проекта до запуска очистных сооружений</p></div>
+<section class="s" id="directions">
+<div class="wrap">
+<h2 class="h2" data-i="dirH">Направления</h2>
+<p class="sub" data-i="dirSub">Пять направлений, у каждого своя страница с характеристиками, каталогом и примерами объектов. Водоочистка — под брендом TazaEco.</p>
+<div class="grid dirs">
+<a href="#" class="card dir"><img src="img/water.svg" alt=""><div><h3 data-i="d1t">Очистка сточных вод · TazaEco</h3><p data-i="d1p">Очистные сооружения под ключ: проект, производство, монтаж и пусконаладка.</p><span class="more" data-i="more">Подробнее →</span></div></a>
+<a href="#" class="card dir"><img src="img/filter.svg" alt=""><div><h3 data-i="d2t">Фильтрация воды</h3><p data-i="d2p">Системы водоподготовки и фильтрации для технологических нужд.</p><span class="more" data-i="more">Подробнее →</span></div></a>
+<a href="#" class="card dir"><img src="img/boiler.svg" alt=""><div><h3 data-i="d3t">Промышленные котлы</h3><p data-i="d3p">Отопительные котлы для цехов, складов и объектов.</p><span class="more" data-i="more">Подробнее →</span></div></a>
+<a href="#" class="card dir"><img src="img/steel.svg" alt=""><div><h3 data-i="d4t">Стальные конструкции</h3><p data-i="d4p">Производство металлоконструкций по чертежам заказчика.</p><span class="more" data-i="more">Подробнее →</span></div></a>
+<a href="#" class="card dir"><img src="img/parts.svg" alt=""><div><h3 data-i="d5t">Запасные части</h3><p data-i="d5p">Запчасти и комплектующие для оборудования.</p><span class="more" data-i="more">Подробнее →</span></div></a>
 </div>
 </div>
 </section>
 
-<section id="projects" class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
+<section class="s white" id="about">
+<div class="wrap">
+<h2 class="h2" data-i="whyH">Почему Marel</h2>
+<div class="grid stats">
+<div class="stat"><b>15</b><p class="muted" data-i="st1">систем водоочистки установлено в Бишкеке и регионах</p></div>
+<div class="stat"><b>25+</b><p class="muted" data-i="st2">наименований оборудования в наличии и под заказ, с доставкой по всей стране</p></div>
+<div class="stat"><b data-i="st3b">Под ключ</b><p class="muted" data-i="st3">от обследования объекта и проекта до монтажа и сервиса</p></div>
+<div class="stat"><b>30–80</b><p class="muted" data-i="st4">дней от проекта до запуска очистных сооружений</p></div>
+</div>
+</div>
+</section>
+
+<section class="s" id="projects">
+<div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
-<h2 class="h2">Наши объекты</h2><a href="#" style="font-weight:600">Все проекты →</a>
+<h2 class="h2" data-i="prH">Наши объекты</h2><a href="#" style="font-weight:600" data-i="prAll">Все проекты →</a>
 </div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-<article class="card" style="overflow:hidden"><div class="ph muted" style="height:220px;background:#DDE3E9">[ФОТО ОБЪЕКТА]</div><div style="padding:24px;display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#0A5FA8">Водоочистка</span><h3 style="font-size:20px">[Название объекта, город]</h3><p class="muted" style="font-size:15px;line-height:1.5">Задача, решение и результат: [ОПИСАНИЕ ОБЪЕКТА]</p></div></article>
-<article class="card" style="overflow:hidden"><div class="ph muted" style="height:220px;background:#DDE3E9">[ФОТО ОБЪЕКТА]</div><div style="padding:24px;display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#0A5FA8">Котлы</span><h3 style="font-size:20px">[Название объекта, город]</h3><p class="muted" style="font-size:15px;line-height:1.5">Задача, решение и результат: [ОПИСАНИЕ ОБЪЕКТА]</p></div></article>
-<article class="card" style="overflow:hidden"><div class="ph muted" style="height:220px;background:#DDE3E9">[ФОТО ОБЪЕКТА]</div><div style="padding:24px;display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#0A5FA8">Металлоконструкции</span><h3 style="font-size:20px">[Название объекта, город]</h3><p class="muted" style="font-size:15px;line-height:1.5">Задача, решение и результат: [ОПИСАНИЕ ОБЪЕКТА]</p></div></article>
+<div class="grid projects">
+<article class="card proj"><img src="img/water.svg" alt=""><div class="pb"><span class="tag" data-i="t1">Водоочистка</span><h3 data-i="pt">[Название объекта, город]</h3><p class="muted" data-i="pd">Задача, решение и результат: [описание объекта]</p><span class="note" data-i="ill">Иллюстрация — здесь будет фото объекта</span></div></article>
+<article class="card proj"><img src="img/boiler.svg" alt=""><div class="pb"><span class="tag" data-i="t2">Котлы</span><h3 data-i="pt">[Название объекта, город]</h3><p class="muted" data-i="pd">Задача, решение и результат: [описание объекта]</p><span class="note" data-i="ill">Иллюстрация — здесь будет фото объекта</span></div></article>
+<article class="card proj"><img src="img/steel.svg" alt=""><div class="pb"><span class="tag" data-i="t3">Металлоконструкции</span><h3 data-i="pt">[Название объекта, город]</h3><p class="muted" data-i="pd">Задача, решение и результат: [описание объекта]</p><span class="note" data-i="ill">Иллюстрация — здесь будет фото объекта</span></div></article>
+</div>
 </div>
 </section>
 
-<section style="background:#13212E;color:#fff">
-<div class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;gap:40px">
-<h2 class="h2">Как мы работаем</h2>
-<ol class="grid" style="list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px">
-<li style="border-top:2px solid #5B9BD5;padding-top:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:Manrope;font-weight:700;color:#9FB8CF">01</span><span style="font-size:18px;font-weight:600">Заявка</span><span style="font-size:15px;line-height:1.5;color:#C9D5E0">Вы описываете задачу в форме или WhatsApp</span></li>
-<li style="border-top:2px solid #5B9BD5;padding-top:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:Manrope;font-weight:700;color:#9FB8CF">02</span><span style="font-size:18px;font-weight:600">Обследование</span><span style="font-size:15px;line-height:1.5;color:#C9D5E0">Инженер изучает объект и параметры</span></li>
-<li style="border-top:2px solid #5B9BD5;padding-top:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:Manrope;font-weight:700;color:#9FB8CF">03</span><span style="font-size:18px;font-weight:600">Проект и КП</span><span style="font-size:15px;line-height:1.5;color:#C9D5E0">Расчёт решения, сроков и стоимости</span></li>
-<li style="border-top:2px solid #5B9BD5;padding-top:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:Manrope;font-weight:700;color:#9FB8CF">04</span><span style="font-size:18px;font-weight:600">Производство и монтаж</span><span style="font-size:15px;line-height:1.5;color:#C9D5E0">Изготовление и установка оборудования</span></li>
-<li style="border-top:2px solid #5B9BD5;padding-top:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:Manrope;font-weight:700;color:#9FB8CF">05</span><span style="font-size:18px;font-weight:600">Сервис</span><span style="font-size:15px;line-height:1.5;color:#C9D5E0">Запуск, обучение и обслуживание</span></li>
+<section class="s dark">
+<div class="wrap">
+<h2 class="h2" data-i="howH">Как мы работаем</h2>
+<ol class="grid steps">
+<li><span class="n">01</span><span class="t" data-i="s1t">Заявка</span><span class="d" data-i="s1d">Вы описываете задачу в форме или WhatsApp</span></li>
+<li><span class="n">02</span><span class="t" data-i="s2t">Обследование</span><span class="d" data-i="s2d">Инженер изучает объект и параметры</span></li>
+<li><span class="n">03</span><span class="t" data-i="s3t">Проект и КП</span><span class="d" data-i="s3d">Расчёт решения, сроков и стоимости</span></li>
+<li><span class="n">04</span><span class="t" data-i="s4t">Производство и монтаж</span><span class="d" data-i="s4d">Изготовление и установка оборудования</span></li>
+<li><span class="n">05</span><span class="t" data-i="s5t">Сервис</span><span class="d" data-i="s5d">Запуск, обучение и обслуживание</span></li>
 </ol>
 </div>
 </section>
 
-<section id="quote" class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px">
-<div style="flex:1 1 340px;display:flex;flex-direction:column;gap:20px">
-<h2 class="h2" style="line-height:1.15">Запросите коммерческое предложение</h2>
-<p class="muted" style="font-size:18px;line-height:1.55">Опишите задачу — инженер свяжется с вами, уточнит параметры объекта и подготовит расчёт.</p>
-<a href="#" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:#13212E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A5FA8" stroke-width="2" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5L3 21z"/></svg>Быстрее в WhatsApp</a>
+<section class="s" id="quote">
+<div class="wrap quote">
+<div style="display:flex;flex-direction:column;gap:18px">
+<h2 class="h2" data-i="qH">Запросите коммерческое предложение</h2>
+<p class="muted" style="font-size:18px" data-i="qP">Опишите задачу — инженер свяжется с вами, уточнит параметры объекта и подготовит расчёт.</p>
+<a href="#" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:#13212E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A5FA8" stroke-width="2" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5L3 21z"/></svg><span data-i="qWa">Быстрее в WhatsApp</span></a>
 </div>
-<form class="card grid" style="flex:1 1 480px;padding:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;border-radius:16px" onsubmit="event.preventDefault();this.querySelector('button').textContent='Спасибо! Это демо-форма концепта'">
-<label>Имя<input type="text" placeholder="Как к вам обращаться"></label>
-<label>Компания<input type="text" placeholder="Название организации"></label>
-<label>Телефон / WhatsApp<input type="tel" placeholder="+996"></label>
-<label>Направление<select><option>Очистка сточных вод</option><option>Фильтрация воды</option><option>Промышленные котлы</option><option>Металлоконструкции</option><option>Запчасти</option></select></label>
-<label style="grid-column:1/-1">Задача<textarea rows="4" placeholder="Объект, объёмы, сроки" style="resize:vertical"></textarea></label>
-<button type="submit" class="btn" style="grid-column:1/-1;border:0;justify-content:center;cursor:pointer;font-size:17px">Отправить запрос</button>
+<form class="card" id="form">
+<label><span data-i="fName">Имя</span><input type="text" data-ph="fNameP" placeholder="Как к вам обращаться"></label>
+<label><span data-i="fCo">Компания</span><input type="text" data-ph="fCoP" placeholder="Название организации"></label>
+<label><span data-i="fTel">Телефон / WhatsApp</span><input type="tel" placeholder="+996"></label>
+<label><span data-i="fDir">Направление</span><select><option data-i="o1">Очистка сточных вод</option><option data-i="o2">Фильтрация воды</option><option data-i="o3">Промышленные котлы</option><option data-i="o4">Металлоконструкции</option><option data-i="o5">Запчасти</option></select></label>
+<label class="full"><span data-i="fTask">Задача</span><textarea rows="4" data-ph="fTaskP" placeholder="Объект, объёмы, сроки" style="resize:vertical"></textarea></label>
+<button type="submit" class="btn full" style="font-size:17px" data-i="fSend">Отправить запрос</button>
 </form>
-</section>
-
-<section id="news" style="background:#fff;border-top:1px solid #DDE3E9">
-<div class="wrap" style="padding-top:80px;padding-bottom:80px;display:flex;flex-direction:column;gap:32px">
-<h2 style="font-size:32px;font-weight:800">Новости и статьи</h2>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-<a href="#" style="display:flex;flex-direction:column;gap:8px;color:#13212E;border-top:1px solid #DDE3E9;padding-top:16px"><span class="muted" style="font-size:13px">[ДАТА]</span><span style="font-size:18px;font-weight:600;line-height:1.4">[Заголовок новости о запуске объекта]</span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:8px;color:#13212E;border-top:1px solid #DDE3E9;padding-top:16px"><span class="muted" style="font-size:13px">[ДАТА]</span><span style="font-size:18px;font-weight:600;line-height:1.4">Как выбрать систему очистки сточных вод для производства</span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:8px;color:#13212E;border-top:1px solid #DDE3E9;padding-top:16px"><span class="muted" style="font-size:13px">[ДАТА]</span><span style="font-size:18px;font-weight:600;line-height:1.4">Твердотопливный или газовый промышленный котёл: что выгоднее</span></a>
-</div>
 </div>
 </section>
 
-<footer id="contacts" style="background:#0D1822;color:#C9D5E0">
-<div class="wrap" style="padding-top:64px;padding-bottom:32px;display:flex;flex-direction:column;gap:40px">
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;font-size:15px;line-height:1.7">
-<div><div style="font-family:Manrope;font-weight:800;font-size:22px;letter-spacing:2px;color:#fff;margin-bottom:8px">MAREL</div>Промышленная водоочистка, котлы, металлоконструкции и запчасти</div>
-<div><div style="color:#fff;font-weight:600">Адрес</div>ул. Московская, 143, Бишкек, 722300, Кыргызстан</div>
-<div><div style="color:#fff;font-weight:600">Связь</div>Телефон / WhatsApp: [НОМЕР]<br>E-mail: [ПОЧТА]<br>Водоочистка TazaEco: ул. Орозбекова, 136 · +996 701 77-37-73</div>
-<div><div style="color:#fff;font-weight:600">Продукция</div>Очистка сточных вод · Фильтрация · Котлы · Металлоконструкции · Запчасти</div>
+<section class="s white" id="news">
+<div class="wrap">
+<h2 class="h2" data-i="nwH">Новости и статьи</h2>
+<div class="grid news">
+<a href="#"><span class="muted" style="font-size:13px" data-i="date">[дата]</span><span style="font-size:18px;font-weight:600" data-i="nw1">[Заголовок новости о запуске объекта]</span></a>
+<a href="#"><span class="muted" style="font-size:13px" data-i="date">[дата]</span><span style="font-size:18px;font-weight:600" data-i="nw2">Как выбрать систему очистки сточных вод для производства</span></a>
+<a href="#"><span class="muted" style="font-size:13px" data-i="date">[дата]</span><span style="font-size:18px;font-weight:600" data-i="nw3">Твердотопливный или газовый промышленный котёл: что выгоднее</span></a>
 </div>
-<div style="border-top:1px solid #2A3B4B;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#9FB8CF">
-<span>© Marel LLC</span>
-<span>Концепт сайта. Дизайн: Алина Рысмендиева · <a href="https://www.behance.net/rys2" style="color:#9FB8CF;text-decoration:underline">behance.net/rys2</a></span>
 </div>
+</section>
+
+<footer id="contacts">
+<div class="wrap" style="padding-top:64px;padding-bottom:32px">
+<div class="grid fgrid">
+<div><span style="font-family:Manrope;font-weight:800;font-size:22px;letter-spacing:2px;color:#fff;display:block;margin-bottom:8px">MAREL</span><span data-i="fAbout">Промышленная водоочистка, котлы, металлоконструкции и запчасти</span></div>
+<div><b data-i="fAddrH">Адрес</b><span data-i="fAddr">ул. Московская, 143, Бишкек, 722300, Кыргызстан</span></div>
+<div><b data-i="fConH">Связь</b><span data-i="fTelL">Телефон / WhatsApp:</span> [—]<br>E-mail: [—]<br><span data-i="fTaza">Водоочистка TazaEco:</span> +996 701 77-37-73</div>
+<div><b data-i="fProdH">Продукция</b><span data-i="fProd">Очистка сточных вод · Фильтрация · Котлы · Металлоконструкции · Запчасти</span></div>
+</div>
+<div class="fbot"><span>© Marel LLC</span><span><span data-i="fConcept">Концепт сайта. Дизайн:</span> <a href="./" data-i="me">Алина Рысмендиева</a> · <a href="https://www.behance.net/rys2">behance.net/rys2</a></span></div>
 </div>
 </footer>
 
-<a href="#" class="wa" aria-label="Написать в WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5L3 21z"/></svg></a>
+<a href="#" class="wa" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5L3 21z"/></svg></a>
+
+<script>
+var T={
+tr:{me:"Alina Rysmendieva",banner:"Marel LLC için site konsepti. Şirketin resmi sitesi değildir. Tasarım:",n1:"Ürünler",n2:"Projeler",n3:"Hakkımızda",n4:"Haberler",n5:"İletişim",kp:"Teklif iste",
+eyebrow:"Endüstriyel ekipman · Kırgızistan",h1:"Endüstriyel tesisler için su arıtma, kazanlar ve çelik konstrüksiyon",lead:"Su arıtma ve ısıtma sistemlerini tasarlıyor, üretiyor ve devreye alıyoruz; çelik konstrüksiyon üretiyor ve ekipman yedek parçaları tedarik ediyoruz.",cta1:"Fiyat teklifi alın",wa:"WhatsApp'tan yazın",
+dirH:"Faaliyet alanları",dirSub:"Beş faaliyet alanı; her birinin teknik özellikler, katalog ve proje örnekleri içeren kendi sayfası var. Su arıtma — TazaEco markasıyla.",
+d1t:"Atık su arıtma · TazaEco",d1p:"Anahtar teslim arıtma tesisleri: proje, üretim, montaj ve devreye alma.",d2t:"Su filtrasyonu",d2p:"Proses ihtiyaçları için su hazırlama ve filtrasyon sistemleri.",d3t:"Endüstriyel kazanlar",d3p:"Atölyeler, depolar ve tesisler için ısıtma kazanları.",d4t:"Çelik konstrüksiyon",d4p:"Müşteri çizimlerine göre çelik konstrüksiyon üretimi.",d5t:"Yedek parçalar",d5p:"Ekipman için yedek parça ve bileşenler.",more:"Detaylı →",
+whyH:"Neden Marel",st1:"su arıtma sistemi Bişkek'te ve bölgelerde kuruldu",st2:"çeşit ekipman stokta ve siparişle, ülke genelinde teslimat",st3b:"Anahtar teslim",st3:"tesis incelemesi ve projeden montaj ve servise kadar",st4:"günde projeden arıtma tesisinin devreye alınmasına",
+prH:"Projelerimiz",prAll:"Tüm projeler →",t1:"Su arıtma",t2:"Kazanlar",t3:"Çelik konstrüksiyon",pt:"[Proje adı, şehir]",pd:"Görev, çözüm ve sonuç: [proje açıklaması]",ill:"İllüstrasyon — burada proje fotoğrafı olacak",
+howH:"Nasıl çalışıyoruz",s1t:"Talep",s1d:"Görevi formda veya WhatsApp'ta anlatırsınız",s2t:"İnceleme",s2d:"Mühendis tesisi ve parametreleri inceler",s3t:"Proje ve teklif",s3d:"Çözüm, süre ve maliyet hesabı",s4t:"Üretim ve montaj",s4d:"Ekipmanın üretimi ve kurulumu",s5t:"Servis",s5d:"Devreye alma, eğitim ve bakım",
+qH:"Fiyat teklifi isteyin",qP:"Görevi anlatın — mühendisimiz sizinle iletişime geçip tesisin parametrelerini netleştirecek ve hesaplamayı hazırlayacak.",qWa:"WhatsApp'tan daha hızlı",
+fName:"Ad",fNameP:"Size nasıl hitap edelim",fCo:"Şirket",fCoP:"Kuruluş adı",fTel:"Telefon / WhatsApp",fDir:"Faaliyet alanı",o1:"Atık su arıtma",o2:"Su filtrasyonu",o3:"Endüstriyel kazanlar",o4:"Çelik konstrüksiyon",o5:"Yedek parçalar",fTask:"Görev",fTaskP:"Tesis, hacimler, süreler",fSend:"Talebi gönder",
+nwH:"Haberler ve makaleler",date:"[tarih]",nw1:"[Tesis devreye alma haberi başlığı]",nw2:"Üretim tesisi için atık su arıtma sistemi nasıl seçilir",nw3:"Katı yakıtlı mı, gazlı mı endüstriyel kazan: hangisi daha avantajlı",
+fAbout:"Endüstriyel su arıtma, kazanlar, çelik konstrüksiyon ve yedek parçalar",fAddrH:"Adres",fAddr:"Moskovskaya Cad. 143, Bişkek, 722300, Kırgızistan",fConH:"İletişim",fTelL:"Telefon / WhatsApp:",fTaza:"TazaEco su arıtma:",fProdH:"Ürünler",fProd:"Atık su arıtma · Filtrasyon · Kazanlar · Çelik konstrüksiyon · Yedek parçalar",fConcept:"Site konsepti. Tasarım:",sent:"Teşekkürler! Bu, konseptin demo formudur",title:"Marel — kurumsal site konsepti"},
+en:{me:"Alina Rysmendieva",banner:"Website concept for Marel LLC. Not the company's official website. Design:",n1:"Products",n2:"Projects",n3:"About",n4:"News",n5:"Contacts",kp:"Request a quote",
+eyebrow:"Industrial equipment · Kyrgyzstan",h1:"Water treatment, boilers and steel structures for industrial facilities",lead:"We design, manufacture and commission water treatment and heating systems, fabricate steel structures and supply spare parts for equipment.",cta1:"Get a quote",wa:"Message on WhatsApp",
+dirH:"What we do",dirSub:"Five business lines, each with its own page: specifications, catalogue and project examples. Water treatment runs under the TazaEco brand.",
+d1t:"Wastewater treatment · TazaEco",d1p:"Turnkey treatment plants: design, manufacturing, installation and commissioning.",d2t:"Water filtration",d2p:"Water conditioning and filtration systems for process needs.",d3t:"Industrial boilers",d3p:"Heating boilers for workshops, warehouses and facilities.",d4t:"Steel structures",d4p:"Steel structures fabricated to the client's drawings.",d5t:"Spare parts",d5p:"Spare parts and components for equipment.",more:"Learn more →",
+whyH:"Why Marel",st1:"water treatment systems installed in Bishkek and the regions",st2:"types of equipment in stock and to order, delivered nationwide",st3b:"Turnkey",st3:"from site survey and design to installation and service",st4:"days from design to commissioning a treatment plant",
+prH:"Our projects",prAll:"All projects →",t1:"Water treatment",t2:"Boilers",t3:"Steel structures",pt:"[Project name, city]",pd:"Task, solution and result: [project description]",ill:"Illustration — a project photo will go here",
+howH:"How we work",s1t:"Request",s1d:"You describe the task in the form or on WhatsApp",s2t:"Survey",s2d:"An engineer studies the site and its parameters",s3t:"Design and quote",s3d:"Solution, timeline and cost estimate",s4t:"Manufacturing and installation",s4d:"Equipment is built and installed",s5t:"Service",s5d:"Commissioning, training and maintenance",
+qH:"Request a quote",qP:"Describe your task — an engineer will contact you, clarify the site parameters and prepare an estimate.",qWa:"Faster on WhatsApp",
+fName:"Name",fNameP:"How should we address you",fCo:"Company",fCoP:"Organisation name",fTel:"Phone / WhatsApp",fDir:"Business line",o1:"Wastewater treatment",o2:"Water filtration",o3:"Industrial boilers",o4:"Steel structures",o5:"Spare parts",fTask:"Task",fTaskP:"Site, volumes, timing",fSend:"Send request",
+nwH:"News and articles",date:"[date]",nw1:"[Headline about a plant commissioning]",nw2:"How to choose a wastewater treatment system for a production site",nw3:"Solid-fuel or gas industrial boiler: which pays off",
+fAbout:"Industrial water treatment, boilers, steel structures and spare parts",fAddrH:"Address",fAddr:"143 Moskovskaya St, Bishkek, 722300, Kyrgyzstan",fConH:"Contact",fTelL:"Phone / WhatsApp:",fTaza:"TazaEco water treatment:",fProdH:"Products",fProd:"Wastewater treatment · Filtration · Boilers · Steel structures · Spare parts",fConcept:"Website concept. Design:",sent:"Thank you! This is a demo form of the concept",title:"Marel — corporate website concept"},
+ru:{sent:"Спасибо! Это демо-форма концепта",title:"Marel — концепт корпоративного сайта"}};
+var RU={};document.querySelectorAll('[data-i]').forEach(function(e){RU[e.getAttribute('data-i')]=e.textContent});document.querySelectorAll('[data-ph]').forEach(function(e){RU[e.getAttribute('data-ph')]=e.placeholder});
+var cur='ru';
+function setLang(l){cur=l;var d=l==='ru'?RU:T[l];document.documentElement.lang=l;
+document.querySelectorAll('[data-i]').forEach(function(e){var k=e.getAttribute('data-i');if(d[k]!=null)e.textContent=d[k]});
+document.querySelectorAll('[data-ph]').forEach(function(e){var k=e.getAttribute('data-ph');if(d[k]!=null)e.placeholder=d[k]});
+document.title=T[l].title;
+document.querySelectorAll('.langs button[data-l]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});
+try{localStorage.setItem('marel-site-lang',l)}catch(e){}}
+document.querySelectorAll('.langs button[data-l]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
+var init='ru';try{var q=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('marel-site-lang');init=(q&&T[q])?q:((s&&T[s])?s:'ru')}catch(e){}
+setLang(init);
+var hdr=document.getElementById('hdr'),bg=document.getElementById('burger');
+bg.addEventListener('click',function(){var o=hdr.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#drawer a').forEach(function(a){a.addEventListener('click',function(){hdr.classList.remove('open');bg.setAttribute('aria-expanded',false)})});
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.textContent=(T[cur]||T.ru).sent});
+</script>
 </body>
 </html>
