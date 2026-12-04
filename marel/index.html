@@ -37,6 +37,13 @@ html[data-l="tr"] .sw [data-set="tr"],html[data-l="ru"] .sw [data-set="ru"]{back
 .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center;padding-top:48px;padding-bottom:96px}
 .hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;filter:grayscale(1)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.facts span{font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px}
+.tl{list-style:none;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tl b{font-size:14px;color:var(--muted);font-weight:600}
+.tl h3{font-size:19px;margin-bottom:4px}
+.tl p{color:var(--muted);font-size:15px}
 .concept{background:var(--dark);color:#f2f2f2;border-radius:24px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .concept .lead{color:#c9c9c9}
 .concept ul{list-style:none;display:grid;gap:12px;font-size:16px;color:#e6e6e6}
@@ -73,7 +80,12 @@ footer h2{font-size:clamp(48px,8vw,120px)}
  .concept{padding:32px 24px}
  .cases{grid-template-columns:1fr}
  .steps{grid-template-columns:1fr 1fr}
- .match td:first-child{width:40%}
+ .match thead{display:none}
+ .match tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+ .match td{display:block;border:0;padding:2px 0}
+ .match td:first-child{width:auto;margin-bottom:4px}
+ .tl li{grid-template-columns:1fr;gap:4px}
+ .hero{padding-top:24px;padding-bottom:64px;gap:32px}
  section{padding:64px 0}
 }
 </style>
@@ -100,6 +112,12 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 <div class="row">
 <a class="btn" href="concept.html" data-lang-link><span class="tr">Marel site konseptini aç</span><span class="ru">Открыть концепт сайта Marel</span></a>
 <a class="btn o" href="#contact"><span class="tr">İletişime geç</span><span class="ru">Связаться</span></a>
+</div>
+<div class="facts">
+<span class="tr">2022'den beri UX/UI</span><span class="ru">В UX/UI с 2022 года</span>
+<span class="tr">Bişkek</span><span class="ru">Бишкек</span>
+<span>RU · EN · TR</span>
+<span class="tr">Yarı zamanlı veya proje bazlı</span><span class="ru">Частичная занятость или проект</span>
 </div>
 </div>
 <img src="../assets/hero_portrait.png" alt="Alina Rysmendieva">
@@ -142,26 +160,40 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 <thead><tr><th>İlandan</th><th>Kanıt</th></tr></thead>
 <tbody>
 <tr><td>Sıfırdan site ve yayına alma</td><td>Pilates eğitmeni sitesi: araştırma, yapı, metinler, tasarım, kodlama ve yayına alma — tek başıma, 1 günde. Canlı adres: <a href="https://vasilya-pilates.github.io">vasilya-pilates.github.io</a></td></tr>
-<tr><td>HTML, CSS, JavaScript</td><td>Eğitmen sitesini, bu portfolyoyu ve Marel konseptini kendim hazırlayıp GitHub Pages'te yayınladım</td></tr>
+<tr><td>HTML, CSS, JavaScript</td><td>Siteleri HTML/CSS/JS ile ve yapay zekâ araçlarının desteğiyle hazırlayıp GitHub Pages'te yayınlıyorum: eğitmen sitesi, bu portfolyo ve Marel konsepti. WordPress ve Tilda ile çalışmaya hazırım</td></tr>
 <tr><td>Figma</td><td>Tüm projelerimi araştırmadan prototipe kadar Figma'da tasarladım</td></tr>
 <tr><td>UX ve satış getiren site</td><td>Eğitmen sitesi için müşterilerle 63 görüşme yaptım; yapıyı insanların stüdyoyu neden seçtiğine göre kurdum. 7 öğrenciden 6'sı siteyi anlaşılır buldu</td></tr>
 <tr><td>Çok dilli yapı</td><td>Rusça, İngilizce ve konuşma düzeyinde Türkçe — Türkçe ve İngilizce sürümlerde yardımcı olabilirim</td></tr>
 <tr><td>Kurumsal tasarım ve güven</td><td>Mimarlık eğitimi: endüstriyel tesisleri, çizimleri ve konstrüksiyonları anlıyorum. Artis Construction inşaat şirketinin Instagram hesabını yönettim</td></tr>
 <tr><td>Sosyal medya</td><td>SMM deneyimi: içerik, çekim ve hesap tasarımı</td></tr>
+<tr><td>Çalışma şekli</td><td>Yarı zamanlı (3/2), uzaktan veya hibrit — ilandaki format bana uygun</td></tr>
 </tbody>
 </table>
 <table class="match ru">
 <thead><tr><th>Из вакансии</th><th>Подтверждение</th></tr></thead>
 <tbody>
 <tr><td>Сайт с нуля и его запуск</td><td>Сайт тренера по пилатесу: исследование, структура, тексты, дизайн, вёрстка и запуск — одна, за 1 день. Живой адрес: <a href="https://vasilya-pilates.github.io">vasilya-pilates.github.io</a></td></tr>
-<tr><td>HTML, CSS, JavaScript</td><td>Сама собрала и опубликовала на GitHub Pages и сайт тренера, и это портфолио, и концепт Marel</td></tr>
+<tr><td>HTML, CSS, JavaScript</td><td>Собираю сайты на HTML/CSS/JS с помощью AI-инструментов и запускаю на GitHub Pages: сайт тренера, это портфолио, концепт Marel. Готова работать в WordPress и Tilda</td></tr>
 <tr><td>Figma</td><td>Все кейсы спроектированы в Figma: от исследования до прототипа</td></tr>
 <tr><td>UX и сайт, который продаёт</td><td>Для сайта тренера провела 63 разговора с клиентами: структуру строила по тому, почему люди выбирают студию. 6 из 7 учеников назвали сайт понятным</td></tr>
 <tr><td>Многоязычность</td><td>Русский, английский, разговорный турецкий — помогу с турецкой и английской версиями</td></tr>
 <tr><td>Корпоративный дизайн и доверие</td><td>Архитектурное образование: понимаю промышленные объекты, чертежи и конструкции. Вела Instagram строительной компании Artis Construction</td></tr>
 <tr><td>Соцсети</td><td>Опыт SMM: контент, съёмка и оформление аккаунтов</td></tr>
+<tr><td>Формат работы</td><td>Частичная занятость 3/2, удалённо или гибрид — формат из вакансии мне подходит</td></tr>
 </tbody>
 </table>
+</div>
+</section>
+
+<section>
+<div class="w">
+<h2><span class="tr">Deneyim</span><span class="ru">Опыт</span></h2>
+<ol class="tl">
+<li><b><span class="tr">2026</span><span class="ru">2026</span></b><div><h3 class="tr">Pilates eğitmeni sitesi</h3><h3 class="ru">Сайт тренера по пилатесу</h3><p class="tr">Tek başıma: müşteri araştırması, yapı, metinler, tasarım, kodlama ve yayın. Site yayında.</p><p class="ru">Одна: исследование клиентов, структура, тексты, дизайн, вёрстка и запуск. Сайт работает.</p></div></li>
+<li><b><span class="tr">2023 — günümüz</span><span class="ru">2023 — сейчас</span></b><div><h3>Healthy Back</h3><p class="tr">Kurucu ortak ve tek ürün tasarımcısı. Prosperity Cup Kyrgyzstan 2023'te ilk 3.</p><p class="ru">Сооснователь и единственный продуктовый дизайнер. Топ-3 Prosperity Cup Kyrgyzstan 2023.</p></div></li>
+<li><b><span class="tr">Ara 2022 — Tem 2023</span><span class="ru">Дек 2022 — июл 2023</span></b><div><h3>WeDevX</h3><p class="tr">Ürün tasarımcısı, uzaktan. Mentorluk platformu 0 → MVP, Antler hızlandırıcısı.</p><p class="ru">Продакт-дизайнер, удалённо. Платформа менторства 0 → MVP, акселератор Antler.</p></div></li>
+<li><b><span class="tr">Daha önce</span><span class="ru">До этого</span></b><div><h3 class="tr">Mimarlık, iç mimari, SMM</h3><h3 class="ru">Архитектура, интерьеры, SMM</h3><p class="tr">Mimarlık eğitimi (KRSU), iç mekân projeleri; Master Plova ve Artis Construction için Instagram.</p><p class="ru">Архитектурное образование (КРСУ), проекты интерьеров; Instagram для Master Plova и Artis Construction.</p></div></li>
+</ol>
 </div>
 </section>
 
