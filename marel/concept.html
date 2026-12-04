@@ -92,6 +92,8 @@ footer{background:#0D1822;color:#C9D5E0}
 .fgrid b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
 .fbot{border-top:1px solid #2A3B4B;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#9FB8CF}
 .fbot a{color:#9FB8CF;text-decoration:underline}
+.back{position:fixed;left:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:8px;background:#FFF4D6;color:#5A4400;border:1px solid #E9D49A;border-radius:999px;padding:0 18px 0 14px;height:52px;font-weight:600;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.back:hover{color:#3D2E00;background:#FFEBB8}
 .wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:30px;background:#1F8F4E;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:30}
 /* tablet */
 @media (max-width:1100px){
@@ -131,6 +133,7 @@ footer{background:#0D1822;color:#C9D5E0}
  form.card{grid-template-columns:1fr;padding:20px}
  .fgrid{grid-template-columns:1fr}
  .wa{width:56px;height:56px;right:16px;bottom:16px}
+ .back{left:16px;bottom:16px;height:48px;font-size:14px;padding:0 14px 0 12px}
 }
 </style>
 </head>
@@ -154,7 +157,7 @@ footer{background:#0D1822;color:#C9D5E0}
 <button type="button" class="burger" aria-label="Menu" aria-expanded="false" id="burger"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <div class="drawer" id="drawer">
-<a href="#directions" data-i="n1">Продукция</a><a href="#projects" data-i="n2">Проекты</a><a href="#about" data-i="n3">О компании</a><a href="#news" data-i="n4">Новости</a><a href="#contacts" data-i="n5">Контакты</a><a href="#quote" data-i="kp" style="color:#0A5FA8">Запросить КП</a>
+<a href="#directions" data-i="n1">Продукция</a><a href="#projects" data-i="n2">Проекты</a><a href="#about" data-i="n3">О компании</a><a href="#news" data-i="n4">Новости</a><a href="#contacts" data-i="n5">Контакты</a><a href="#quote" data-i="kp" style="color:#0A5FA8">Запросить КП</a><a href="./" class="backlink" data-i="back2" style="background:#FFF4D6;color:#5A4400">← Портфолио Алины Рысмендиевой</a>
 </div>
 </header>
 
@@ -267,11 +270,12 @@ footer{background:#0D1822;color:#C9D5E0}
 </div>
 </footer>
 
+<a href="./" class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i="back">Портфолио Алины</span></a>
 <a href="#" class="wa" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5L3 21z"/></svg></a>
 
 <script>
 var T={
-tr:{me:"Alina Rysmendieva",banner:"Marel LLC için site konsepti. Şirketin resmi sitesi değildir. Tasarım:",n1:"Ürünler",n2:"Projeler",n3:"Hakkımızda",n4:"Haberler",n5:"İletişim",kp:"Teklif iste",
+tr:{back:"Alina'nın portfolyosu",back2:"← Alina Rysmendieva'nın portfolyosu",me:"Alina Rysmendieva",banner:"Marel LLC için site konsepti. Şirketin resmi sitesi değildir. Tasarım:",n1:"Ürünler",n2:"Projeler",n3:"Hakkımızda",n4:"Haberler",n5:"İletişim",kp:"Teklif iste",
 eyebrow:"Endüstriyel ekipman · Kırgızistan",h1:"Endüstriyel tesisler için su arıtma, kazanlar ve çelik konstrüksiyon",lead:"Su arıtma ve ısıtma sistemlerini tasarlıyor, üretiyor ve devreye alıyoruz; çelik konstrüksiyon üretiyor ve ekipman yedek parçaları tedarik ediyoruz.",cta1:"Fiyat teklifi alın",wa:"WhatsApp'tan yazın",
 dirH:"Faaliyet alanları",dirSub:"Beş faaliyet alanı; her birinin teknik özellikler, katalog ve proje örnekleri içeren kendi sayfası var. Su arıtma — TazaEco markasıyla.",
 d1t:"Atık su arıtma · TazaEco",d1p:"Anahtar teslim arıtma tesisleri: proje, üretim, montaj ve devreye alma.",d2t:"Su filtrasyonu",d2p:"Proses ihtiyaçları için su hazırlama ve filtrasyon sistemleri.",d3t:"Endüstriyel kazanlar",d3p:"Atölyeler, depolar ve tesisler için ısıtma kazanları.",d4t:"Çelik konstrüksiyon",d4p:"Müşteri çizimlerine göre çelik konstrüksiyon üretimi.",d5t:"Yedek parçalar",d5p:"Ekipman için yedek parça ve bileşenler.",more:"Detaylı →",
@@ -282,7 +286,7 @@ qH:"Fiyat teklifi isteyin",qP:"Görevi anlatın — mühendisimiz sizinle ileti�
 fName:"Ad",fNameP:"Size nasıl hitap edelim",fCo:"Şirket",fCoP:"Kuruluş adı",fTel:"Telefon / WhatsApp",fDir:"Faaliyet alanı",o1:"Atık su arıtma",o2:"Su filtrasyonu",o3:"Endüstriyel kazanlar",o4:"Çelik konstrüksiyon",o5:"Yedek parçalar",fTask:"Görev",fTaskP:"Tesis, hacimler, süreler",fSend:"Talebi gönder",
 nwH:"Haberler ve makaleler",date:"[tarih]",nw1:"[Tesis devreye alma haberi başlığı]",nw2:"Üretim tesisi için atık su arıtma sistemi nasıl seçilir",nw3:"Katı yakıtlı mı, gazlı mı endüstriyel kazan: hangisi daha avantajlı",
 fAbout:"Endüstriyel su arıtma, kazanlar, çelik konstrüksiyon ve yedek parçalar",fAddrH:"Adres",fAddr:"Moskovskaya Cad. 143, Bişkek, 722300, Kırgızistan",fConH:"İletişim",fTelL:"Telefon / WhatsApp:",fTaza:"TazaEco su arıtma:",fProdH:"Ürünler",fProd:"Atık su arıtma · Filtrasyon · Kazanlar · Çelik konstrüksiyon · Yedek parçalar",fConcept:"Site konsepti. Tasarım:",src:"Rakamlar tazaeco.kg'den alınmıştır — yayından önce şirketle teyit edilecek.",sent:"Teşekkürler! Bu, konseptin demo formudur",title:"Marel — kurumsal site konsepti"},
-en:{me:"Alina Rysmendieva",banner:"Website concept for Marel LLC. Not the company's official website. Design:",n1:"Products",n2:"Projects",n3:"About",n4:"News",n5:"Contacts",kp:"Request a quote",
+en:{back:"Alina's portfolio",back2:"← Alina Rysmendieva's portfolio",me:"Alina Rysmendieva",banner:"Website concept for Marel LLC. Not the company's official website. Design:",n1:"Products",n2:"Projects",n3:"About",n4:"News",n5:"Contacts",kp:"Request a quote",
 eyebrow:"Industrial equipment · Kyrgyzstan",h1:"Water treatment, boilers and steel structures for industrial facilities",lead:"We design, manufacture and commission water treatment and heating systems, fabricate steel structures and supply spare parts for equipment.",cta1:"Get a quote",wa:"Message on WhatsApp",
 dirH:"What we do",dirSub:"Five business lines, each with its own page: specifications, catalogue and project examples. Water treatment runs under the TazaEco brand.",
 d1t:"Wastewater treatment · TazaEco",d1p:"Turnkey treatment plants: design, manufacturing, installation and commissioning.",d2t:"Water filtration",d2p:"Water conditioning and filtration systems for process needs.",d3t:"Industrial boilers",d3p:"Heating boilers for workshops, warehouses and facilities.",d4t:"Steel structures",d4p:"Steel structures fabricated to the client's drawings.",d5t:"Spare parts",d5p:"Spare parts and components for equipment.",more:"Learn more →",
@@ -301,7 +305,8 @@ document.querySelectorAll('[data-i]').forEach(function(e){var k=e.getAttribute('
 document.querySelectorAll('[data-ph]').forEach(function(e){var k=e.getAttribute('data-ph');if(d[k]!=null)e.placeholder=d[k]});
 document.title=T[l].title;
 document.querySelectorAll('.langs button[data-l]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});
-try{localStorage.setItem('marel-site-lang',l)}catch(e){}}
+try{localStorage.setItem('marel-site-lang',l)}catch(e){}
+var pl=l==='ru'?'ru':'tr';document.querySelectorAll('#back,.backlink,.concept a,.fbot a[data-i=me]').forEach(function(a){var base=a.getAttribute('href').split('?')[0];a.setAttribute('href',base+'?lang='+pl)})}
 document.querySelectorAll('.langs button[data-l]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
 var init='ru';try{var q=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('marel-site-lang');init=(q&&T[q])?q:((s&&T[s])?s:'ru')}catch(e){}
 setLang(init);
