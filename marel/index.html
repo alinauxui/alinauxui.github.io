@@ -1,19 +1,23 @@
 <!doctype html>
-<html lang="ru">
+<html lang="tr" data-l="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Алина Рысмендиева — веб-дизайнер для Marel LLC</title>
-<meta name="description" content="Отклик Алины Рысмендиевой на вакансию веб-дизайнера Marel LLC: концепт сайта, кейсы, навыки.">
-<meta property="og:title" content="Алина Рысмендиева — веб-дизайнер для Marel LLC">
+<title>Alina Rysmendieva — Marel LLC için web tasarımcı</title>
+<meta name="description" content="Alina Rysmendieva'nın Marel LLC web tasarımcı ilanına başvurusu: site konsepti, projeler, beceriler.">
+<meta property="og:title" content="Alina Rysmendieva — Marel LLC için web tasarımcı">
 <meta property="og:image" content="https://alinauxui.github.io/assets/hero_portrait.png">
+<script>
+(function(){var l='tr';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ru'||q==='tr'){l=q}else{var s=localStorage.getItem('marel-lang');if(s==='ru'||s==='tr')l=s}}catch(e){}document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#111;--paper:#FAFAFA;--muted:#5f5f5f;--line:#dcdcdc;--dark:#0D0D0D}
 *{box-sizing:border-box;margin:0;padding:0}
+html[data-l="tr"] .ru,html[data-l="ru"] .tr{display:none!important}
 body{background:var(--paper);color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:inherit}
 .w{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -23,8 +27,11 @@ h2{font-size:clamp(28px,4vw,56px);font-weight:800;line-height:1;text-transform:u
 .serif{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;text-transform:none;letter-spacing:0}
 .lead{font-size:clamp(17px,1.5vw,21px);color:var(--muted);max-width:56ch}
 section{padding:88px 0;border-top:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:1200px;margin:0 auto;font-size:14px;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;max-width:1200px;margin:0 auto;font-size:14px;font-weight:600}
 .top a{text-decoration:none}
+.sw{display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.sw button{border:0;background:transparent;font:inherit;font-weight:700;font-size:13px;padding:10px 16px;min-height:40px;cursor:pointer;color:var(--ink)}
+html[data-l="tr"] .sw [data-set="tr"],html[data-l="ru"] .sw [data-set="ru"]{background:var(--ink);color:#fff}
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:16px 28px;border-radius:999px;font-weight:700;font-size:15px}
 .btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center;padding:48px 0 96px}
@@ -73,31 +80,50 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 </head>
 <body>
 
-<div class="top"><a href="/">ALINA RYS</a><a href="#contact">Связаться</a></div>
+<div class="top">
+<a href="/">ALINA RYS</a>
+<div style="display:flex;align-items:center;gap:16px">
+<div class="sw" role="group" aria-label="Dil / Язык">
+<button type="button" data-set="tr" lang="tr">TR</button>
+<button type="button" data-set="ru" lang="ru">RU</button>
+</div>
+<a href="#contact"><span class="tr">İletişim</span><span class="ru">Связаться</span></a>
+</div>
+</div>
 
 <div class="w hero">
 <div>
-<p class="eyebrow">Отклик на вакансию · Веб-дизайнер · Marel LLC</p>
-<h1 style="margin-top:20px">Месут-бей, <span class="serif">здравствуйте</span></h1>
-<p class="lead" style="margin-top:28px">Я Алина Рысмендиева, UX/UI и веб-дизайнер из Бишкека, по образованию архитектор. Собрала на этой странице всё, что относится к вашей вакансии: концепт сайта Marel, мои сайты и то, как я бы запустила ваш.</p>
+<p class="eyebrow"><span class="tr">Başvuru · Web Tasarımcı · Marel LLC</span><span class="ru">Отклик на вакансию · Веб-дизайнер · Marel LLC</span></p>
+<h1 style="margin-top:20px"><span class="tr">Mesut Bey, <span class="serif">merhaba</span></span><span class="ru">Месут-бей, <span class="serif">здравствуйте</span></span></h1>
+<p class="lead tr" style="margin-top:28px">Ben Alina Rysmendieva, Bişkek'te UX/UI ve web tasarımcıyım; mimarlık eğitimi aldım. İlanınızla ilgili her şeyi bu sayfada topladım: Marel web sitesi konsepti, yaptığım siteler ve sizin sitenizi nasıl hayata geçireceğim.</p>
+<p class="lead ru" style="margin-top:28px">Я Алина Рысмендиева, UX/UI и веб-дизайнер из Бишкека, по образованию архитектор. Собрала на этой странице всё, что относится к вашей вакансии: концепт сайта Marel, мои сайты и то, как я бы запустила ваш.</p>
 <div class="row">
-<a class="btn" href="concept.html">Открыть концепт сайта Marel</a>
-<a class="btn o" href="#contact">Связаться</a>
+<a class="btn" href="concept.html"><span class="tr">Marel site konseptini aç</span><span class="ru">Открыть концепт сайта Marel</span></a>
+<a class="btn o" href="#contact"><span class="tr">İletişime geç</span><span class="ru">Связаться</span></a>
 </div>
 </div>
-<img src="../assets/hero_portrait.png" alt="Алина Рысмендиева">
+<img src="../assets/hero_portrait.png" alt="Alina Rysmendieva">
 </div>
 
 <section>
 <div class="w">
 <div class="concept">
 <div>
-<p class="eyebrow" style="color:#9a9a9a">Сделала до собеседования</p>
-<h2 style="margin:16px 0 20px">Концепт <span class="serif">сайта Marel</span></h2>
-<p class="lead">Изучила вакансию, tazaeco.kg и сайты конкурентов в Кыргызстане, России и Турции. Собрала главную страницу, где все направления компании живут на одном сайте и ведут к заявке.</p>
-<div class="row"><a class="btn l" href="concept.html">Смотреть концепт</a></div>
+<p class="eyebrow" style="color:#9a9a9a"><span class="tr">Mülakattan önce hazırladım</span><span class="ru">Сделала до собеседования</span></p>
+<h2 style="margin:16px 0 20px"><span class="tr">Marel <span class="serif">site konsepti</span></span><span class="ru">Концепт <span class="serif">сайта Marel</span></span></h2>
+<p class="lead tr">İlanı, tazaeco.kg'yi ve Kırgızistan, Rusya ve Türkiye'deki rakip siteleri inceledim. Şirketin tüm faaliyet alanlarını tek bir sitede toplayan ve ziyaretçiyi teklif talebine yönlendiren bir ana sayfa hazırladım.</p>
+<p class="lead ru">Изучила вакансию, tazaeco.kg и сайты конкурентов в Кыргызстане, России и Турции. Собрала главную страницу, где все направления компании живут на одном сайте и ведут к заявке.</p>
+<div class="row"><a class="btn l" href="concept.html"><span class="tr">Konsepti incele</span><span class="ru">Смотреть концепт</span></a></div>
 </div>
-<ul>
+<ul class="tr">
+<li>Beş faaliyet alanı: atık su arıtma (TazaEco), filtrasyon, kazanlar, çelik konstrüksiyon, yedek parça</li>
+<li>RU / KG / TR / EN dil seçimi</li>
+<li>Faaliyet alanı seçilebilen teklif talep formu</li>
+<li>Her ekranda WhatsApp</li>
+<li>Projeler, çalışma süreci ve Google'da görünürlük için blog</li>
+<li>Duyarlı tasarım: sayfa telefonda da bilgisayarda da aynı şekilde çalışır</li>
+</ul>
+<ul class="ru">
 <li>Пять направлений: очистка сточных вод (TazaEco), фильтрация, котлы, металлоконструкции, запчасти</li>
 <li>Переключатель языков RU / KG / TR / EN</li>
 <li>Запрос коммерческого предложения с выбором направления</li>
@@ -111,8 +137,20 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 
 <section>
 <div class="w">
-<h2>Что вы ищете — <span class="serif">что у меня есть</span></h2>
-<table class="match">
+<h2><span class="tr">Aradığınız — <span class="serif">bende olan</span></span><span class="ru">Что вы ищете — <span class="serif">что у меня есть</span></span></h2>
+<table class="match tr">
+<thead><tr><th>İlandan</th><th>Kanıt</th></tr></thead>
+<tbody>
+<tr><td>Sıfırdan site ve yayına alma</td><td>Pilates eğitmeni sitesi: araştırma, yapı, metinler, tasarım, kodlama ve yayına alma — tek başıma, 1 günde. Canlı adres: <a href="https://vasilya-pilates.github.io">vasilya-pilates.github.io</a></td></tr>
+<tr><td>HTML, CSS, JavaScript</td><td>Eğitmen sitesini, bu portfolyoyu ve Marel konseptini kendim hazırlayıp GitHub Pages'te yayınladım</td></tr>
+<tr><td>Figma</td><td>Tüm projelerimi araştırmadan prototipe kadar Figma'da tasarladım</td></tr>
+<tr><td>UX ve satış getiren site</td><td>Eğitmen sitesi için müşterilerle 63 görüşme yaptım; yapıyı insanların stüdyoyu neden seçtiğine göre kurdum. 7 öğrenciden 6'sı siteyi anlaşılır buldu</td></tr>
+<tr><td>Çok dilli yapı</td><td>Rusça, İngilizce ve konuşma düzeyinde Türkçe — Türkçe ve İngilizce sürümlerde yardımcı olabilirim</td></tr>
+<tr><td>Kurumsal tasarım ve güven</td><td>Mimarlık eğitimi: endüstriyel tesisleri, çizimleri ve konstrüksiyonları anlıyorum. Artis Construction inşaat şirketinin Instagram hesabını yönettim</td></tr>
+<tr><td>Sosyal medya</td><td>SMM deneyimi: içerik, çekim ve hesap tasarımı</td></tr>
+</tbody>
+</table>
+<table class="match ru">
 <thead><tr><th>Из вакансии</th><th>Подтверждение</th></tr></thead>
 <tbody>
 <tr><td>Сайт с нуля и его запуск</td><td>Сайт тренера по пилатесу: исследование, структура, тексты, дизайн, вёрстка и запуск — одна, за 1 день. Живой адрес: <a href="https://vasilya-pilates.github.io">vasilya-pilates.github.io</a></td></tr>
@@ -129,20 +167,39 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 
 <section>
 <div class="w">
-<h2>Кейсы <span class="serif">по теме</span></h2>
+<h2><span class="tr">İlgili <span class="serif">projeler</span></span><span class="ru">Кейсы <span class="serif">по теме</span></span></h2>
 <div class="cases">
-<a class="card" href="https://www.behance.net/gallery/258279657/sajt-trenera-po-pilatesu-vasili-kadnichanskoj"><img src="../cases/vasilya-cover.jpg" alt="Сайт тренера по пилатесу"><div><b>Сайт тренера по пилатесу</b><p>Сайт с нуля: 63 разговора с клиентами, структура, тексты, дизайн, вёрстка, запуск. Данные тренер правит сама в Google Таблице.</p><span>Кейс на Behance →</span></div></a>
-<a class="card" href="https://www.behance.net/gallery/257196501/Healthy-Back-zdorovaja-spina"><img src="../cases/hb-cover.jpg" alt="Healthy Back"><div><b>Healthy Back</b><p>Сооснователь и продуктовый дизайнер. 219 ответов в анкетах, прототип проверен на 10 людях. Топ-3 Prosperity Cup Kyrgyzstan 2023.</p><span>Кейс на Behance →</span></div></a>
-<a class="card" href="https://www.behance.net/gallery/257139383/WeDevX-platforma-mentorstva-dlja-studentov-IT-kursov"><img src="../cases/wedevx-cover.jpg" alt="WeDevX"><div><b>WeDevX</b><p>Продакт-дизайнер платформы менторства, удалённо. От идеи до MVP за 8 месяцев, стартап прошёл акселератор Antler.</p><span>Кейс на Behance →</span></div></a>
+<a class="card" href="https://www.behance.net/gallery/258279657/sajt-trenera-po-pilatesu-vasili-kadnichanskoj"><img src="../cases/vasilya-cover.jpg" alt=""><div>
+<b class="tr">Pilates eğitmeni sitesi</b><b class="ru">Сайт тренера по пилатесу</b>
+<p class="tr">Sıfırdan site: müşterilerle 63 görüşme, yapı, metinler, tasarım, kodlama, yayın. Eğitmen site verilerini Google E-Tablolar'dan kendisi güncelliyor.</p>
+<p class="ru">Сайт с нуля: 63 разговора с клиентами, структура, тексты, дизайн, вёрстка, запуск. Данные тренер правит сама в Google Таблице.</p>
+<span><span class="tr">Behance'te incele →</span><span class="ru">Кейс на Behance →</span></span></div></a>
+<a class="card" href="https://www.behance.net/gallery/257196501/Healthy-Back-zdorovaja-spina"><img src="../cases/hb-cover.jpg" alt=""><div>
+<b>Healthy Back</b>
+<p class="tr">Kurucu ortak ve ürün tasarımcısı. Anketlerde 219 yanıt, prototip 10 kişiyle test edildi. Prosperity Cup Kyrgyzstan 2023'te ilk 3.</p>
+<p class="ru">Сооснователь и продуктовый дизайнер. 219 ответов в анкетах, прототип проверен на 10 людях. Топ-3 Prosperity Cup Kyrgyzstan 2023.</p>
+<span><span class="tr">Behance'te incele →</span><span class="ru">Кейс на Behance →</span></span></div></a>
+<a class="card" href="https://www.behance.net/gallery/257139383/WeDevX-platforma-mentorstva-dlja-studentov-IT-kursov"><img src="../cases/wedevx-cover.jpg" alt=""><div>
+<b>WeDevX</b>
+<p class="tr">Mentorluk platformunda ürün tasarımcısı, uzaktan. Fikirden MVP'ye 8 ayda; girişim Antler hızlandırma programından geçti.</p>
+<p class="ru">Продакт-дизайнер платформы менторства, удалённо. От идеи до MVP за 8 месяцев, стартап прошёл акселератор Antler.</p>
+<span><span class="tr">Behance'te incele →</span><span class="ru">Кейс на Behance →</span></span></div></a>
 </div>
-<div class="row"><a class="btn o" href="/">Всё портфолио</a><a class="btn o" href="https://www.behance.net/rys2">Behance</a></div>
+<div class="row"><a class="btn o" href="/"><span class="tr">Tüm portfolyo</span><span class="ru">Всё портфолио</span></a><a class="btn o" href="https://www.behance.net/rys2">Behance</a></div>
 </div>
 </section>
 
 <section>
 <div class="w">
-<h2>Как я бы запустила <span class="serif">сайт Marel</span></h2>
-<ol class="steps">
+<h2><span class="tr">Marel sitesini <span class="serif">nasıl kurarım</span></span><span class="ru">Как я бы запустила <span class="serif">сайт Marel</span></span></h2>
+<ol class="steps tr">
+<li><b>01</b><h3>Tanışma</h3><p>Sizinle ve mühendislerle görüşme: müşteriler, projeler, neyi göstermek önemli</p></li>
+<li><b>02</b><h3>Yapı ve SEO</h3><p>4 dilde site haritası, faaliyet alanı sayfaları, müşterilerin Google aramaları</p></li>
+<li><b>03</b><h3>Figma'da tasarım</h3><p>Ana sayfa, faaliyet alanı, katalog, proje — bilgisayar ve telefon için</p></li>
+<li><b>04</b><h3>Kodlama ve yayın</h3><p>Hızlı ve duyarlı site, teklif formu, WhatsApp, analitik</p></li>
+<li><b>05</b><h3>Destek</h3><p>Yeni projeler, haberler, katalog ve site güvenliği</p></li>
+</ol>
+<ol class="steps ru">
 <li><b>01</b><h3>Знакомство</h3><p>Разговор с вами и инженерами: клиенты, объекты, что важно показать</p></li>
 <li><b>02</b><h3>Структура и SEO</h3><p>Карта сайта на 4 языках, страницы направлений, запросы клиентов в Google</p></li>
 <li><b>03</b><h3>Дизайн в Figma</h3><p>Главная, направление, каталог, объект — на компьютере и телефоне</p></li>
@@ -154,20 +211,26 @@ footer h2{font-size:clamp(48px,8vw,120px)}
 
 <section>
 <div class="w">
-<h2>Языки</h2>
-<div class="langs"><span>Русский</span><span>English</span><span>Türkçe — разговорный</span></div>
+<h2><span class="tr">Diller</span><span class="ru">Языки</span></h2>
+<div class="langs tr"><span>Rusça</span><span>İngilizce</span><span>Türkçe — konuşma düzeyinde</span></div>
+<div class="langs ru"><span>Русский</span><span>English</span><span>Türkçe — разговорный</span></div>
 </div>
 </section>
 
 <footer id="contact">
 <div class="w">
-<h2 class="serif">Давайте обсудим</h2>
+<h2 class="serif"><span class="tr">Görüşelim</span><span class="ru">Давайте обсудим</span></h2>
 <div class="contacts">
-<div><small>Почта</small><a href="mailto:alinauxui97@gmail.com">alinauxui97@gmail.com</a></div>
+<div><small><span class="tr">E-posta</span><span class="ru">Почта</span></small><a href="mailto:alinauxui97@gmail.com">alinauxui97@gmail.com</a></div>
 <div><small>Telegram</small><a href="https://t.me/alinarysuxui">@alinarysuxui</a></div>
 <div><small>Behance</small><a href="https://www.behance.net/rys2">behance.net/rys2</a></div>
 </div>
 </div>
 </footer>
+
+<script>
+document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-set');document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;document.title=l==='ru'?'Алина Рысмендиева — веб-дизайнер для Marel LLC':'Alina Rysmendieva — Marel LLC için web tasarımcı';try{localStorage.setItem('marel-lang',l)}catch(e){}})});
+if(document.documentElement.getAttribute('data-l')==='ru'){document.title='Алина Рысмендиева — веб-дизайнер для Marel LLC'}
+</script>
 </body>
 </html>
