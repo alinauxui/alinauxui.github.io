@@ -138,8 +138,10 @@ ul,ol{padding:0;list-style:none}
 
 /* ===== Живой портрет ===== */
 .face{cursor:pointer}
-.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0}
-.face img.on{opacity:1}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;z-index:0;transition:none}
+.face img.prev{opacity:1;z-index:1}
+.face img.on{opacity:1;z-index:2;transition:opacity var(--fd,.24s) cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.face img{transition:none}}
 .face--white{background:var(--sand);isolation:isolate}
 .face--white img{mix-blend-mode:multiply}
 
@@ -426,8 +428,8 @@ ul,ol{padding:0;list-style:none}
 <!-- ===== Подход ===== -->
 <section class="panel statement grain" id="approach" aria-labelledby="approach-t">
   <div class="statement__pols" aria-hidden="true">
-    <figure class="polaroid polaroid--l"><img class="shot" src="assets/face/pxm1_pym1.webp" onerror="this.onerror=null;this.src='assets/hero_portrait.png'" alt="" loading="lazy"></figure>
-    <figure class="polaroid polaroid--r"><img class="shot" src="assets/face/px2_py0.webp" onerror="this.onerror=null;this.src='assets/about_bg_night.jpg'" alt="" loading="lazy"></figure>
+    <figure class="polaroid polaroid--l"><img class="shot" src="assets/face/px1_pym1.webp" onerror="this.onerror=null;this.src='assets/hero_portrait.png'" alt="" loading="lazy"></figure>
+    <figure class="polaroid polaroid--r"><img class="shot" src="assets/face/pxm2_py0.webp" onerror="this.onerror=null;this.src='assets/about_bg_night.jpg'" alt="" loading="lazy"></figure>
   </div>
   <div class="wrap statement__in">
     <p class="label statement__label">Мой подход</p>
@@ -829,7 +831,7 @@ ul,ol{padding:0;list-style:none}
 </script>
 
 <script>
-/* ===== Живой портрет: взгляд за курсором (сетка 5×5), моргание, улыбка на «Связаться», подмигивание по клику ===== */
+/* ===== Живой портрет: взгляд плавно следует за курсором (сетка 5×5), моргание, улыбка на «Связаться», подмигивание по клику ===== */
 (() => {
   const face = document.getElementById('face');
   if (!face) return;
@@ -837,16 +839,19 @@ ul,ol{padding:0;list-style:none}
   const PATH = 'assets/face/', EXT = '.webp';
   const STEPS = [-2, -1, 0, 1, 2];
   const n = (v) => (v < 0 ? 'm' + -v : String(v));
-  /* В кадрах px > 0 — взгляд влево по экрану, py > 0 — вниз */
+  /* В кадрах px > 0 — взгляд вправо по экрану, py > 0 — вниз */
   const key = (px, py) => 'px' + n(px) + '_py' + n(py);
   const REST = key(0, 0);
   const GRID = STEPS.flatMap((x) => STEPS.map((y) => key(x, y)));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
   const imgs = { [REST]: face.querySelector('img') };
   const bad = new Set();
-  let gaze = REST, mood = null, blinking = false, shown = imgs[REST], visible = true;
-  let lastEv = null, lastMove = 0, raf = 0, moodTimer = 0;
+  let mood = null, blinking = false, shown = imgs[REST], shownKey = REST, prev = null, visible = true;
+  let lastEv = null, lastMove = 0, moodTimer = 0, prevTimer = 0;
+  /* Взгляд: текущая (плавная) точка, цель и выбранный кадр */
+  let gx = 0, gy = 0, tx = 0, ty = 0, fx = 0, fy = 0, loop = 0, lastT = 0;
 
   const get = (k) => {
     if (!imgs[k]) {
@@ -861,36 +866,55 @@ ul,ol{padding:0;list-style:none}
     }
     return imgs[k];
   };
+  /* Новый кадр проявляется поверх старого, старый уходит только под ним — без провалов прозрачности */
   function render() {
-    let k = mood || (blinking ? 'blink' : gaze);
+    let k = mood || (blinking ? 'blink' : key(fx, fy));
     if (bad.has(k)) k = REST;
     const img = get(k);
-    if (img !== shown) { shown.classList.remove('on'); img.classList.add('on'); shown = img; }
+    if (img === shown) return;
+    const fast = k === 'blink' || shownKey === 'blink';
+    face.style.setProperty('--fd', fast ? '.07s' : (mood ? '.28s' : '.2s'));
+    if (prev && prev !== img) prev.classList.remove('prev');
+    shown.classList.remove('on'); shown.classList.add('prev');
+    img.classList.remove('prev'); img.classList.add('on');
+    prev = shown; shown = img; shownKey = k;
+    /* когда новый кадр проявился, старый убираем, чтобы его контур не выглядывал из-под нового */
+    clearTimeout(prevTimer);
+    const old = prev;
+    prevTimer = setTimeout(() => { old.classList.remove('prev'); if (prev === old) prev = null; }, fast ? 90 : 320);
   }
   const preload = () => [...GRID, 'smile', 'wink_left', 'blink'].forEach(get);
   if (document.readyState === 'complete') preload(); else addEventListener('load', preload);
 
-  /* Взгляд следит за курсором: ближе к лицу — rest, дальше — ступень сетки по каждой оси */
-  const step = (d, reach) => Math.max(-2, Math.min(2, Math.round((d / reach) * 2)));
-  const track = () => {
-    raf = 0;
+  /* Плавное движение глаз: точка взгляда догоняет цель, кадр меняется с запасом, чтобы не дрожал на границе */
+  const pickFrame = (g, f) => (Math.abs(g - f) > 0.62 ? Math.round(g) : f);
+  const tick = (t) => {
+    const dt = Math.min(64, t - (lastT || t)); lastT = t;
+    const k = calm ? 1 : 1 - Math.pow(1 - 0.16, dt / 16.7);
+    gx += (tx - gx) * k; gy += (ty - gy) * k;
+    const nx = clamp(pickFrame(gx, fx), 2), ny = clamp(pickFrame(gy, fy), 2);
+    if (nx !== fx || ny !== fy) { fx = nx; fy = ny; render(); }
+    if (Math.abs(tx - gx) > 0.01 || Math.abs(ty - gy) > 0.01) loop = requestAnimationFrame(tick);
+    else { gx = tx; gy = ty; loop = 0; lastT = 0; }
+  };
+  const lookAt = (x, y) => { tx = clamp(x, 2); ty = clamp(y, 2); if (!loop) loop = requestAnimationFrame(tick); };
+
+  const aim = () => {
     if (!lastEv) return;
     const r = face.getBoundingClientRect();
     const dx = lastEv.clientX - (r.left + r.width / 2);
     const dy = lastEv.clientY - (r.top + r.height * 0.36);
-    if (Math.hypot(dx, dy) < r.width * 0.2) { gaze = REST; render(); return; }
+    if (Math.hypot(dx, dy) < r.width * 0.18) return lookAt(0, 0);
     const reachX = Math.max(r.width * 1.1, innerWidth * 0.32);
     const reachY = Math.max(r.height * 0.75, innerHeight * 0.35);
-    gaze = key(-step(dx, reachX), step(dy, reachY));
-    render();
+    lookAt((dx / reachX) * 2, (dy / reachY) * 2);
   };
-  const queue = () => { if (lastEv && !raf) raf = requestAnimationFrame(track); };
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    lastEv = e; lastMove = Date.now(); queue();
+    lastEv = e; lastMove = Date.now(); aim();
   }, { passive: true });
-  addEventListener('scroll', queue, { passive: true });
-  document.documentElement.addEventListener('mouseleave', () => { lastEv = null; gaze = REST; render(); });
+  addEventListener('scroll', aim, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { lastEv = null; lookAt(0, 0); });
 
   /* Улыбка при наведении на «Связаться» и другие кнопки с data-smile */
   const setMood = (m, ms) => {
@@ -906,7 +930,7 @@ ul,ol{padding:0;list-style:none}
   });
 
   /* Подмигивание по клику на портрет */
-  face.addEventListener('click', () => { if (mood !== 'smile') setMood('wink_left', 700); });
+  face.addEventListener('click', () => { if (mood !== 'smile') setMood('wink_left', 750); });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(face);
@@ -917,21 +941,20 @@ ul,ol{padding:0;list-style:none}
   const blink = () => {
     if (visible && !document.hidden && !mood) {
       blinking = true; render();
-      setTimeout(() => { blinking = false; render(); }, 130);
+      setTimeout(() => { blinking = false; render(); }, 140);
     }
     setTimeout(blink, 2800 + Math.random() * 3200);
   };
   setTimeout(blink, 2200);
 
-  /* Без мыши (телефон) или когда курсор замер — оглядывается сама */
+  /* Без мыши (телефон) или когда курсор замер — плавно оглядывается сама */
   const idle = () => {
     if (visible && !document.hidden && !mood && Date.now() - lastMove > 4500) {
-      const pick = () => STEPS[1 + Math.floor(Math.random() * 3)] * (Math.random() < 0.5 ? 1 : 2);
-      gaze = key(Math.max(-2, Math.min(2, pick())), Math.max(-1, Math.min(1, pick())));
-      render();
-      setTimeout(() => { if (Date.now() - lastMove > 4500) { gaze = REST; render(); } }, 1100);
+      const side = Math.random() < 0.5 ? -1 : 1;
+      lookAt(side * (1 + Math.random()), (Math.random() - 0.5) * 2);
+      setTimeout(() => { if (Date.now() - lastMove > 4500) lookAt(0, 0); }, 1400);
     }
-    setTimeout(idle, 2300 + Math.random() * 2700);
+    setTimeout(idle, 2600 + Math.random() * 2600);
   };
   setTimeout(idle, 3500);
 })();
