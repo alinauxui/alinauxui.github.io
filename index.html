@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Портфолио Алины</title>
-<meta name="description" content="Алина Рысмендиева — UX/UI дизайнер с бэкграундом архитектора. Проектирую понятные цифровые продукты так же, как раньше проектировала пространства: от сценариев людей к решению.">
-<meta property="og:title" content="Алина Рысмендиева — UX/UI дизайнер">
-<meta property="og:description" content="UX/UI дизайнер с бэкграундом архитектора из Бишкека. Проектирую понятные цифровые продукты: от сценариев людей к решению. Кейсы Healthy Back, сайт тренера по пилатесу, WeDevX.">
+<title>Алина Рысмендиева — Продуктовый дизайнер (UX/UI)</title>
+<meta name="description" content="Алина Рысмендиева (Alina Rysmendieva) — продуктовый дизайнер (UX/UI) из Бишкека с бэкграундом архитектора: исследование, прототип, проверка на людях, вёрстка.">
+<meta property="og:title" content="Алина Рысмендиева — Продуктовый дизайнер (UX/UI)">
+<meta property="og:description" content="Продуктовый дизайнер (UX/UI) из Бишкека. Кейсы: Healthy Back, сайт тренера по пилатесу, WeDevX и концепт Mama Space.">
 <meta property="og:image" content="https://alinauxui.github.io/assets/hero_portrait.png">
 <meta name="theme-color" content="#F1ECE4">
 <link rel="icon" href="assets/logo-dark.png">
@@ -131,7 +131,7 @@ ul,ol{padding:0;list-style:none}
 .badge b{font:400 clamp(30px,3.2vw,48px)/.9 var(--serif)}
 .badge span{margin-top:6px;font:500 9px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 .badge small{max-width:8em;margin-top:4px;font:italic 500 clamp(12px,1.05vw,15px)/1.1 var(--italic)}
-.hero__title{position:relative;z-index:2;display:flex;justify-content:center;gap:.24em;margin-top:-.3em;font-size:clamp(52px,13vw,230px);line-height:.84;white-space:nowrap;color:var(--wine)}
+.hero__title{position:relative;z-index:2;display:flex;justify-content:center;gap:.24em;margin-top:-.3em;font-size:clamp(46px,9.3vw,172px);line-height:.84;white-space:nowrap;color:var(--wine)}
 .hero__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(20px,3vw,40px);padding-top:clamp(18px,2.4vw,28px);border-top:1px solid var(--line)}
 .hero__lead{font:italic 500 clamp(22px,2.4vw,34px)/1.15 var(--italic);color:var(--ink)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -210,7 +210,7 @@ ul,ol{padding:0;list-style:none}
 .case__t{margin-bottom:18px;font-size:clamp(46px,6vw,96px);color:var(--wine)}
 .case__role{max-width:34em;margin-bottom:28px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:32px;border-top:1px solid var(--line)}
-.stats li{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--muted)}
+.stats li{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35;color:var(--muted)}
 .stats li:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
 .stats b{display:block;margin-bottom:6px;font:400 clamp(34px,3.4vw,54px)/1 var(--serif);color:var(--ink)}
 
@@ -238,7 +238,33 @@ ul,ol{padding:0;list-style:none}
 .step{padding-top:20px;border-top:1px solid var(--line-lt)}
 .step__k{margin-bottom:16px;color:var(--sand)}
 .step__k em{margin-right:10px;font:italic 500 26px/1 var(--italic);letter-spacing:0;text-transform:none;color:var(--rose)}
-.step p+p{font-size:15.5px;color:rgba(241,236,228,.8)}
+.step p+p,.step__list{font-size:16px;color:rgba(241,236,228,.82)}
+.step__list li{position:relative;padding:6px 0 6px 18px}
+.step__list li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:1px;background:var(--sand)}
+.insight{margin:clamp(40px,5vw,72px) 0;padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line-lt);border-bottom:1px solid var(--line-lt)}
+.insight__t{max-width:42em;font:italic 500 clamp(24px,2.5vw,36px)/1.25 var(--italic);color:var(--cream)}
+.decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-bottom:clamp(44px,5vw,80px)}
+.decisions li{padding:clamp(22px,2.4vw,34px);border:1px solid var(--line-lt)}
+.decisions h4{margin-bottom:14px;font:400 clamp(24px,2.2vw,34px)/1 var(--serif);text-transform:uppercase;color:var(--cream)}
+.decisions p{font-size:16px;color:rgba(241,236,228,.82)}
+.decisions p+p{margin-top:12px}
+.why{font:italic 500 1.1em/1 var(--italic);color:var(--sand)}
+.pane__links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:clamp(36px,4vw,60px)}
+.process .lnk{color:var(--sand)}
+.case__role b,.case__res b{font-weight:500;color:var(--wine)}
+.case__res{max-width:34em;margin:-12px 0 28px}
+.case--concept{grid-template-columns:minmax(0,1fr)}
+.case--concept .case__body{max-width:46em;padding:clamp(26px,3vw,44px);border:1px dashed var(--line);background:var(--white)}
+.case--concept .case__t{font-size:clamp(40px,5vw,72px)}
+.case__meta .tag{padding:0 8px;border:1px solid var(--wine);color:var(--wine)}
+.method{background:var(--white)}
+.method-list li{display:grid;grid-template-columns:clamp(64px,8vw,140px) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,56px);align-items:start;padding:clamp(26px,3vw,44px) 0;border-top:1px solid var(--line)}
+.method-list li:last-child{border-bottom:1px solid var(--line)}
+.method__n{font:400 clamp(48px,6vw,96px)/.8 var(--serif);color:var(--wine-lt)}
+.method-list h3{margin-bottom:10px;font:400 clamp(30px,3vw,50px)/.95 var(--serif);text-transform:uppercase;color:var(--wine)}
+.method__ex{padding:18px 22px;background:var(--cream);border-left:2px solid var(--wine)}
+.method__ex .label{display:block;margin-bottom:8px;color:var(--wine)}
+@media (max-width:900px){.decisions{grid-template-columns:minmax(0,1fr)}.method-list li{grid-template-columns:minmax(0,1fr);gap:12px}}
 .step a{border-bottom:1px solid var(--sand)}
 
 /* ===== Обо мне ===== */
@@ -278,7 +304,7 @@ ul,ol{padding:0;list-style:none}
 .stage__k{margin-bottom:12px;color:var(--sand)}
 .stage__t{margin-bottom:16px;font:400 clamp(30px,3.2vw,50px)/1 var(--serif);text-transform:uppercase}
 .stage__main p:last-child{color:rgba(241,236,228,.76)}
-.stage__list li{position:relative;padding:14px 0 14px 30px;border-top:1px solid var(--line-lt);font-size:15px;line-height:1.45;color:rgba(241,236,228,.76)}
+.stage__list li{position:relative;padding:14px 0 14px 30px;border-top:1px solid var(--line-lt);font-size:16px;line-height:1.45;color:rgba(241,236,228,.76)}
 .stage__list li:first-child{padding-top:0;border-top:0}
 .stage__list li::before{content:"→";position:absolute;top:14px;left:0;color:var(--sand)}
 .stage__list li:first-child::before{top:0}
@@ -295,7 +321,7 @@ ul,ol{padding:0;list-style:none}
 .services__t{font-size:clamp(66px,10vw,172px);line-height:.84;color:var(--wine)}
 .services__sub{max-width:46em;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.chips li{padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;line-height:1.2}
+.chips li{padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:16px;line-height:1.2}
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start}
 .svc{position:relative;overflow:hidden;padding:clamp(30px,4vw,60px)}
 .svc>:not(.svc__n){position:relative}
@@ -354,7 +380,7 @@ ul,ol{padding:0;list-style:none}
   .badge b{font-size:26px}
   .badge span{font-size:8px;letter-spacing:.12em}
   .badge small{font-size:11px}
-  .hero__title{flex-direction:column;align-items:center;gap:0;margin-top:-.16em;font-size:21vw;line-height:.86}
+  .hero__title{flex-direction:column;align-items:center;gap:0;margin-top:-.16em;font-size:16.4vw;line-height:.86}
   .hero__tags--m{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 16px;margin:0}
   .statement__pols{display:flex;justify-content:center;margin-bottom:36px}
   .statement .polaroid{position:relative;inset:auto;width:132px}
@@ -376,17 +402,17 @@ ul,ol{padding:0;list-style:none}
 
 <!-- ===== Шапка ===== -->
 <header class="hdr" id="hdr">
-  <a class="logo" href="#home" aria-label="Alina Rys — на главную">Alina <em>Rys</em></a>
+  <a class="logo" href="#home" aria-label="Alina Rysmendieva — на главную">Alina <em>Rysmendieva</em></a>
   <nav class="nav" aria-label="Разделы">
     <a href="#home">Главная</a>
     <a href="#projects">Кейсы</a>
     <a href="#process">Процесс</a>
     <a href="#about">Обо мне</a>
-    <a href="#experience">Опыт</a>
-    <a href="#services">Умею</a>
+    <a href="#experience">Мой путь</a>
+    <a href="#services">Что умею</a>
   </nav>
   <div class="hdr__right">
-    <a class="soc" href="https://www.behance.net/rys2" target="_blank" rel="noopener" aria-label="Behance">Bē</a>
+    <a class="soc" href="https://www.behance.net/rys2" target="_blank" rel="noopener" aria-label="Behance — все кейсы">Bē</a>
     <a class="soc" href="https://t.me/alinarysuxui" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2.5 10.6l7 2.6 2.7 7.8z"/><path d="M21.5 3 9.5 13.2"/></svg></a>
     <a class="btn" href="#contacts" data-smile>Связаться</a>
     <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -399,13 +425,14 @@ ul,ol{padding:0;list-style:none}
     <a href="#projects"><i aria-hidden="true">02</i>Кейсы</a>
     <a href="#process"><i aria-hidden="true">03</i>Процесс</a>
     <a href="#about"><i aria-hidden="true">04</i>Обо мне</a>
-    <a href="#experience"><i aria-hidden="true">05</i>Опыт</a>
-    <a href="#services"><i aria-hidden="true">06</i>Умею</a>
-    <a href="#contacts"><i aria-hidden="true">07</i>Контакты</a>
+    <a href="#experience"><i aria-hidden="true">05</i>Мой путь</a>
+    <a href="#services"><i aria-hidden="true">06</i>Что умею</a>
+    <a href="#contacts"><i aria-hidden="true">07</i>На связи</a>
   </nav>
   <div class="menu__foot label">
     <a href="https://www.behance.net/rys2" target="_blank" rel="noopener">Behance ↗</a>
     <a href="https://t.me/alinarysuxui" target="_blank" rel="noopener">Telegram ↗</a>
+    <a href="https://www.linkedin.com/in/a%D0%BB%D0%B8%D0%BD%D0%B0-%D1%80%D1%8B%D1%81%D0%BC%D0%B5%D0%BD%D0%B4%D0%B8%D0%B5%D0%B2%D0%B0-003b89443/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a href="mailto:alinauxui97@gmail.com">Почта</a>
   </div>
 </div>
@@ -424,7 +451,7 @@ ul,ol{padding:0;list-style:none}
       <figure class="ph ph--left duo rv"><img src="assets/about_bg_night.jpg" alt=""></figure>
       <span class="hero__script script" aria-hidden="true">Алина</span>
     </div>
-    <figure class="ph ph--main face rv" id="face" style="--d:.12s"><img class="on" src="assets/face/px0_py0.webp" onerror="this.onerror=null;this.src='assets/hero_portrait.png'" alt="Алина — UX/UI дизайнер" fetchpriority="high"></figure>
+    <figure class="ph ph--main face rv" id="face" style="--d:.12s"><img class="on" src="assets/face/px0_py0.webp" onerror="this.onerror=null;this.src='assets/hero_portrait.png'" alt="Алина Рысмендиева — продуктовый дизайнер" fetchpriority="high"></figure>
     <div class="hero__col hero__col--r">
       <nav class="hero__tags label" aria-label="Навыки">
         <a href="#services">UX-исследования</a>
@@ -438,10 +465,10 @@ ul,ol{padding:0;list-style:none}
     </div>
   </div>
 
-  <h1 class="hero__title display" aria-label="UX/UI дизайнер"><span>UX/UI</span><span>дизайнер</span></h1>
+  <h1 class="hero__title display" aria-label="Продуктовый дизайнер (UX/UI)"><span>Продуктовый</span><span>дизайнер</span></h1>
 
   <div class="hero__bottom">
-    <p class="hero__lead">— с бэкграундом архитектора</p>
+    <p class="hero__lead">— UX/UI, с бэкграундом архитектора</p>
     <nav class="hero__tags hero__tags--m label" aria-label="Навыки">
       <a href="#services">UX-исследования</a>
       <a href="#services">UI-дизайн</a>
@@ -449,7 +476,7 @@ ul,ol{padding:0;list-style:none}
     </nav>
     <div class="hero__cta">
       <a class="btn" href="https://t.me/alinarysuxui" target="_blank" rel="noopener" data-smile>Связаться <span aria-hidden="true">↗</span></a>
-      <a class="btn btn--ghost" href="#projects">Смотреть кейсы <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#projects" aria-label="Смотреть кейсы">Смотреть кейсы <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -475,73 +502,87 @@ ul,ol{padding:0;list-style:none}
         <p class="sec-head__script script" aria-hidden="true">избранные</p>
         <h2 class="sec-head__t display" id="projects-t">Кейсы</h2>
       </div>
-      <p class="sec-head__note">Нажмите на карточку, чтобы открыть описание</p>
+      <p class="sec-head__note">Сначала реальные продукты, потом концепт. Нажмите на карточку — откроется подробный разбор.</p>
     </header>
 
     <div class="case-list">
       <article class="case rv">
-        <a class="cover cover--img" href="#process" data-tab="0" tabindex="-1" aria-hidden="true">
+        <a class="cover cover--img" href="#details" data-tab="0" tabindex="-1" aria-hidden="true">
           <span class="cover__pic"><img src="cases/healthy-back.webp" alt="" width="1400" height="1048" loading="lazy" decoding="async"></span>
           <span class="cover__cap"><span class="cover__no">01</span><span class="script">Healthy Back</span><span class="cover__go">открыть кейс →</span></span>
         </a>
         <div class="case__body">
-          <p class="case__meta label"><span>01 / 03</span><span>2023 — н. в.</span><span>Health tech</span><span>Мобильное приложение</span><span>0 → MVP</span></p>
+          <p class="case__meta label"><span>01 / 04</span><span>2023 — н. в.</span><span>Мобильное приложение</span><span>Health tech</span></p>
           <h3 class="case__t display">Healthy Back</h3>
-          <p class="case__role">Сооснователь и единственный продуктовый дизайнер: исследование, продукт, бизнес-модель, UX/UI.</p>
+          <p class="case__role"><b>Роль.</b> Сооснователь и единственный дизайнер: исследование, продукт, UX/UI.</p>
+          <p class="case__res"><b>Результат.</b> Топ-3 Prosperity Cup Kyrgyzstan 2023; по моим макетам собран MVP на Flutter.</p>
           <ul class="stats">
             <li><b>219</b> ответов в 4 анкетах</li>
-            <li><b>63</b> разговора с клиентами студии</li>
+            <li><b>63</b> интервью с клиентами студии</li>
+            <li><b>10</b> человек проверили прототип</li>
             <li><b>101</b> переход по рекламе за 3 дня</li>
-            <li><b>$0,15</b> цена клика в тесте спроса</li>
           </ul>
           <div class="case__links">
-            <a class="btn btn--ghost" href="#process" data-tab="0">Инсайт, решение, результат <span aria-hidden="true">→</span></a>
-            <a class="lnk" href="https://www.behance.net/gallery/257196501/Healthy-Back-zdorovaja-spina" target="_blank" rel="noopener">Кейс на Behance <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="#details" data-tab="0">Подробно о кейсе <span aria-hidden="true">→</span></a>
+            <a class="lnk" href="https://www.behance.net/gallery/257196501/Healthy-Back-zdorovaja-spina" target="_blank" rel="noopener">Полный кейс на Behance <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
       <article class="case rv">
-        <a class="cover cover--img" href="#process" data-tab="1" tabindex="-1" aria-hidden="true">
+        <a class="cover cover--img" href="#details" data-tab="1" tabindex="-1" aria-hidden="true">
           <span class="cover__pic"><img src="cases/vasilya.webp" alt="" width="1400" height="1095" loading="lazy" decoding="async"></span>
           <span class="cover__cap"><span class="cover__no">02</span><span class="script">Сайт тренера</span><span class="cover__go">открыть кейс →</span></span>
         </a>
         <div class="case__body">
-          <p class="case__meta label"><span>02 / 03</span><span>Веб-сайт</span><span>Пилатес</span><span>GitHub Pages</span></p>
+          <p class="case__meta label"><span>02 / 04</span><span>2026</span><span>Веб-сайт</span><span>Фитнес</span></p>
           <h3 class="case__t display">Сайт тренера</h3>
-          <p class="case__role">Первый собственный сайт тренера по пилатесу Васили Кадничанской. Делала одна, от исследования до запуска: обзвон клиентов, анализ, структура, тексты, UI-дизайн, вёрстка и запуск на GitHub Pages.</p>
+          <p class="case__role"><b>Роль.</b> Одна, целиком: исследование, структура, тексты, UI-дизайн, вёрстка и запуск.</p>
+          <p class="case__res"><b>Результат.</b> Сайт запущен; 6 из 7 учеников назвали его понятным, тренер отвечает на вопросы одной ссылкой.</p>
           <ul class="stats">
-            <li><b>63</b> разговора с клиентами студии</li>
-            <li><b>1</b> день от исследования до запуска</li>
+            <li><b>63</b> интервью — тот же обзвон, что для Healthy Back</li>
+            <li><b>1</b> день на дизайн, вёрстку и запуск</li>
             <li><b>6 из 7</b> учеников назвали сайт понятным</li>
             <li><b>53%</b> аудитории старше 45 лет</li>
           </ul>
           <div class="case__links">
-            <a class="btn btn--ghost" href="#process" data-tab="1">Инсайт, решение, результат <span aria-hidden="true">→</span></a>
-            <a class="lnk" href="https://www.behance.net/gallery/258279657/sajt-trenera-po-pilatesu-vasili-kadnichanskoj" target="_blank" rel="noopener">Кейс на Behance <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="#details" data-tab="1">Подробно о кейсе <span aria-hidden="true">→</span></a>
+            <a class="lnk" href="https://www.behance.net/gallery/258279657/sajt-trenera-po-pilatesu-vasili-kadnichanskoj" target="_blank" rel="noopener">Полный кейс на Behance <span aria-hidden="true">↗</span></a>
             <a class="lnk" href="https://vasilya-pilates.github.io" target="_blank" rel="noopener">Живой сайт <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
       <article class="case rv">
-        <a class="cover cover--img" href="#process" data-tab="2" tabindex="-1" aria-hidden="true">
+        <a class="cover cover--img" href="#details" data-tab="2" tabindex="-1" aria-hidden="true">
           <span class="cover__pic"><img src="cases/wedevx.webp" alt="" width="1400" height="1095" loading="lazy" decoding="async"></span>
           <span class="cover__cap"><span class="cover__no">03</span><span class="script">WeDevX</span><span class="cover__go">открыть кейс →</span></span>
         </a>
         <div class="case__body">
-          <p class="case__meta label"><span>03 / 03</span><span>2022–2023</span><span>Edtech</span><span>Платформа менторства</span><span>0 → MVP</span></p>
+          <p class="case__meta label"><span>03 / 04</span><span>дек 2022 — май 2023</span><span>Веб-платформа</span><span>Edtech</span></p>
           <h3 class="case__t display">WeDevX</h3>
-          <p class="case__role">Продакт-дизайнер в стартапе, единственный в команде. Идею менторской платформы предложила сама: у школы уже была платформа обучения.</p>
+          <p class="case__role"><b>Роль.</b> Стажировка: продуктовый дизайнер (junior), единственный дизайнер в команде.</p>
+          <p class="case__res"><b>Результат.</b> MVP-прототип прошёл 3 раунда тестов: после правок 21 из 24 и 18 из 20 задач без ошибок.</p>
           <ul class="stats">
-            <li><b>93%</b> хотят ментора 1-на-1</li>
-            <li><b>50</b> студентов в 2 опросах</li>
-            <li><b>5</b> студентов в юзабилити-тесте</li>
-            <li><b>8</b> мес до MVP</li>
+            <li><b>80</b> студентов в опросе</li>
+            <li><b>12</b> интервью со студентами</li>
+            <li><b>17</b> участников в 3 раундах тестов</li>
+            <li><b>6</b> ключевых экранов одного пути</li>
           </ul>
           <div class="case__links">
-            <a class="btn btn--ghost" href="#process" data-tab="2">Инсайт, решение, результат <span aria-hidden="true">→</span></a>
-            <a class="lnk" href="https://www.behance.net/gallery/257139383/WeDevX-platforma-mentorstva-dlja-studentov-IT-kursov" target="_blank" rel="noopener">Кейс на Behance <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="#details" data-tab="2">Подробно о кейсе <span aria-hidden="true">→</span></a>
+            <a class="lnk" href="https://www.behance.net/gallery/257139383/WeDevX-platforma-mentorstva-dlja-studentov-IT-kursov" target="_blank" rel="noopener">Полный кейс на Behance <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case case--concept rv">
+        <div class="case__body">
+          <p class="case__meta label"><span>04 / 04</span><span>2023</span><span>Мобильное приложение</span><span>Для родителей</span><span class="tag">Концепт</span></p>
+          <h3 class="case__t display">Mama Space</h3>
+          <p class="case__role"><b>Что это.</b> Первый прототип приложения для мам на этапе идеи — концепт, а не запущенный продукт.</p>
+          <div class="case__links">
+            <a class="lnk" href="https://www.behance.net/rys2" target="_blank" rel="noopener">Смотреть на Behance <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -549,18 +590,18 @@ ul,ol{padding:0;list-style:none}
   </div>
 </section>
 
-<!-- ===== Процесс: что я сделала ===== -->
-<section class="panel process" id="process" aria-labelledby="process-t">
+<!-- ===== Кейсы подробно ===== -->
+<section class="panel process" id="details" aria-labelledby="details-t">
   <div class="wrap">
     <header class="sec-head">
       <div>
-        <p class="label">Процесс</p>
-        <h2 class="sec-head__t display" id="process-t">Что я сделала</h2>
+        <p class="label">Кейсы</p>
+        <h2 class="sec-head__t display" id="details-t">Подробно</h2>
       </div>
-      <p class="sec-head__note">Коротко по каждому проекту: что узнала из исследования, какое решение приняла и к чему это привело.</p>
+      <p class="sec-head__note">Контекст, исследование, решения и результат по каждому проекту. Полные кейсы с экранами — на Behance.</p>
     </header>
 
-    <div class="tabs" role="tablist" aria-label="Проекты">
+    <div class="tabs" role="tablist" aria-label="Кейсы">
       <button type="button" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true">Healthy Back</button>
       <button type="button" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false">Сайт тренера</button>
       <button type="button" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false">WeDevX</button>
@@ -569,30 +610,89 @@ ul,ol{padding:0;list-style:none}
     <div class="pane" id="pane-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
       <div class="pane__head"><span class="pane__n">01<small>/03</small></span><h3 class="pane__t display">Healthy Back</h3></div>
       <div class="pane__grid">
-        <div class="step"><p class="step__k label"><em>i.</em>Инсайт</p><p>Самый большой сегмент в анкетах — молодые офисные сотрудники — не готов платить. Обзвон базы студии показал, кто платит: женщины 40+ (медиана — 47 лет) с хронической болью уже отдают за абонемент 2 200–3 600 сом. Фокус продукта сместился на них.</p></div>
-        <div class="step"><p class="step__k label"><em>ii.</em>Что сделала</p><p>4 анкеты (219 ответов) и обзвон базы студии: 63 разговора о том, почему люди уходят и почему остаются. Вместо длинной анкеты — бот, карта тела, экспресс-тренировки на 5 минут, вход по номеру телефона. Собрала прототип, проверила его на 10 людях и проверила спрос рекламой до разработки.</p></div>
-        <div class="step"><p class="step__k label"><em>iii.</em>Результат</p><p>Топ-3 Prosperity Cup Kyrgyzstan 2023 и выход на инвестиционный комитет Accelerate Prosperity. Спрос проверили до разработки. Разработчик собрал MVP 1.0.0 на Flutter, я вела макеты и проверяла сборку.</p></div>
+        <div class="step"><p class="step__k label"><em>01</em>Контекст и роль</p><p>Приложение с домашними тренировками для спины по методике тренера Васили Кадничанской. 2023 — н. в. Я сооснователь и единственный дизайнер: исследование, продукт, бизнес-модель, UX/UI. MVP собирал разработчик, я вела макеты и проверяла сборку.</p></div>
+        <div class="step"><p class="step__k label"><em>02</em>Проблема</p><p>Клиенты студии хотели заниматься по методике и дома, в дни, когда не доехать до зала. Дома им мешают страх сделать упражнение неправильно, нехватка времени и отсутствие системы.</p></div>
+        <div class="step"><p class="step__k label"><em>03</em>Исследование</p><ul class="step__list"><li>4 анкеты для разных групп — 219 ответов</li><li>Обзвон базы студии: 166 контактов, 63 интервью с теми, кто ходит, сделал паузу или ушёл</li><li>Проверка прототипа на 10 людях</li><li>Рекламный тест до разработки: 101 переход за 3 дня, $0,15 за клик</li></ul></div>
       </div>
+      <div class="insight"><p class="step__k label"><em>04</em>Инсайт</p><p class="insight__t">Самая большая группа в анкетах — молодые офисные сотрудники — выбирала самую низкую цену. Платят другие люди: женщины 40+ с хронической болью, которые уже покупают абонемент за 2 200–3 600 сом. В обзвоне 53% из 55 человек, назвавших возраст, старше 45 лет.</p></div>
+      <p class="step__k label"><em>05</em>Решения</p>
+      <ol class="decisions">
+          <li><h4>Карта тела</h4><p>При входе человек отмечает, где болит, и получает комплекс под эти зоны.</p><p><span class="why">Почему:</span> дома боятся сделать не то упражнение и навредить себе.</p></li>
+          <li><h4>Бот вместо анкеты</h4><p>Длинную анкету заменил короткий диалог, вход — по номеру телефона.</p><p><span class="why">Почему:</span> человек должен дойти до первой тренировки за несколько минут, а не бросить на анкете.</p></li>
+          <li><h4>Экспресс-тренировки</h4><p>Комплексы на 5–15 минут для шеи, поясницы и ног, плеер с паузой.</p><p><span class="why">Почему:</span> главные причины не заниматься — время и то, что отвлекают дети и работа.</p></li>
+      </ol>
+      <div class="pane__grid">
+        <div class="step"><p class="step__k label"><em>06</em>Что сделала</p><p>Провела исследование, собрала и проверила прототип, сделала макеты MVP и проверяла сборку на соответствие дизайну.</p></div>
+        <div class="step"><p class="step__k label"><em>07</em>Что изменилось</p><p>Фокус продукта сместился на женщин 40+. Рекламный тест показал интерес: 101 переход за 3 дня по $0,15 — это интерес, а не подтверждённый спрос. Проект вошёл в топ-3 Prosperity Cup Kyrgyzstan 2023 и вышел на инвестиционный комитет Accelerate Prosperity. Разработчик собрал MVP 1.0.0 на Flutter.</p></div>
+        <div class="step"><p class="step__k label"><em>08</em>Что дальше</p><p>Измерить, сколько людей доходят до первой тренировки и проходят курс до конца, и добавить разбор ошибок техники — об этом просили сами респонденты.</p></div>
+      </div>
+      <div class="pane__links"><a class="btn btn--light" href="https://www.behance.net/gallery/257196501/Healthy-Back-zdorovaja-spina" target="_blank" rel="noopener">Полный кейс на Behance <span aria-hidden="true">↗</span></a></div>
     </div>
 
     <div class="pane" id="pane-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
       <div class="pane__head"><span class="pane__n">02<small>/03</small></span><h3 class="pane__t display">Сайт тренера</h3></div>
       <div class="pane__grid">
-        <div class="step"><p class="step__k label"><em>i.</em>Инсайт</p><p>Люди ходят к человеку, а не в студию: 17 из 63 выбрали студию из-за тренера, 5 ушли, когда тренеры сменились. Выбирают по близости (19 из 63), уходят из-за нехватки времени и переезда (25 из 63).</p></div>
-        <div class="step"><p class="step__k label"><em>ii.</em>Что сделала</p><p>Сайт о тренере, а не о студии. Подбор занятия в один клик, онлайн и офлайн одним переключателем, у каждого зала карты и WhatsApp, абонемент на 12 занятий подсвечен в прайсе, ответы на «можно ли с грыжей» — до контактов. Текст от 17 px: 53% аудитории старше 45. Расписание, залы и отзывы тренер меняет сама в Google Таблице.</p></div>
-        <div class="step"><p class="step__k label"><em>iii.</em>Результат</p><p>Сайт запущен: <a href="https://vasilya-pilates.github.io" target="_blank" rel="noopener">vasilya-pilates.github.io</a>. Тренер: «Одна ссылка — и всё. Это облегчило мне жизнь». 6 из 7 учеников прямо назвали сайт понятным; по их замечаниям готов концепт второй версии.</p></div>
+        <div class="step"><p class="step__k label"><em>01</em>Контекст и роль</p><p>Василя Кадничанская больше 15 лет преподаёт пилатес и программу «Здоровая спина»: группы в двух залах студии Sattva, онлайн и индивидуально. Своего сайта у неё не было. 2026. Я делала всё одна: анализ, структура, тексты, UI-дизайн, вёрстка и запуск на GitHub Pages.</p></div>
+        <div class="step"><p class="step__k label"><em>02</em>Проблема</p><p>Расписание и цены жили в сообщениях WhatsApp, отзывы — в скриншотах из чатов. Новому человеку негде было понять, какой из пяти форматов ему подходит и как записаться. Ограничение: тренер должна сама менять расписание — без программиста и админки.</p></div>
+        <div class="step"><p class="step__k label"><em>03</em>Исследование</p><ul class="step__list"><li>Повторный разбор обзвона, который я делала для Healthy Back: 166 контактов, 63 интервью — это та же аудитория, что ходит к Василе</li><li>55 человек назвали возраст: от 27 до 74 лет, 53% старше 45</li><li>После запуска — отзывы 7 учеников</li></ul></div>
       </div>
+      <div class="insight"><p class="step__k label"><em>04</em>Инсайт</p><p class="insight__t">Люди ходят к человеку, а не в студию: 17 из 63 выбрали студию из-за тренера, 5 ушли, когда сменились тренеры. Выбирают по близости (19 из 63), уходят из-за нехватки времени (15) и переезда (10).</p></div>
+      <p class="step__k label"><em>05</em>Решения</p>
+      <ol class="decisions">
+          <li><h4>Сайт о тренере</h4><p>История Васили, её фото, подход и прямой WhatsApp — сразу после подбора занятия.</p><p><span class="why">Почему:</span> люди выбирают тренера, а не студию.</p></li>
+          <li><h4>Подбор занятия в один клик</h4><p>Человек выбирает, что ему важно — «болит спина», «хочу из дома», — и видит совет, цену и кнопку записи.</p><p><span class="why">Почему:</span> пять форматов, и новичку непонятно, с чего начать.</p></li>
+          <li><h4>Онлайн и офлайн одним переключателем</h4><p>У каждого зала адрес, Google Карты, 2ГИС и WhatsApp с готовым сообщением; онлайн-группа — первая кнопка.</p><p><span class="why">Почему:</span> выбирают по близости, а уходят из-за времени и переезда.</p></li>
+      </ol>
+      <div class="pane__grid">
+        <div class="step"><p class="step__k label"><em>06</em>Что сделала</p><p>Дизайн, вёрстку и запуск сделала за 1 день, за три версии. Расписание, залы, ретриты и отзывы живут в Google Таблице, тренер правит их сама; написала ей памятку на 2 страницы.</p></div>
+        <div class="step"><p class="step__k label"><em>07</em>Что изменилось</p><p>По словам тренера, раньше она отвечала примерно на 40 одинаковых вопросов в день, теперь отправляет одну ссылку: «Это облегчило мне жизнь». 6 из 7 учеников назвали сайт понятным, но 3 из 7 искали цену и расписание раньше, чем долистали до них.</p></div>
+        <div class="step"><p class="step__k label"><em>08</em>Что дальше</p><p>Собрала концепт второй версии: цена и ближайшее занятие на первом экране, блок «Кому подходят занятия». Он не опубликован — Василя решила пока оставить сайт как есть.</p></div>
+      </div>
+      <div class="pane__links"><a class="btn btn--light" href="https://www.behance.net/gallery/258279657/sajt-trenera-po-pilatesu-vasili-kadnichanskoj" target="_blank" rel="noopener">Полный кейс на Behance <span aria-hidden="true">↗</span></a><a class="lnk" href="https://vasilya-pilates.github.io" target="_blank" rel="noopener">Живой сайт <span aria-hidden="true">↗</span></a></div>
     </div>
 
     <div class="pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
       <div class="pane__head"><span class="pane__n">03<small>/03</small></span><h3 class="pane__t display">WeDevX</h3></div>
       <div class="pane__grid">
-        <div class="step"><p class="step__k label"><em>i.</em>Инсайт</p><p>93% студентов хотят ментора 1-на-1, но половина готова только на бесплатный формат. Курс заканчивался, а карьера — нет.</p></div>
-        <div class="step"><p class="step__k label"><em>ii.</em>Что сделала</p><p>SkillPoints: доступ к ментору зарабатывается учёбой и активностью. Две дороги к сессии: баллы или $10–30. Готовые темы брони: интервью, CV, портфолио.</p></div>
-        <div class="step"><p class="step__k label"><em>iii.</em>Результат</p><p>От нуля до MVP за 8 месяцев. Стартап прошёл акселератор Antler Singapore. Ключевые решения проверила юзабилити-тестом.</p></div>
+        <div class="step"><p class="step__k label"><em>01</em>Контекст и роль</p><p>WeDevX — онлайн-школа программирования из Чикаго, стартап из портфолио Antler Singapore. Задача от основателей — платформа менторства внутри школы: найти ментора, забронировать сессию 1-на-1, откликнуться на вакансию. Механику баллов SkillPoints предложила я. Стажировка: продуктовый дизайнер (junior), единственный дизайнер; в команде два разработчика и основатели. Декабрь 2022 — май 2023.</p></div>
+        <div class="step"><p class="step__k label"><em>02</em>Проблема</p><p>Курс заканчивается, а путь к первой работе неясен. Из 80 студентов 57 трудно найти ментора, 48 — оценить его, 34 — понять, сколько стоит консультация.</p></div>
+        <div class="step"><p class="step__k label"><em>03</em>Исследование</p><ul class="step__list"><li>12 интервью со студентами по 45–60 минут</li><li>Опрос 80 студентов из шести направлений курса</li><li>Анализ ADPList, MentorCruise и GrowthMentor</li><li>3 раунда юзабилити-тестов: 17 участников</li></ul></div>
       </div>
+      <div class="insight"><p class="step__k label"><em>04</em>Инсайт</p><p class="insight__t">Менторов хватает, не хватает навигации и доверия: ищут в Telegram и Discord (32 из 80) и через знакомых (23), доверяют опыту, портфолио и отзывам. И ни один сервис не даёт доступ к ментору за учёбу, а не за деньги.</p></div>
+      <p class="step__k label"><em>05</em>Решения</p>
+      <ol class="decisions">
+          <li><h4>Поиск по цели и единая карточка</h4><p>Поиск с примерами запросов и фильтрами; в карточке опыт, теги, рейтинг, цена и ближайший слот.</p><p><span class="why">Почему:</span> 57 из 80 сложно найти ментора, 52 не хватает информации, чтобы сравнить.</p></li>
+          <li><h4>Бронь без сюрпризов</h4><p>Слоты в часовом поясе студента и итог «$120 или 8 000 SP» до подтверждения.</p><p><span class="why">Почему:</span> 39 сложно согласовать время, 34 непонятна цена; в тесте часовой пояс был точкой трения.</p></li>
+          <li><h4>SkillPoints</h4><p>Баллы за уроки, сессии, отзывы и друзей; за 8 000 SP — сессия бесплатно.</p><p><span class="why">Почему:</span> стоимость — барьер для 18 из 80, а 38 заинтересованы в вознаграждениях.</p></li>
+      </ol>
+      <div class="pane__grid">
+        <div class="step"><p class="step__k label"><em>06</em>Что сделала</p><p>Исследование, стратегия, архитектура, 12 вайрфреймов, 6 ключевых экранов, дизайн-система, кликабельный прототип и 3 раунда тестов.</p></div>
+        <div class="step"><p class="step__k label"><em>07</em>Что изменилось</p><p>В первом тесте MVP — 20 из 30 задач без подсказок и 5 точек трения. Я их исправила: часовой пояс, перенос и отмена сессии, статусы оплаты, анкета перед сессией, приглашение друга. В следующих раундах на новых задачах — 21 из 24 и 18 из 20. Продукт не запускался.</p></div>
+        <div class="step"><p class="step__k label"><em>08</em>Что дальше</p><p>Запустить ядро — поиск, карточки, бронь — с аналитикой с первого дня и проверить экономику баллов. Ориентир: 85% начатых броней доходят до конца.</p></div>
+      </div>
+      <div class="pane__links"><a class="btn btn--light" href="https://www.behance.net/gallery/257139383/WeDevX-platforma-mentorstva-dlja-studentov-IT-kursov" target="_blank" rel="noopener">Полный кейс на Behance <span aria-hidden="true">↗</span></a></div>
     </div>
 
+  </div>
+</section>
+
+<!-- ===== Процесс ===== -->
+<section class="panel method" id="process" aria-labelledby="process-t">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <p class="label">Как я работаю</p>
+        <h2 class="sec-head__t display" id="process-t">Процесс</h2>
+      </div>
+      <p class="sec-head__note">Пять шагов, которые я прохожу в каждом проекте. К каждому — пример из кейсов.</p>
+    </header>
+    <ol class="method-list">
+      <li class="rv"><span class="method__n" aria-hidden="true">01</span><div><h3>Понять людей</h3><p>Интервью, опросы и обзвоны — до того, как рисовать экраны.</p></div><p class="method__ex"><span class="label">Пример · Healthy Back</span>4 анкеты (219 ответов) и 63 интервью показали, что платят не молодые офисные сотрудники, а женщины 40+ с хронической болью.</p></li>
+      <li class="rv"><span class="method__n" aria-hidden="true">02</span><div><h3>Найти главное</h3><p>Свожу ответы в инсайты и решаю, что для людей важнее всего.</p></div><p class="method__ex"><span class="label">Пример · Сайт тренера</span>17 из 63 выбрали студию из-за тренера, поэтому сайт рассказывает о Василе, а не о студии.</p></li>
+      <li class="rv"><span class="method__n" aria-hidden="true">03</span><div><h3>Спроектировать</h3><p>Структура, сценарии, вайрфреймы, затем UI и дизайн-система.</p></div><p class="method__ex"><span class="label">Пример · WeDevX</span>12 вайрфреймов трёх сценариев превратились в 6 ключевых экранов одного пути — от поиска ментора до вакансии.</p></li>
+      <li class="rv"><span class="method__n" aria-hidden="true">04</span><div><h3>Проверить на людях</h3><p>Юзабилити-тесты, отзывы, рекламный тест — и правки по их итогам.</p></div><p class="method__ex"><span class="label">Пример · WeDevX</span>Тест MVP: 6 участников, 5 задач, 5 точек трения. После правок — 21 из 24 и 18 из 20 задач в новых раундах.</p></li>
+      <li class="rv"><span class="method__n" aria-hidden="true">05</span><div><h3>Довести до запуска</h3><p>Передаю макеты в разработку и проверяю сборку — или верстаю и запускаю сама.</p></div><p class="method__ex"><span class="label">Пример · Сайт тренера</span>Дизайн, вёрстка и запуск за 1 день; расписание тренер меняет сама в Google Таблице.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -607,13 +707,13 @@ ul,ol{padding:0;list-style:none}
       <h2 class="about__script script" id="about-t">Обо мне</h2>
       <p class="about__kicker label">Бишкек • удалённо</p>
       <h3 class="about__t display">Из архитектуры — в&nbsp;продуктовый дизайн</h3>
-      <p class="about__what"><span class="label">Чем занимаюсь</span> <span>UX • UI • исследования • Figma</span></p>
-      <p class="about__p">Архитектор по образованию (КРСУ): проектировала здания, интерьеры и системы хранения, где каждый сантиметр подчинён удобству человека. В 2022 перенесла этот подход в цифровые продукты: продакт-дизайнер в WeDevX (платформа менторства, проект прошёл в Antler), сооснователь Healthy Back (топ-3 Prosperity Cup Kyrgyzstan 2023). Сейчас делаю UX-аудиты финтех-продуктов Кыргызстана и ищу команду, где смогу расти как продуктовый дизайнер.</p>
+      <p class="about__what"><span class="label">Чем занимаюсь</span> <span>UX • UI • исследования • вёрстка</span></p>
+      <p class="about__p">Архитектор по образованию (КРСУ): проектировала здания, интерьеры и системы хранения, где каждый сантиметр подчинён удобству человека. В 2022 перенесла этот подход в цифровые продукты: стажировка продуктовым дизайнером в WeDevX — онлайн-школе из портфолио Antler Singapore, затем сооснователь Healthy Back (топ-3 Prosperity Cup Kyrgyzstan 2023). В 2026 сделала и запустила сайт тренера по пилатесу — от исследования до вёрстки. Ищу команду, где смогу расти как продуктовый дизайнер.</p>
       <div class="about__btns">
         <a class="btn" href="#contacts" data-smile>Написать мне <span aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href="#projects">Кейсы</a>
       </div>
-      <a class="about__next label" href="#experience"><b>Путь и подход</b> листайте вниз <span aria-hidden="true">↓</span></a>
+      <a class="about__next label" href="#experience"><b>Мой путь</b> листайте вниз <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
@@ -630,7 +730,7 @@ ul,ol{padding:0;list-style:none}
         <p class="label">Откуда я пришла</p>
         <h2 class="sec-head__t display" id="exp-t">Мой путь</h2>
       </div>
-      <p class="sec-head__note">Архитектура научила думать о человеке в пространстве, SMM — говорить с аудиторией. В UX/UI я соединяю и то и другое.</p>
+      <p class="sec-head__note">Архитектура научила думать о человеке в пространстве, SMM — говорить с аудиторией. В продуктовом дизайне я соединяю и то и другое.</p>
     </header>
 
     <ol class="timeline">
@@ -662,14 +762,15 @@ ul,ol{padding:0;list-style:none}
       <li class="stage stage--now rv">
         <p class="stage__n">2022<small>— сейчас</small></p>
         <div class="stage__main">
-          <p class="stage__k label">UX/UI дизайн · Продукт</p>
-          <h3 class="stage__t">UX/UI дизайнер</h3>
-          <p>Проектирую мобильные и веб-продукты: исследование, инсайты, прототип, проверка на пользователях. Делала продукты в health tech, edtech и для родителей.</p>
+          <p class="stage__k label">Продуктовый дизайн · UX/UI</p>
+          <h3 class="stage__t">Продуктовый дизайнер (UX/UI)</h3>
+          <p>Проектирую мобильные и веб-продукты: исследование, инсайты, прототип, проверка на людях, вёрстка. Работала в health tech и edtech; для родителей — концепт Mama Space.</p>
         </div>
         <ul class="stage__list">
-          <li><b>WeDevX · 2022–2023</b> Продакт-дизайнер, удалённо. Платформа менторства 0 → MVP, акселератор Antler</li>
-          <li><b>Healthy Back · 2023 — н. в.</b> Сооснователь и продакт-дизайнер. Довели продукт до MVP, топ-3 Prosperity Cup</li>
-          <li><b>Mama Space · 2023</b> Концепция приложения на этапе идеи</li>
+          <li><b>WeDevX · дек 2022 — май 2023</b> Стажировка: продуктовый дизайнер (junior), удалённо. Платформа менторства — от исследования до MVP-прототипа</li>
+          <li><b>Healthy Back · 2023 — н. в.</b> Сооснователь и единственный дизайнер. MVP на Flutter, топ-3 Prosperity Cup Kyrgyzstan 2023</li>
+          <li><b>Mama Space · 2023</b> Концепт: первый прототип на этапе идеи</li>
+          <li><b>Сайт тренера · 2026</b> Исследование, дизайн, вёрстка и запуск сайта тренера по пилатесу</li>
         </ul>
       </li>
     </ol>
@@ -682,8 +783,8 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <header class="services__head">
       <h2 class="services__t display" id="services-t">Что умею</h2>
-      <p class="services__sub label">UX/UI дизайн. Открыта к работе и проектам в любой сфере — в офисе в Бишкеке или удалённо.</p>
-      <ul class="chips"><li>Figma</li><li>Прототипирование</li><li>Опросы и интервью</li><li>Юзабилити-тесты</li><li>CJM</li></ul>
+      <p class="services__sub label">Продуктовый дизайн (UX/UI). Открыта к работе и проектам в любой сфере — в офисе в Бишкеке или удалённо.</p>
+      <ul class="chips"><li>Figma</li><li>Прототипирование</li><li>Опросы и интервью</li><li>Юзабилити-тесты</li><li>CJM</li><li>Веб-интерфейсы</li><li>HTML/CSS-вёрстка</li></ul>
     </header>
 
     <div class="svc-grid">
@@ -697,9 +798,9 @@ ul,ol{padding:0;list-style:none}
       <article class="svc svc--dark rv" style="--d:.12s">
         <span class="svc__n" aria-hidden="true">2</span>
         <p class="svc__s script">от вайрфреймов до экранов</p>
-        <h3 class="svc__t">UI-дизайн и прототипы</h3>
-        <p>Интерфейсы мобильных приложений в Figma: от вайрфреймов до финальных экранов, компоненты и кликабельные прототипы.</p>
-        <p class="svc__res label">Результат: макеты, UI-kit, прототип</p>
+        <h3 class="svc__t">UI-дизайн, веб и вёрстка</h3>
+        <p>Интерфейсы мобильных приложений и сайтов в Figma: от вайрфреймов до финальных экранов, компоненты и кликабельные прототипы. Сайты верстаю и запускаю сама — HTML, CSS, GitHub Pages.</p>
+        <p class="svc__res label">Результат: макеты, UI-kit, прототип, живой сайт</p>
       </article>
       <article class="svc svc--wine rv">
         <span class="svc__n" aria-hidden="true">3</span>
@@ -724,6 +825,7 @@ ul,ol{padding:0;list-style:none}
     <ul class="contact__list">
       <li><span class="label">Telegram</span><a href="https://t.me/alinarysuxui" target="_blank" rel="noopener">@alinarysuxui ↗</a></li>
       <li><span class="label">Behance</span><a href="https://www.behance.net/rys2" target="_blank" rel="noopener">behance.net/rys2 ↗</a></li>
+      <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/a%D0%BB%D0%B8%D0%BD%D0%B0-%D1%80%D1%8B%D1%81%D0%BC%D0%B5%D0%BD%D0%B4%D0%B8%D0%B5%D0%B2%D0%B0-003b89443/" target="_blank" rel="noopener">Алина Рысмендиева ↗</a></li>
       <li><span class="label">Почта</span><a href="mailto:alinauxui97@gmail.com">alinauxui97@gmail.com</a><button class="copy" type="button" data-copy="alinauxui97@gmail.com" aria-live="polite">скопировать</button></li>
     </ul>
   </div>
@@ -732,8 +834,8 @@ ul,ol{padding:0;list-style:none}
 </main>
 
 <footer class="ftr">
-  <a class="logo" href="#home" aria-label="Alina Rys — наверх">Alina <em>Rys</em></a>
-  <p class="label">© 2026 · UX/UI дизайнер</p>
+  <a class="logo" href="#home" aria-label="Alina Rysmendieva — наверх">Alina <em>Rysmendieva</em></a>
+  <p class="label">© 2026 · Продуктовый дизайнер (UX/UI)</p>
   <a class="label" href="#home">Наверх ↑</a>
 </footer>
 
@@ -763,7 +865,7 @@ ul,ol{padding:0;list-style:none}
   });
   matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
-  /* Вкладки «Что я сделала» */
+  /* Вкладки «Кейсы подробно» */
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const panes = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
   const selectTab = (i, focus) => {
