@@ -6,7 +6,7 @@
 ## Кто и зачем
 - Алина Рысмендиева — UX/UI дизайнер из Бишкека, переход из архитектуры, интерьеров и SMM.
 - Сайт нужен для поиска работы и проектов, офис в Бишкеке или удалённо. С 2026-12-08 главный фокус — EdTech (в заголовке, hero, «Обо мне», «Что умею», meta), другие сферы открыты. Следующий кейс на страницах кейсов идёт по кругу: WeDevX → Healthy Back → Сайт тренера → Tumar Wallet → WeDevX.
-- CV для EdTech: Claude Doc https://claude.ai/artifact/YSjMRu2AZUy8fJ6kLBNCNt (интерьеры 2016–2021: Artis Construction, Biplane; курсы UX/UI в WeDevX).
+- CV (общее, для всех сфер): Claude Doc https://claude.ai/artifact/CiwoGKL1oFtQPKK7TmsJ9U. Факты от Алины 2026-12-08: КРСУ, архитектура 2015–2020; дизайнер интерьеров 2016–2021 (Artis Construction, Biplane) — начала ещё во время учёбы; SMM 2019–2020 (Master Plova, Artis Construction); окончила курсы UX/UI в WeDevX и осталась там на стажировку; Healthy Back с сентября 2023.
 - Не делать акцент на нише «материнство / здоровье»: эти сферы — опыт, а не ограничение.
 
 ## Структура файлов
