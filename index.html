@@ -347,7 +347,22 @@ ul,ol{padding:0;list-style:none}
 .contact__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:end}
 .contact__s{position:relative;z-index:1;margin:0 0 -.26em .06em;font-size:clamp(44px,5.4vw,90px);color:var(--rose);transform:rotate(-5deg);transform-origin:left bottom}
 .contact__t{font-size:clamp(76px,13vw,224px);line-height:.84}
-.contact__lead{max-width:25em;margin-top:28px;color:rgba(241,236,228,.82)}
+.contact__lead{max-width:25em;margin-top:18px;font-size:clamp(17px,1.4vw,20px);color:rgba(241,236,228,.9)}
+.contact__status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 14px;border:1px solid rgba(216,185,174,.45);border-radius:999px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.contact__status i{width:8px;height:8px;border-radius:50%;background:#7FD48B;box-shadow:0 0 0 0 rgba(127,212,139,.6);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(127,212,139,0)}100%{box-shadow:0 0 0 0 rgba(127,212,139,0)}}
+.contact__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn--big{padding:22px 32px;font-size:13px}
+.btn--glow{background:var(--rose);border-color:var(--rose);color:var(--wine-dk);font-weight:600;box-shadow:0 0 0 0 rgba(216,185,174,.55);animation:glow 2.4s ease-out infinite}
+.btn--glow:hover{background:var(--cream);border-color:var(--cream);color:var(--wine)}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(216,185,174,.55)}70%{box-shadow:0 0 0 16px rgba(216,185,174,0)}100%{box-shadow:0 0 0 0 rgba(216,185,174,0)}}
+.btn--outline{background:transparent;border-color:rgba(241,236,228,.6);color:var(--cream)}
+.btn--outline:hover{background:var(--cream);border-color:var(--cream);color:var(--wine)}
+.btn--cta{box-shadow:0 0 0 0 rgba(90,23,23,.45);animation:glow-w 2.6s ease-out infinite}
+@keyframes glow-w{0%{box-shadow:0 0 0 0 rgba(90,23,23,.45)}70%{box-shadow:0 0 0 12px rgba(90,23,23,0)}100%{box-shadow:0 0 0 0 rgba(90,23,23,0)}}
+.hdr .btn--cv{padding:13px 16px}
+@media (max-width:900px){.hdr .btn--cv{display:none}}
+@media (max-width:560px){.contact__cta .btn{flex:1 1 100%;justify-content:center}}
 .contact__list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:18px 0;border-top:1px solid var(--line-lt)}
 .contact__list li:last-child{border-bottom:1px solid var(--line-lt)}
 .contact__list .label{width:100%;color:var(--sand)}
@@ -418,7 +433,8 @@ ul,ol{padding:0;list-style:none}
   <div class="hdr__right">
     <a class="soc" href="https://www.behance.net/rys2" target="_blank" rel="noopener" aria-label="Behance — все кейсы">Bē</a>
     <a class="soc" href="https://t.me/alinarysuxui" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2.5 10.6l7 2.6 2.7 7.8z"/><path d="M21.5 3 9.5 13.2"/></svg></a>
-    <a class="btn" href="#contacts" data-smile>Связаться</a>
+    <a class="btn btn--ghost btn--cv" href="https://docs.google.com/document/d/1Gi3PH2J1-N2qAM44CP5vxdI7q1UKmaS8BXVNbLlnUIw/export?format=pdf" target="_blank" rel="noopener" aria-label="Скачать резюме в PDF">CV <span aria-hidden="true">↓</span></a>
+    <a class="btn btn--cta" href="#contacts" data-smile>Связаться</a>
     <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -438,6 +454,7 @@ ul,ol{padding:0;list-style:none}
     <a href="https://t.me/alinarysuxui" target="_blank" rel="noopener">Telegram ↗</a>
     <a href="https://www.linkedin.com/in/a%D0%BB%D0%B8%D0%BD%D0%B0-%D1%80%D1%8B%D1%81%D0%BC%D0%B5%D0%BD%D0%B4%D0%B8%D0%B5%D0%B2%D0%B0-003b89443/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a href="mailto:alinauxui97@gmail.com">Почта</a>
+    <a href="https://docs.google.com/document/d/1Gi3PH2J1-N2qAM44CP5vxdI7q1UKmaS8BXVNbLlnUIw/export?format=pdf" target="_blank" rel="noopener">Скачать CV ↓</a>
   </div>
 </div>
 
@@ -479,7 +496,8 @@ ul,ol{padding:0;list-style:none}
       <a href="#services">Прототипы</a>
     </nav>
     <div class="hero__cta">
-      <a class="btn" href="https://t.me/alinarysuxui" target="_blank" rel="noopener" data-smile>Связаться <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--cta" href="https://t.me/alinarysuxui" target="_blank" rel="noopener" data-smile>Связаться <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href="https://docs.google.com/document/d/1Gi3PH2J1-N2qAM44CP5vxdI7q1UKmaS8BXVNbLlnUIw/export?format=pdf" target="_blank" rel="noopener">Скачать CV <span aria-hidden="true">↓</span></a>
       <a class="btn btn--ghost" href="#projects" aria-label="Смотреть кейсы">Смотреть кейсы <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -664,11 +682,11 @@ ul,ol{padding:0;list-style:none}
 
     <ol class="timeline">
       <li class="stage rv">
-        <p class="stage__n">2016<small>— 2021</small></p>
+        <p class="stage__n">2016<small>— 2020</small></p>
         <div class="stage__main">
           <p class="stage__k label">Архитектура и интерьер</p>
           <h3 class="stage__t">Архитектор по образованию</h3>
-          <p>Училась на архитектора в КРСУ (2015–2020), ещё во время учёбы начала работать дизайнером интерьеров (2016–2021). Отсюда — привычка начинать с того, как человек будет пользоваться пространством.</p>
+          <p>Училась на архитектора в КРСУ (2015–2020), ещё во время учёбы начала работать дизайнером интерьеров (2016–2020). Отсюда — привычка начинать с того, как человек будет пользоваться пространством.</p>
         </div>
         <ul class="stage__list">
           <li><b>Основа</b> Композиция, сетки и визуальная иерархия</li>
@@ -749,7 +767,12 @@ ul,ol{padding:0;list-style:none}
     <div>
       <p class="contact__s script" aria-hidden="true">давайте поговорим</p>
       <h2 class="contact__t display" id="contact-t">На связи</h2>
-      <p class="contact__lead">Открыта к работе и проектам. Отвечаю в течение дня, быстрее всего в Telegram.</p>
+      <p class="contact__status"><i aria-hidden="true"></i>Открыта к работе · Бишкек или удалённо</p>
+      <p class="contact__lead">Ищу команду, где смогу делать продукты, которыми пользуются. Напишите пару строк о задаче — отвечу в течение дня.</p>
+      <div class="contact__cta">
+        <a class="btn btn--big btn--glow" href="https://t.me/alinarysuxui" target="_blank" rel="noopener" data-smile>Написать в Telegram <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--big btn--outline" href="https://docs.google.com/document/d/1Gi3PH2J1-N2qAM44CP5vxdI7q1UKmaS8BXVNbLlnUIw/export?format=pdf" target="_blank" rel="noopener">Скачать CV <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
     <ul class="contact__list">
       <li><span class="label">Telegram</span><a href="https://t.me/alinarysuxui" target="_blank" rel="noopener">@alinarysuxui ↗</a></li>
