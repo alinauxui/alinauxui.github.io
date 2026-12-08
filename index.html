@@ -137,7 +137,7 @@ ul,ol{padding:0;list-style:none}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px}
 
 /* ===== Живой портрет ===== */
-.face{cursor:pointer}
+.face{cursor:default}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;z-index:0;transition:none}
 .face img.prev{opacity:1;z-index:1}
 .face img.on{opacity:1;z-index:2;transition:opacity var(--fd,.24s) cubic-bezier(.4,0,.2,1)}
@@ -831,7 +831,7 @@ ul,ol{padding:0;list-style:none}
 </script>
 
 <script>
-/* ===== Живой портрет: взгляд плавно следует за курсором (сетка 5×5), моргание, улыбка на «Связаться», подмигивание по клику ===== */
+/* ===== Живой портрет: взгляд плавно следует за курсором (сетка 5×5), на «Связаться» смотрит прямо ===== */
 (() => {
   const face = document.getElementById('face');
   if (!face) return;
@@ -883,7 +883,7 @@ ul,ol{padding:0;list-style:none}
     const old = prev;
     prevTimer = setTimeout(() => { old.classList.remove('prev'); if (prev === old) prev = null; }, fast ? 90 : 320);
   }
-  const preload = () => [...GRID, 'smile', 'wink_left', 'blink'].forEach(get);
+  const preload = () => GRID.forEach(get);
   if (document.readyState === 'complete') preload(); else addEventListener('load', preload);
 
   /* Плавное движение глаз: точка взгляда догоняет цель, кадр меняется с запасом, чтобы не дрожал на границе */
@@ -916,36 +916,23 @@ ul,ol{padding:0;list-style:none}
   addEventListener('scroll', aim, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => { lastEv = null; lookAt(0, 0); });
 
-  /* Улыбка при наведении на «Связаться» и другие кнопки с data-smile */
+  /* При наведении на «Связаться» и другие кнопки с data-smile — взгляд прямо */
   const setMood = (m, ms) => {
     clearTimeout(moodTimer);
     mood = m; render();
     if (ms) moodTimer = setTimeout(() => { mood = null; render(); }, ms);
   };
   document.querySelectorAll('[data-smile]').forEach((el) => {
-    el.addEventListener('pointerenter', () => setMood('smile'));
-    el.addEventListener('focus', () => setMood('smile'));
-    el.addEventListener('pointerleave', () => { if (mood === 'smile') setMood(null); });
-    el.addEventListener('blur', () => { if (mood === 'smile') setMood(null); });
+    el.addEventListener('pointerenter', () => setMood(REST));
+    el.addEventListener('focus', () => setMood(REST));
+    el.addEventListener('pointerleave', () => { if (mood === REST) setMood(null); });
+    el.addEventListener('blur', () => { if (mood === REST) setMood(null); });
   });
-
-  /* Подмигивание по клику на портрет */
-  face.addEventListener('click', () => { if (mood !== 'smile') setMood('wink_left', 750); });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(face);
   }
   if (calm) return;
-
-  /* Моргание */
-  const blink = () => {
-    if (visible && !document.hidden && !mood) {
-      blinking = true; render();
-      setTimeout(() => { blinking = false; render(); }, 140);
-    }
-    setTimeout(blink, 2800 + Math.random() * 3200);
-  };
-  setTimeout(blink, 2200);
 
   /* Без мыши (телефон) или когда курсор замер — плавно оглядывается сама */
   const idle = () => {
