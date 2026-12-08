@@ -923,22 +923,34 @@ ul,ol{padding:0;list-style:none}
     }
     return imgs[k];
   };
-  /* Новый кадр проявляется поверх старого, старый уходит только под ним — без провалов прозрачности */
-  function render() {
-    let k = mood || (blinking ? 'blink' : key(fx, fy));
+  /* Смена кадра: новый проявляется поверх старого за доли секунды, старый сразу убирается.
+     Короткая смена (как кадры видео) не даёт «двойного лица» между позами головы. */
+  function show(k, ms) {
     if (bad.has(k)) k = REST;
     const img = get(k);
     if (img === shown) return;
-    const fast = k === 'blink' || shownKey === 'blink';
-    face.style.setProperty('--fd', fast ? '.07s' : (mood ? '.32s' : '.26s'));
+    if (!img.complete) { img.addEventListener('load', () => render(), { once: true }); return; }
+    face.style.setProperty('--fd', ms + 'ms');
     if (prev && prev !== img) prev.classList.remove('prev');
     shown.classList.remove('on'); shown.classList.add('prev');
     img.classList.remove('prev'); img.classList.add('on');
     prev = shown; shown = img; shownKey = k;
-    /* когда новый кадр проявился, старый убираем, чтобы его контур не выглядывал из-под нового */
     clearTimeout(prevTimer);
     const old = prev;
-    prevTimer = setTimeout(() => { old.classList.remove('prev'); if (prev === old) prev = null; }, fast ? 90 : 320);
+    prevTimer = setTimeout(() => { old.classList.remove('prev'); if (prev === old) prev = null; }, ms + 30);
+  }
+  /* Взгляд идёт по сетке 5×5 по одной клетке за шаг — голова поворачивается через промежуточные кадры, без скачков */
+  let cx = 0, cy = 0, walkTimer = 0;
+  const STEP_MS = 62, FADE_MS = 90;
+  const sign = (v) => (v > 0 ? 1 : v < 0 ? -1 : 0);
+  function render() {
+    if (mood && mood !== REST) { clearTimeout(walkTimer); walkTimer = 0; return show(mood, 160); }
+    const txc = mood === REST ? 0 : fx, tyc = mood === REST ? 0 : fy;
+    if (walkTimer) return;
+    const dx = txc - cx, dy = tyc - cy;
+    if (dx || dy) { cx += sign(dx); cy += sign(dy); }
+    show(key(cx, cy), FADE_MS);
+    if (txc !== cx || tyc !== cy) walkTimer = setTimeout(() => { walkTimer = 0; render(); }, STEP_MS);
   }
   const preload = () => GRID.forEach(get);
   if (document.readyState === 'complete') preload(); else addEventListener('load', preload);
