@@ -137,11 +137,14 @@ ul,ol{padding:0;list-style:none}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px}
 
 /* ===== Живой портрет ===== */
-.face{cursor:default}
+.face{cursor:default;--gx:0;--gy:0;animation:breathe 6s ease-in-out infinite}
+@property --br{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes breathe{50%{--br:1}}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;z-index:0;transition:none}
 .face img.prev{opacity:1;z-index:1}
-.face img.on{opacity:1;z-index:2;transition:opacity var(--fd,.24s) cubic-bezier(.4,0,.2,1)}
-@media (prefers-reduced-motion:reduce){.face img{transition:none}}
+.face img.on{opacity:1;z-index:2;transition:opacity var(--fd,.24s) cubic-bezier(.25,.1,.25,1)}
+.face img{transform:translate3d(calc(var(--gx) * 3px),calc(var(--gy) * 2px - var(--br,0) * 2px),0) scale(calc(1.045 + var(--br,0) * .006));transform-origin:50% 60%;will-change:transform,opacity;backface-visibility:hidden}
+@media (prefers-reduced-motion:reduce){.face{animation:none}.face img{transition:none;transform:none}}
 .face--white{background:var(--sand);isolation:isolate}
 .face--white img{mix-blend-mode:multiply}
 
@@ -873,7 +876,7 @@ ul,ol{padding:0;list-style:none}
     const img = get(k);
     if (img === shown) return;
     const fast = k === 'blink' || shownKey === 'blink';
-    face.style.setProperty('--fd', fast ? '.07s' : (mood ? '.28s' : '.2s'));
+    face.style.setProperty('--fd', fast ? '.07s' : (mood ? '.32s' : '.26s'));
     if (prev && prev !== img) prev.classList.remove('prev');
     shown.classList.remove('on'); shown.classList.add('prev');
     img.classList.remove('prev'); img.classList.add('on');
@@ -890,8 +893,9 @@ ul,ol{padding:0;list-style:none}
   const pickFrame = (g, f) => (Math.abs(g - f) > 0.62 ? Math.round(g) : f);
   const tick = (t) => {
     const dt = Math.min(64, t - (lastT || t)); lastT = t;
-    const k = calm ? 1 : 1 - Math.pow(1 - 0.16, dt / 16.7);
+    const k = calm ? 1 : 1 - Math.pow(1 - 0.12, dt / 16.7);
     gx += (tx - gx) * k; gy += (ty - gy) * k;
+    if (!calm) { face.style.setProperty('--gx', gx.toFixed(3)); face.style.setProperty('--gy', gy.toFixed(3)); }
     const nx = clamp(pickFrame(gx, fx), 2), ny = clamp(pickFrame(gy, fy), 2);
     if (nx !== fx || ny !== fy) { fx = nx; fy = ny; render(); }
     if (Math.abs(tx - gx) > 0.01 || Math.abs(ty - gy) > 0.01) loop = requestAnimationFrame(tick);
