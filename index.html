@@ -78,6 +78,10 @@ ul,ol{padding:0;list-style:none}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:80;height:var(--hh);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--pad);transition:background .35s,box-shadow .35s}
 .hdr.is-scrolled{background:rgba(241,236,228,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .logo{font:400 24px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--wine);white-space:nowrap}
+.logo--mark{display:inline-flex;align-items:center;line-height:0}
+.logo__mark{display:block;height:34px;aspect-ratio:1400/262;background:currentColor;-webkit-mask:url(assets/logo-dark.png) center/contain no-repeat;mask:url(assets/logo-dark.png) center/contain no-repeat}
+.ftr .logo__mark{height:clamp(40px,6vw,72px)}
+@media (max-width:640px){.logo__mark{height:26px}}
 .logo em{font:italic 500 1.1em/1 var(--italic);letter-spacing:0;text-transform:none}
 .nav{display:flex;gap:clamp(14px,2vw,32px)}
 .nav a{position:relative;padding:8px 0;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
@@ -402,7 +406,7 @@ ul,ol{padding:0;list-style:none}
 
 <!-- ===== Шапка ===== -->
 <header class="hdr" id="hdr">
-  <a class="logo" href="#home" aria-label="Alina Rysmendieva — на главную">Alina <em>Rysmendieva</em></a>
+  <a class="logo logo--mark" href="#home" aria-label="Alina Rysmendieva — на главную"><span class="logo__mark" aria-hidden="true"></span></a>
   <nav class="nav" aria-label="Разделы">
     <a href="#home">Главная</a>
     <a href="#projects">Кейсы</a>
@@ -772,7 +776,7 @@ ul,ol{padding:0;list-style:none}
 </main>
 
 <footer class="ftr">
-  <a class="logo" href="#home" aria-label="Alina Rysmendieva — наверх">Alina <em>Rysmendieva</em></a>
+  <a class="logo logo--mark" href="#home" aria-label="Alina Rysmendieva — наверх"><span class="logo__mark" aria-hidden="true"></span></a>
   <p class="label">© 2026 · Продуктовый дизайнер (UX/UI)</p>
   <a class="label" href="#home">Наверх ↑</a>
 </footer>
