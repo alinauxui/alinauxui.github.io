@@ -268,6 +268,33 @@ ul,ol{padding:0;list-style:none}
 .case--concept .case__body{max-width:46em;padding:clamp(26px,3vw,44px);border:1px dashed var(--line);background:var(--white)}
 .case--concept .case__t{font-size:clamp(40px,5vw,72px)}
 .case__meta .tag{padding:0 8px;border:1px solid var(--wine);color:var(--wine)}
+.pcover{position:relative;overflow:hidden;margin-bottom:clamp(40px,5vw,72px);padding:clamp(32px,4.4vw,72px) clamp(24px,4.4vw,72px) clamp(32px,4vw,64px);border-radius:var(--r);background:radial-gradient(120% 140% at 100% 0%,#7a2424 0%,var(--wine) 45%,var(--wine-dk) 100%);color:var(--cream);isolation:isolate}
+.pcover::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--grain);opacity:.18;mix-blend-mode:overlay}
+.pcover::after{content:"";position:absolute;z-index:-1;right:-8%;top:-30%;width:46%;aspect-ratio:1;border:1px solid rgba(216,185,174,.18);border-radius:50%;box-shadow:0 0 0 60px rgba(216,185,174,.04),0 0 0 120px rgba(216,185,174,.03)}
+.pcover__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}
+.pcover__k{color:var(--sand)}
+.pcover__t{margin-top:10px;font-size:clamp(64px,10vw,170px);line-height:.84;color:var(--cream)}
+.pcover__s{margin:.32em 0 0 .2em;font-size:clamp(34px,3.6vw,58px);color:var(--rose);transform:rotate(-4deg);transform-origin:left}
+.pcover__note{max-width:20em;margin-bottom:.4em;font-size:clamp(16px,1.2vw,18px);color:rgba(241,236,228,.85)}
+.pcover__road{position:relative;margin-top:clamp(40px,5vw,80px);--dot:clamp(46px,4.2vw,62px)}
+.pcover__line{position:absolute;left:calc(var(--dot) / 2);right:0;top:calc(var(--dot) / 2 - 1px);width:calc(100% - var(--dot) / 2);height:2px;overflow:visible}
+.pcover__line path{fill:none;stroke:var(--rose);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.8s var(--ease) .2s}
+.pcover.in .pcover__line path{stroke-dashoffset:0}
+.pcover__steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
+.pcover__steps li{position:relative;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(.4s + var(--i) * .18s)}
+.pcover.in .pcover__steps li{opacity:1;transform:none}
+.pcover__dot{display:grid;place-items:center;width:var(--dot);aspect-ratio:1;margin-bottom:10px;border:1px solid rgba(216,185,174,.7);border-radius:50%;background:var(--wine-dk);font:400 clamp(16px,1.4vw,22px)/1 var(--serif);color:var(--rose)}
+.pcover__steps li:last-child .pcover__dot{background:var(--rose);border-color:var(--rose);color:var(--wine-dk)}
+.pcover__steps b{font:400 clamp(16px,1.4vw,23px)/1.05 var(--serif);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere;hyphens:auto}
+.pcover__steps em{font:italic 500 clamp(17px,1.35vw,21px)/1.15 var(--italic);color:var(--sand)}
+@media (max-width:900px){
+  .pcover__line{display:none}
+  .pcover__steps{grid-template-columns:minmax(0,1fr);gap:0;margin-left:22px;border-left:1px solid rgba(216,185,174,.5)}
+  .pcover__steps li{padding:0 0 24px 38px;gap:6px}
+  .pcover__steps li:last-child{padding-bottom:0}
+  .pcover__dot{position:absolute;left:-23px;top:-6px;width:44px;margin:0}
+  .pcover__steps b{font-size:22px}
+}
 .method{background:var(--white)}
 .method-list li{display:grid;grid-template-columns:clamp(64px,8vw,140px) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,56px);align-items:start;padding:clamp(26px,3vw,44px) 0;border-top:1px solid var(--line)}
 .method-list li:last-child{border-bottom:1px solid var(--line)}
@@ -633,13 +660,26 @@ ul,ol{padding:0;list-style:none}
 <!-- ===== Процесс ===== -->
 <section class="panel method" id="process" aria-labelledby="process-t">
   <div class="wrap">
-    <header class="sec-head">
-      <div>
-        <p class="label">Как я работаю</p>
-        <h2 class="sec-head__t display" id="process-t">Процесс</h2>
+    <div class="pcover rv">
+      <div class="pcover__head">
+        <div>
+          <p class="label pcover__k">Как я работаю</p>
+          <h2 class="pcover__t display" id="process-t">Процесс</h2>
+          <p class="pcover__s script" aria-hidden="true">от людей — к запуску</p>
+        </div>
+        <p class="pcover__note">Пять шагов, которые я прохожу в каждом проекте. Под каждым — цифра из реального кейса.</p>
       </div>
-      <p class="sec-head__note">Пять шагов, которые я прохожу в каждом проекте. К каждому — пример из кейсов.</p>
-    </header>
+      <div class="pcover__road">
+        <svg class="pcover__line" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1 H1000"/></svg>
+        <ol class="pcover__steps">
+          <li style="--i:0"><span class="pcover__dot">01</span><b>Понять людей</b><em>63 интервью</em></li>
+          <li style="--i:1"><span class="pcover__dot">02</span><b>Найти главное</b><em>17 из 63 — ради тренера</em></li>
+          <li style="--i:2"><span class="pcover__dot">03</span><b>Спроекти&shy;ровать</b><em>12 вайрфреймов → 6 экранов</em></li>
+          <li style="--i:3"><span class="pcover__dot">04</span><b>Проверить на людях</b><em>17 участников, 3 раунда</em></li>
+          <li style="--i:4"><span class="pcover__dot">05</span><b>Довести до запуска</b><em>сайт за 1 день</em></li>
+        </ol>
+      </div>
+    </div>
     <ol class="method-list">
       <li class="rv"><span class="method__n" aria-hidden="true">01</span><div><h3>Понять людей</h3><p>Интервью, опросы и обзвоны — до того, как рисовать экраны.</p></div><p class="method__ex"><span class="label">Пример · Healthy Back</span>4 анкеты (219 ответов) и 63 интервью показали, что платят не молодые офисные сотрудники, а женщины 40+ с хронической болью.</p></li>
       <li class="rv"><span class="method__n" aria-hidden="true">02</span><div><h3>Найти главное</h3><p>Свожу ответы в инсайты и решаю, что для людей важнее всего.</p></div><p class="method__ex"><span class="label">Пример · Сайт тренера</span>17 из 63 выбрали студию из-за тренера, поэтому сайт рассказывает о Василе, а не о студии.</p></li>
