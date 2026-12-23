@@ -444,3 +444,6 @@ ul,ol{padding:0;list-style:none}
 @keyframes protoGlowW{0%{box-shadow:0 0 0 0 rgba(90,23,23,.45)}70%,100%{box-shadow:0 0 0 14px rgba(90,23,23,0)}}
 @media (max-width:600px){.btn--proto{width:100%;justify-content:center;padding:20px 24px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.btn--proto{animation:none}}
+.stats__cap{margin:0 0 10px;color:var(--wine)}
+.case__note{max-width:38em;margin:6px 0 16px;font-size:16px;line-height:1.45;color:var(--muted)}
+.case__res a,.case__note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
