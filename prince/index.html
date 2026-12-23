@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Викторина «Маленький принц»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,400&family=Roboto:wght@400;500;700&family=Russo+One&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: a book-club quiz night, tender and playful
+   IDEA    the malprince.tilda.ws scroll-book itself: same bands, watercolours and torn seams; every section is now a round on a sketchbook page
+   PICTURE the site's own watercolours: prince on his planet, pink planet, clouds and train, prince in the grass, plane, planets of Rose and Fox, the book, mountains
+   COLOUR  navy #0a3447, brick #b24a2b, yellow #ffdc4c, paper white, sky #b6dae5; pink #cf8176 and teal #61b0b7 as small accents
+   TYPE    Cormorant 300 (the site's thin display) + Roboto
+   LAYOUT  laptop: scene art beside a sketchbook card, sides alternating; phone: title, art, card in one column */
+:root{color-scheme:light;--navy:#0a3447;--brick:#b24a2b;--yel:#ffdc4c;--sky:#b6dae5;--pink:#cf8176;--ink:#1b2a33;--paper:#fffdf6;--line:#a9cfe3;--gut:max(5vw,16px);--pad:clamp(56px,7vw,110px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font:18px/1.55 Roboto,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+.disp{font-family:Cormorant,"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{position:relative;overflow-x:clip;padding:var(--pad) var(--gut)}
+.stage{position:relative;z-index:3;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"art rh" "art card";column-gap:clamp(24px,5vw,72px);align-items:center}
+.stage>.art{grid-area:art}.stage>.rh{grid-area:rh;align-self:end}.stage>.card{grid-area:card;align-self:start}
+.stage.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"rh art" "card art"}
+.stage.one{grid-template-columns:minmax(0,760px);grid-template-areas:"rh" "card";justify-content:center}
+.dec{position:absolute;z-index:1;pointer-events:none}
+.bleed{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut))}
+.edge{position:absolute;left:0;top:0;width:100%;transform:translateY(-53%);z-index:6;pointer-events:none}
+.rh{margin-bottom:22px}.rh p{margin:0 0 6px;font-size:17px}.rh h2{font-size:clamp(46px,6.4vw,84px)}
+@media(max-width:860px){.stage,.stage.rev{grid-template-columns:minmax(0,1fr);grid-template-areas:"rh" "art" "card"}.stage>.art{margin-bottom:26px}.hs{display:none}}
+.loader{position:fixed;inset:0;z-index:9999;background:var(--navy);overflow:hidden;transition:opacity .8s ease,visibility .8s}
+.loader.gone{opacity:0;visibility:hidden}
+.loader img{position:absolute;height:auto}
+.loader .scope{position:absolute;left:50%;top:46%;width:min(320px,62vw);aspect-ratio:1;translate:-50% -50%;transform-origin:50% 75%;animation:wob 2s ease-in-out infinite alternate}
+@keyframes wob{from{rotate:-4deg}to{rotate:4deg}}
+.loader .scope .sp{left:24%;bottom:0;width:52%;z-index:2}
+.loader .scope .pr{left:30.5%;bottom:47%;width:19%;z-index:1}
+.loader .scope .tl{left:57%;bottom:46%;width:40%;z-index:1;transform-origin:4% 86%;animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{from{rotate:-26deg}to{rotate:-12deg}}
+.loader .lt{position:absolute;left:0;right:0;top:calc(46% + min(190px,37vw));margin:0;text-align:center;color:#fff;font:300 clamp(30px,5.4vw,60px)/1 Cormorant,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+.layer3d{will-change:transform}
+@keyframes turn{to{rotate:360deg}}
+@keyframes twinkle{0%,100%{scale:1;opacity:1}50%{scale:.68;opacity:.55}}
+@keyframes flap{0%,100%{rotate:-7deg;scale:1 1}50%{rotate:6deg;scale:1 .84}}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:40px -10px}}
+@keyframes sway{0%,100%{rotate:-2.4deg;translate:0 0}50%{rotate:2.4deg;translate:0 -10px}}
+@keyframes bobs{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.m-turn{animation:turn var(--d,60s) linear infinite;animation-direction:var(--dir,normal)}
+.m-twinkle{animation:twinkle var(--d,3.4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.m-flap{animation:flap var(--d,1.7s) ease-in-out infinite}
+.m-drift{animation:drift var(--d,15s) ease-in-out infinite}
+.planet .pc,.a1 img,.a2 .pr,.a5 .pf,.a6 img{animation:sway 4.6s ease-in-out infinite;transform-origin:50% 85%}
+.a2 .pr{animation-delay:-2s}.a5 .pf{animation-delay:-4s}.a6 img{animation-duration:5.5s}
+.a2 .cl{animation:drift 16s ease-in-out infinite}
+.a5 .pb{animation:turn 30s linear infinite}
+.book{animation:bobs 7s ease-in-out infinite}
+.gart{animation:sway 7s ease-in-out infinite;transform-origin:50% 80%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <img class="m-turn" src="img/y1.webp" alt="" style="left:12%;top:16%;width:clamp(44px,6vw,80px);--d:22s">
+  <img class="m-turn" src="img/p3.webp" alt="" style="left:80%;top:20%;width:clamp(56px,7vw,100px);--d:30s;--dir:reverse">
+  <img class="m-turn" src="img/y4.webp" alt="" style="left:20%;top:72%;width:clamp(30px,4vw,52px);--d:18s">
+  <img class="m-turn" src="img/deco-ring.webp" alt="" style="left:80%;top:77%;width:clamp(70px,9vw,120px);--d:40s">
+  <img class="m-turn" src="img/y2.webp" alt="" style="left:88%;top:50%;width:clamp(30px,3.5vw,48px);--d:16s;--dir:reverse">
+  <img class="m-twinkle" src="img/s1.webp" alt="" style="left:34%;top:12%;width:22px;--d:2.6s">
+  <img class="m-twinkle" src="img/s2.webp" alt="" style="left:60%;top:9%;width:26px;--d:3.4s;--dl:-1s">
+  <img class="m-twinkle" src="img/s3.webp" alt="" style="left:8%;top:44%;width:20px;--d:2.9s;--dl:-2s">
+  <img class="m-twinkle" src="img/s4.webp" alt="" style="left:66%;top:38%;width:22px;--d:3.1s;--dl:-.5s">
+  <img class="m-twinkle" src="img/s5.webp" alt="" style="left:44%;top:84%;width:20px;--d:2.4s;--dl:-1.6s">
+  <div class="scope"><img class="tl" src="img/plan-scope.webp" alt=""><span class="pr sw"><img class="base" src="img/prince-green.webp" alt=""><img class="tail" src="img/scarf-prince-green.webp" alt="" style="--ox:34.82%;--oy:27.56%;--fd:1.6s"></span><img class="sp" src="img/plan-small.webp" alt=""></div>
+  <p class="lt">Маленький принц</p>
+</div>
+<script>
+{
+const L = document.getElementById('loader');
+if (L) {
+  const t0 = performance.now(), root = document.documentElement;
+  root.style.overflow = 'hidden';
+  const hide = () => { if (L.classList.contains('gone')) return; L.classList.add('gone'); root.style.overflow = ''; setTimeout(() => L.remove(), 900); };
+  const done = () => setTimeout(hide, Math.max(0, 2300 - (performance.now() - t0)));
+  if (document.readyState === 'complete') done(); else addEventListener('load', done);
+  setTimeout(hide, 5000);
+  L.addEventListener('click', hide);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(hide, 500);
+}
+}
+</script>
+
+<style>
+.hero{position:relative;overflow-x:clip;background:var(--navy);color:#fff;padding:18px var(--gut) 0}
+.hero::after{content:"";position:absolute;inset:0;background:url(img/noise.gif);opacity:.05;pointer-events:none;z-index:0}
+.nav{position:relative;z-index:4;display:flex;gap:6px 22px;overflow-x:auto;white-space:nowrap;max-width:1200px;margin:0 auto;padding-bottom:4px;scrollbar-width:none}
+.nav a{flex:none;color:#fff;text-decoration:none;font-size:15px;text-transform:uppercase;letter-spacing:.02em;padding:10px 0;opacity:.9}
+.nav a:hover,.nav a:focus-visible{color:var(--yel);opacity:1}
+.hero h1{position:relative;z-index:3;text-align:center;text-transform:uppercase;font-size:clamp(46px,11.4vw,150px);line-height:.92;margin:clamp(10px,2vw,26px) auto 0;max-width:1200px}
+.hgrid{position:relative;z-index:3;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,4vw,56px);align-items:end}
+.how{align-self:center;padding-bottom:6vw}
+.how .sub{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:clamp(26px,2.8vw,36px);line-height:1.15;color:var(--yel);margin:0 0 14px}
+.how p{max-width:30em;margin:0 0 22px;font-size:19px;color:#e9f1f4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:11px 24px;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:#fff;font:500 18px/1.2 Roboto,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.btn:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn.yel{background:var(--yel);border-color:var(--yel);color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.planet{position:relative;container-type:inline-size;width:100%;max-width:640px;justify-self:center}
+.planet .pc{position:relative;z-index:2;width:100%}
+@keyframes flutter{0%,100%{transform:rotate(0) skewY(0)}50%{transform:rotate(-5deg) skewY(3deg)}}
+.planet blockquote{position:absolute;z-index:3;left:23%;top:76%;width:52%;margin:0;text-align:center;color:var(--navy);font-size:clamp(13px,2.9cqw,19px);line-height:1.35}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.how{padding-bottom:0;text-align:center}.how p{margin-inline:auto}}
+</style>
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Раунды викторины">
+    <a href="#heroes">Герои</a><a href="#r1">Лётчик</a><a href="#r2">Вулканы и роза</a><a href="#guide">Путеводитель</a><a href="#r4">Земля</a><a href="#r5">Лис</a><a href="#r6">Колодец</a><a href="#r7">Книга</a><a href="#symbols">Символы</a><a href="#talk">Поговорим</a><a href="#why">Учителю</a><a href="#next">Дальше</a>
+  </nav>
+  <img class="dec hs" src="img/deco-ring.webp" alt="" style="left:3%;top:30%;width:clamp(60px,10vw,140px)">
+  <img class="dec hs" src="img/y2.webp" alt="" style="left:86%;top:24%;width:clamp(44px,7vw,100px)">
+  <img class="dec hs" src="img/y1.webp" alt="" style="left:11%;top:84%;width:clamp(60px,9vw,130px)">
+  <img class="dec" src="img/y4.webp" alt="" style="left:90%;top:72%;width:clamp(40px,6vw,80px)">
+  <img class="dec hs" src="img/y5.webp" alt="" style="left:74%;top:47%;width:clamp(36px,5vw,70px)">
+  <img class="dec hs" src="img/s1.webp" alt="" style="left:20%;top:31%;width:30px">
+  <img class="dec hs" src="img/s2.webp" alt="" style="left:51%;top:40%;width:28px">
+  <img class="dec hs" src="img/s3.webp" alt="" style="left:38%;top:86%;width:24px">
+  <img class="dec" src="img/s4.webp" alt="" style="left:96%;top:44%;width:26px">
+  <img class="dec hs" src="img/s5.webp" alt="" style="left:64%;top:88%;width:26px">
+  <h1 class="disp">Маленький принц</h1>
+  <div class="hgrid">
+    <div class="how">
+      <p class="sub">Викторина книжного клуба</p>
+      <p>Сначала угадываем главных героев, потом семь раундов по ходу книги: обсуждаем вопрос и только потом открываем ответ. В третьем раунде — путеводитель по планетам. В конце разбираем, что значат герои, и говорим о главном. Очки не считаем.</p>
+      <a class="btn yel" href="#heroes">Начать</a>
+    </div>
+    <div class="planet">
+      <span class="pc sw"><img class="base" src="img/prince-lamb.webp" width="1000" height="768" alt="Маленький принц и барашек на его планете"><img class="tail" src="img/scarf-prince-lamb.webp" alt="" style="--ox:61.6%;--oy:21.88%;--fd:2.1s"></span>
+      <blockquote>«Ведь все взрослые сначала были детьми, только мало кто из них об этом помнит»</blockquote>
+    </div>
+  </div>
+</header>
+
+<style>
+.heroes{padding-top:calc(var(--pad) + 3vw)}
+.hhead{position:relative;z-index:3;text-align:center;max-width:760px;margin:0 auto clamp(26px,4vw,50px)}
+.hhead p{margin:0 0 6px;font-size:17px;color:#7a2f18}
+.hhead h2{font-size:clamp(46px,6.4vw,84px);color:var(--brick)}
+.cast{position:relative;z-index:3;list-style:none;margin:0 auto;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4vw,48px) clamp(16px,3vw,36px)}
+.cast li{text-align:center}
+.cast .pic{height:clamp(150px,17vw,220px);display:flex;align-items:flex-end;justify-content:center;margin-bottom:12px}
+.cast .pic img{max-height:100%;width:auto;max-width:100%;animation:sway 5s ease-in-out infinite;transform-origin:50% 92%}
+.cast li:nth-child(2n) .pic img{animation-delay:-1.7s}.cast li:nth-child(3n) .pic img{animation-delay:-3.1s;animation-duration:5.8s}
+.cast li:hover .pic img{animation-duration:1.3s}
+.cast h3{font-size:clamp(30px,3.2vw,42px);color:var(--navy);margin:0 0 6px}
+.cast p{margin:0 auto;max-width:22em;font-size:18px;line-height:1.5}
+.cast.js>li{opacity:0;translate:0 26px;transition:opacity .8s ease,translate .8s ease}
+.cast.js>li.in{opacity:1;translate:0 0}
+.hhead .hsub{margin:12px auto 0;max-width:34em;font-size:clamp(18px,1.6vw,21px);color:var(--ink)}
+.gw-n{font:italic 400 clamp(26px,2.6vw,34px)/1.1 Cormorant,Georgia,serif;color:var(--brick);margin:0 0 8px!important}
+.gw-clues{display:grid;gap:8px;margin:0 auto;max-width:22em}
+.gw-clues p{margin:0;background:rgba(255,255,255,.55);border-radius:14px;padding:8px 14px;line-height:1.4}
+.gw-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.gw-btns .btn{min-height:46px;padding:9px 20px;font-size:17px}
+.gw-btns .btn[hidden]{display:none}
+.cast.game .gw-name,.cast.game .gw-desc{display:none}
+.cast.game>li.shown .gw-name,.cast.game>li.shown .gw-desc{display:block}
+.cast.game>li.shown .gw-n,.cast.game>li.shown .gw-clues{display:none}
+.cast.game .gw-clues p{display:none}
+.cast.game .gw-clues p.on{display:block;animation:rise .45s ease}
+.cast.game .pic img{filter:brightness(0) opacity(.86);transition:filter .7s ease}
+.cast.game>li[data-k="2"] .pic img{filter:brightness(.22) blur(5px)}
+.cast.game>li[data-k="3"] .pic img{filter:brightness(.5) blur(2.5px)}
+.cast.game>li.shown .pic img{filter:none}
+.cast.game>li.shown .gw-name{animation:rise .5s ease}
+@media(max-width:860px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cast{grid-template-columns:minmax(0,1fr)}.cast .pic{height:170px}}
+</style>
+<section class="band yellow heroes" id="heroes">
+  <img class="edge" src="img/edge2.svg" alt="">
+  <img class="dec" src="img/s3.webp" alt="" style="left:8%;top:14%;width:26px" loading="lazy">
+  <img class="dec hs" src="img/y3.webp" alt="" style="left:86%;top:10%;width:clamp(50px,7vw,96px)" loading="lazy">
+  <img class="dec" src="img/s1.webp" alt="" style="left:92%;top:58%;width:24px" loading="lazy">
+  <img class="dec hs" src="img/p3.webp" alt="" style="left:3%;top:62%;width:clamp(50px,6vw,90px)" loading="lazy">
+  <div class="hhead"><p>Перед игрой</p><h2 class="disp">Угадай, кто это?</h2><p class="hsub">Шесть главных героев спрятались в тени. Открывайте подсказки по одной — кто узнает первым?</p></div>
+  <ul class="cast">
+    <li><div class="pic"><span class="sw swp"><img class="base" src="img/prince-green.webp" alt="" loading="lazy"><img class="tail" src="img/scarf-prince-green.webp" alt="" loading="lazy" style="--ox:34.82%;--oy:27.56%;--fd:1.8s"></span></div><p class="gw-n">Кто это?</p><h3 class="disp gw-name">Маленький принц</h3><div class="gw-clues"><p>Задаёт много вопросов, а на чужие почти не отвечает.</p><p>Путешествует с планеты на планету и не перестаёт удивляться взрослым.</p><p>Золотые волосы и длинный шарф.</p></div><p class="gw-desc">Мальчик с золотыми волосами с астероида Б-612. Задаёт много вопросов и не отступает, пока не услышит ответ. Отправился в путешествие, чтобы найти друзей и понять взрослых.</p><div class="gw-btns"><button class="btn ghost gw-hint" type="button">Ещё подсказка</button><button class="btn gw-show" type="button">Показать</button></div></li>
+    <li><div class="pic"><img src="img/deco-helmet.webp" alt="" loading="lazy"></div><p class="gw-n">Кто это?</p><h3 class="disp gw-name">Лётчик</h3><div class="gw-clues"><p>Это он рассказывает всю историю.</p><p>Взрослый, который так и не разучился смотреть на мир как ребёнок.</p><p>Кожаный шлем, очки — и самолёт, который надо починить.</p></div><p class="gw-desc">Рассказчик этой истории. Его самолёт сломался посреди Сахары, и, пока он чинил мотор, к нему подошёл странный мальчик и попросил нарисовать барашка.</p><div class="gw-btns"><button class="btn ghost gw-hint" type="button">Ещё подсказка</button><button class="btn gw-show" type="button">Показать</button></div></li>
+    <li><div class="pic"><img src="img/deco-rose.webp" alt="" loading="lazy"></div><p class="gw-n">Кто это?</p><h3 class="disp gw-name">Роза</h3><div class="gw-clues"><p>Долго наряжалась, прежде чем показаться миру.</p><p>Выросла из семечка, которое занесло неизвестно откуда.</p><p>У неё четыре шипа — и она не боится тигров.</p></div><p class="gw-desc">Единственная роза на планете принца: гордая, немного капризная и очень красивая. О ней принц думает на всех планетах.</p><div class="gw-btns"><button class="btn ghost gw-hint" type="button">Ещё подсказка</button><button class="btn gw-show" type="button">Показать</button></div></li>
+    <li><div class="pic"><img src="img/deco-fox.webp" alt="" loading="lazy"></div><p class="gw-n">Кто это?</p><h3 class="disp gw-name">Лис</h3><div class="gw-clues"><p>Ему скучно: все дни похожи один на другой.</p><p>Хлеба он не ест, но однажды полюбит золотые пшеничные поля.</p><p>Рыжий хвост и острые уши.</p></div><p class="gw-desc">Встретил принца на Земле и попросил его приручить. Именно Лис открыл принцу главный секрет, а какой — узнаете в раунде «Лис».</p><div class="gw-btns"><button class="btn ghost gw-hint" type="button">Ещё подсказка</button><button class="btn gw-show" type="button">Показать</button></div></li>
+    <li><div class="pic"><img src="img/deco-lamb.webp" alt="" loading="lazy"></div><p class="gw-n">Кто это?</p><h3 class="disp gw-name">Барашек</h3><div class="gw-clues"><p>Его рисовали несколько раз — и каждый раз выходило не то.</p><p>На одном рисунке у него выросли рога, и это был уже не он.</p><p>Белая кудрявая шерсть.</p></div><p class="gw-desc">Его нарисовал лётчик, когда принц очень попросил. Принц собирался забрать барашка к себе на планету. Только не съест ли он розу?</p><div class="gw-btns"><button class="btn ghost gw-hint" type="button">Ещё подсказка</button><button class="btn gw-show" type="button">Показать</button></div></li>
+    <li><div class="pic"><img src="img/pl-baobab.webp" alt="" loading="lazy"></div><p class="gw-n">Кто это?</p><h3 class="disp gw-name">Баобабы</h3><div class="gw-clues"><p>Сначала они совсем крошечные.</p><p>Даже стадо слонов не справилось бы ни с одним из них.</p><p>Деревья-великаны: автор рисовал их с особым старанием.</p></div><p class="gw-desc">Деревья-великаны, которые вырастают из крошечных семян. На маленькой планете с ними надо быть очень внимательным.</p><div class="gw-btns"><button class="btn ghost gw-hint" type="button">Ещё подсказка</button><button class="btn gw-show" type="button">Показать</button></div></li>
+  </ul>
+  <script>
+  {
+  const ul = document.querySelector('.cast');
+  if (ul) {
+    ul.classList.add('game');
+    [...ul.children].forEach((li) => {
+      const clues = [...li.querySelectorAll('.gw-clues p')], hint = li.querySelector('.gw-hint'), show = li.querySelector('.gw-show');
+      const set = (k, shown) => {
+        li.dataset.k = k; li.classList.toggle('shown', shown);
+        clues.forEach((c, i) => c.classList.toggle('on', i < k));
+        hint.hidden = shown || k >= clues.length;
+        show.textContent = shown ? 'Спрятать' : 'Показать';
+      };
+      set(1, false);
+      hint.addEventListener('click', () => set(Math.min(clues.length, +li.dataset.k + 1), false));
+      show.addEventListener('click', () => (li.classList.contains('shown') ? set(1, false) : set(+li.dataset.k, true)));
+    });
+  }
+  }
+  </script>
+</section>
+
+<style>
+.brick{background:var(--brick);color:#fff}
+.brick .rh p{color:#ffe9a8}.brick .rh h2{color:var(--yel)}
+.a1{position:relative;width:min(520px,90vw);margin:0 auto}
+.hills{position:relative;z-index:2;width:calc(100% + 2 * var(--gut));max-width:none;margin:clamp(-120px,-8vw,-40px) calc(-1 * var(--gut)) calc(-1 * var(--pad))}
+</style>
+<section class="band brick" id="r1">
+  <img class="edge" src="img/edge1.svg" alt="">
+  <img class="dec" src="img/p1.webp" alt="" style="left:41%;top:-3%;width:clamp(80px,14vw,190px)" loading="lazy">
+  <img class="dec hs" src="img/p2.webp" alt="" style="left:-2%;top:3%;width:clamp(70px,12vw,160px)" loading="lazy">
+  <img class="dec hs" src="img/p3.webp" alt="" style="left:30%;top:52%;width:clamp(60px,9vw,120px)" loading="lazy">
+  <img class="dec" src="img/p4.webp" alt="" style="left:91%;top:70%;width:clamp(40px,6vw,80px)" loading="lazy">
+  <div class="stage rev">
+    <div class="art">
+      <div class="a1"><span class="sw"><img class="base" src="img/prince-pilot.webp" width="900" height="733" alt="Маленький принц и лётчик сидят рядом на планете" loading="lazy"><img class="tail" src="img/scarf-prince-pilot.webp" alt="" style="--ox:32%;--oy:36.71%;--fd:1.9s"><img class="tail" src="img/scarf-prince-pilot-w.webp" alt="" style="--ox:74%;--oy:13.7%;--fd:2.5s"></span></div>
+    </div>
+    <div class="rh"><p>Раунд 1, главы 1–4</p><h2 class="disp">Лётчик и принц</h2></div>
+    <div class="card" data-r="0" aria-live="polite"></div>
+  </div>
+  <img class="hills" src="img/hills.webp" width="1600" height="672" alt="" loading="lazy">
+</section>
+
+<style>
+.card{position:relative;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:26px 34px 30px 38px/34px 26px 38px 30px;padding:24px clamp(18px,3vw,34px) 20px clamp(52px,6vw,66px);box-shadow:0 16px 0 -9px rgba(0,0,0,.14)}
+.card::before{content:"";position:absolute;left:-16px;top:20px;bottom:20px;width:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='36'%3E%3Ccircle cx='42' cy='18' r='4.4' fill='%2322323c'/%3E%3Cpath d='M42 18C30 18 12 16 12 9C12 4 22 3 30 6C36 8 40 12 42 15' fill='none' stroke='%2322323c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/56px 36px repeat-y}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:16px;color:#56656e}
+.card .q{font:500 clamp(22px,2.6vw,32px)/1.3 Roboto,Arial,sans-serif;margin:12px 0 0;color:#14232c}
+.card .ans{margin-top:16px;padding-top:14px;border-top:2px dashed #cfe3ee;font-size:20px;animation:rise .35s ease-out}
+.card .ans p{margin:0}
+.card .talk{margin-top:12px!important;background:#fff1bd;border-radius:14px;padding:12px 16px;font-size:19px}
+.card .talk b{font-weight:700}
+.card .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.card .dots{display:flex;flex-wrap:wrap;gap:2px;margin:14px 0 0 -10px}
+.card .dots button{width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.card .dots button::after{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--navy)}
+.card .dots button.done::after{background:var(--line);border-color:var(--line)}
+.card .dots button.on::after{background:var(--navy)}
+.card .dots button:focus-visible{outline:2px solid var(--navy);border-radius:50%}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.yellow{background:var(--yel);color:var(--ink)}
+.yellow .rh p{color:#7a2f18}.yellow .rh h2{color:var(--brick)}
+.a2{position:relative;max-width:480px;margin:0 auto}
+.a2 .cl{position:absolute;z-index:0;width:115%;left:-8%;top:18%}
+.a2 .pr{position:relative;z-index:1;width:100%}
+</style>
+<section class="band yellow" id="r2">
+  <img class="edge" src="img/edge2.svg" alt="">
+  <img class="dec hs stk" src="img/st-rose.webp" alt="" style="left:31%;top:4%;width:clamp(50px,6.2vw,92px);--r:-7deg" loading="lazy">
+  <img class="dec stk bfly" src="img/bf-3.webp" alt="" style="left:89%;top:1%;width:clamp(56px,7.4vw,110px);--r:12deg" loading="lazy">
+  <img class="dec hs stk" src="img/st-planet.webp" alt="" style="left:30%;top:76%;width:clamp(54px,6.2vw,92px);--r:6deg" loading="lazy">
+  <img class="dec" src="img/bird1.webp" alt="" style="left:24%;top:12%;width:48px" loading="lazy">
+  <img class="dec" src="img/bird3.webp" alt="" style="left:84%;top:40%;width:42px" loading="lazy">
+  <img class="dec hs" src="img/bird2.webp" alt="" style="left:47%;top:88%;width:28px" loading="lazy">
+  <div class="stage">
+    <div class="art">
+      <div class="a2">
+        <img class="cl" src="img/p-scrap.webp" alt="">
+        <span class="pr sw"><img class="base" src="img/prince-rose.webp" width="900" height="754" alt="Маленький принц склонился над розой под стеклянным колпаком" loading="lazy"><img class="tail" src="img/scarf-prince-rose.webp" alt="" style="--ox:60%;--oy:20.42%;--fd:2.2s"></span>
+      </div>
+    </div>
+    <div class="rh"><p>Раунд 2, главы 5–9</p><h2 class="disp">Вулканы и роза</h2></div>
+    <div class="card" data-r="1" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.paper{background:#fff;color:var(--ink);padding-top:0}
+.paper .rh p{color:#56656e}.paper .rh h2{color:var(--navy)}
+.rail{position:relative;height:clamp(96px,13vw,170px);background:var(--yel);overflow:hidden}
+.rail::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:3px;background:#2a2a2a;border-radius:2px}
+.train{position:absolute;bottom:9px;left:0;width:min(1100px,130vw);animation:drive 26s linear infinite}
+@keyframes drive{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.meadow{position:relative;margin-bottom:clamp(20px,4vw,48px)}
+.meadow .gr{width:100%;max-width:none}
+.meadow .fl{position:absolute;width:clamp(22px,3.6vw,46px)}
+.lying{position:relative;z-index:2;margin-top:clamp(28px,5vw,64px)}
+.lying .ly{position:relative;z-index:1;width:100%;max-width:none}
+.lying .ft{position:absolute;z-index:0}
+.lying .fb{left:15.47%;top:21.71%;width:10.16%;transform-origin:58.5% 82.1%;animation:swing 1.9s ease-in-out infinite}
+.lying .ff{left:20.38%;top:30.61%;width:12.64%;transform-origin:64.4% 81.9%;animation:swing 1.9s ease-in-out infinite reverse}
+.lying .sh{position:absolute;z-index:2;left:79%;top:2%;width:9%}
+@keyframes swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.guide{position:relative;z-index:3;max-width:1200px;margin:0 auto clamp(40px,6vw,80px)}
+.ghead{max-width:780px;margin:0 auto;text-align:center}
+.ghead p{margin:0 0 6px;font-size:17px;color:#56656e}
+.ghead h2{font-size:clamp(44px,6.2vw,82px);color:var(--navy)}
+.ghead .gin{margin:16px auto 0;font-size:19px;line-height:1.6;color:var(--ink);max-width:38em}
+.gmap{position:relative;max-width:940px;margin:clamp(20px,3vw,34px) auto clamp(26px,4vw,46px)}
+.gpath{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.gpath path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:2 9;animation:march 2.4s linear infinite}
+@keyframes march{to{stroke-dashoffset:-44}}
+.gplanets{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:clamp(8px,2vw,22px)}
+.gplanets li{display:flex;justify-content:center}
+.gplanets li:nth-child(2),.gplanets li:nth-child(4){margin-top:clamp(18px,4vw,44px)}
+.gplanets li:nth-child(5){grid-row:2;grid-column:4}.gplanets li:nth-child(6){grid-row:2;grid-column:3;margin-top:clamp(18px,4vw,44px)}
+.gplanets li:nth-child(7){grid-row:2;grid-column:2}.gplanets li:nth-child(8){grid-row:2;grid-column:1;margin-top:clamp(18px,4vw,44px)}
+.gplanets button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.gplanets .pic{position:relative;display:block;width:clamp(66px,12vw,138px);aspect-ratio:1;border-radius:50%;border:2.5px solid var(--ink);background:#fff;overflow:hidden;transition:box-shadow .25s;animation:bobs 5s ease-in-out infinite}
+.gplanets li:nth-child(2n) .pic{animation-delay:-2.5s}.gplanets li:nth-child(3n) .pic{animation-duration:6.2s}
+.gplanets .pic img{width:100%;height:100%;object-fit:cover;scale:1.14}
+.gplanets .nm{position:relative;font:italic 400 clamp(18px,2.2vw,27px)/1.1 Cormorant,Georgia,serif;text-align:center;max-width:9em;background:#fff;padding:0 6px;border-radius:8px}
+.gplanets .on .pic{box-shadow:0 0 0 5px var(--yel)}
+.gplanets .done .nm{color:var(--brick)}
+.gplanets button:focus-visible{outline:none}.gplanets button:focus-visible .pic{outline:3px solid var(--navy);outline-offset:6px}
+.gstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.gart{position:relative;margin:0;width:100%;max-width:560px;aspect-ratio:1;justify-self:center}
+.gart img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gart .gf{opacity:0;transition:opacity 1.4s ease}
+.gart.shown .gf{opacity:1}
+.gart.instant .gf{transition:none}
+.gcard .q:focus{outline:none}
+.gcard .clues{list-style:none;margin:12px 0 0;padding:0;counter-reset:c}
+.gcard .clues li{position:relative;padding:10px 0 10px 40px;border-top:1px dashed #d3e4ec;font-size:20px;line-height:1.5;animation:rise .35s ease-out}
+.gcard .clues li:first-child{border-top:0}
+.gcard .clues li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--navy);font:500 15px/28px Roboto,Arial,sans-serif;text-align:center}
+.gcard .guess{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gcard .guess input{flex:1 1 170px;min-height:52px;border:2px solid var(--line);border-radius:999px;padding:8px 18px;font:400 20px Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+.gcard .guess input:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-color:var(--navy)}
+.gcard .fb{min-height:1.45em;margin:10px 0 0;font-size:18px;color:var(--brick)}
+.gcard .btns{margin-top:10px}
+.gcard .ok{margin:10px 0 0;font-size:17px;color:#56656e}
+.gcard .who{font-size:clamp(36px,4.2vw,52px);color:var(--brick);margin:0 0 6px}
+.gcard .tip{margin:6px 0 0!important}
+.gcard .pq{margin-top:16px;padding-top:12px;border-top:2px dashed #cfe3ee}
+.gcard .pq .lab{margin:0;font-size:16px;color:#56656e}
+.gcard .pq .q{margin-top:6px}
+.gcard .pq .ans{margin-top:12px;padding-top:0;border-top:0}
+.gcard .pq+.btns{margin-top:18px}
+.gcard .fin{margin:12px 0 0;font-size:20px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:860px){.gstage{grid-template-columns:minmax(0,1fr)}.ghead .gin{font-size:17px}}
+</style>
+<section class="band paper" id="r3">
+  <div class="rail bleed" aria-hidden="true"><img class="train" src="img/train.webp" alt="" loading="lazy"></div>
+  <div class="meadow bleed" aria-hidden="true">
+    <img class="gr" src="img/grass.svg" alt="">
+    <img class="fl" src="img/f1.webp" alt="" style="left:4%;top:28%" loading="lazy">
+    <img class="fl" src="img/f2.webp" alt="" style="left:19%;top:44%" loading="lazy">
+    <img class="fl" src="img/f3.webp" alt="" style="left:33%;top:30%" loading="lazy">
+    <img class="fl" src="img/f4.webp" alt="" style="left:47%;top:46%" loading="lazy">
+    <img class="fl" src="img/f1.webp" alt="" style="left:61%;top:26%" loading="lazy">
+    <img class="fl" src="img/f2.webp" alt="" style="left:74%;top:40%" loading="lazy">
+    <img class="fl" src="img/f3.webp" alt="" style="left:88%;top:22%" loading="lazy">
+  </div>
+  <div class="guide" id="guide">
+    <div class="ghead">
+      <p>Раунд 3, от Б-612 до Земли</p>
+      <h2 class="disp">Путеводитель по планетам</h2>
+      <p class="gin">Маленький принц покинул свой астероид Б-612 и отправился в путь: сначала к соседним астероидам с номерами от 325 до 330, а седьмой планетой стала Земля. Идите по карте по порядку. На каждой планете сначала угадайте, кто там живёт, и он появится на картинке. Потом сразу вопросы об этой планете. Отвечать можно вслух или в поле на карточке.</p>
+    </div>
+    <div class="gmap">
+      <svg class="gpath" aria-hidden="true"><path d=""/></svg>
+      <ol class="gplanets" aria-label="Карта путешествия принца"><li><button type="button" aria-label="Планета 1 из 8"><span class="pic"><img src="img/t0e.webp" width="200" height="200" alt=""></span><span class="nm">Б-612</span></button></li><li><button type="button" aria-label="Планета 2 из 8"><span class="pic"><img src="img/t1e.webp" width="200" height="200" alt=""></span><span class="nm">?</span></button></li><li><button type="button" aria-label="Планета 3 из 8"><span class="pic"><img src="img/t2e.webp" width="200" height="200" alt=""></span><span class="nm">?</span></button></li><li><button type="button" aria-label="Планета 4 из 8"><span class="pic"><img src="img/t3e.webp" width="200" height="200" alt=""></span><span class="nm">?</span></button></li><li><button type="button" aria-label="Планета 5 из 8"><span class="pic"><img src="img/t4e.webp" width="200" height="200" alt=""></span><span class="nm">?</span></button></li><li><button type="button" aria-label="Планета 6 из 8"><span class="pic"><img src="img/t5e.webp" width="200" height="200" alt=""></span><span class="nm">?</span></button></li><li><button type="button" aria-label="Планета 7 из 8"><span class="pic"><img src="img/t6e.webp" width="200" height="200" alt=""></span><span class="nm">?</span></button></li><li><button type="button" aria-label="Планета 8 из 8"><span class="pic"><img src="img/t7e.webp" width="200" height="200" alt=""></span><span class="nm">?</span></button></li></ol>
+    </div>
+    <div class="gstage">
+      <figure class="gart">
+        <img class="ge" src="img/g0e.webp" width="900" height="900" alt="Планета 1: на ней пока никого не видно">
+        <img class="gf" src="img/g0f.webp" width="900" height="900" alt="">
+      </figure>
+      <div class="card gcard"></div>
+    </div>
+  </div>
+  <div class="lying bleed">
+    <img class="ft fb" src="img/foot-back.webp" alt="" loading="lazy">
+    <img class="ft ff" src="img/foot-front.webp" alt="" loading="lazy">
+    <img class="ly" src="img/lying2.webp" width="1732" height="820" alt="Маленький принц лежит в траве" loading="lazy">
+    <img class="sh" src="img/deco-lamb.webp" alt="" loading="lazy">
+  </div>
+</section>
+
+<style>
+.night{background:var(--navy);color:#fff;padding-top:0}
+.night .rh{text-align:center}.night .rh p{color:#bcd4df}.night .rh h2{color:var(--yel)}
+.seam{position:relative;overflow:hidden;aspect-ratio:1024/400;background:linear-gradient(#fff 0 58%,var(--navy) 58%)}
+.seam img{position:absolute;height:auto;max-width:none}
+.seam .pa{left:-2%;top:-2%;width:84%;z-index:1}
+.seam .pn{left:34%;top:5%;width:clamp(110px,22%,300px);z-index:2;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.seam .ca{left:57.6%;top:23.8%;width:42.4%;z-index:3}
+.seam .cb{left:0;top:15.5%;width:43%;z-index:3}
+.seam .cc{left:0;top:40%;width:100%;z-index:4}
+.seam .cd{left:57.6%;top:43.2%;width:42.4%;z-index:5}
+.seam .ce{left:0;top:48.2%;width:25.5%;z-index:5}
+.seam .cf{left:0;top:53.8%;width:100%;z-index:6}
+.seam::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12%;background:var(--navy);z-index:7}
+</style>
+<section class="band night" id="r4">
+  <div class="seam bleed" aria-hidden="true">
+    <img class="pa" src="img/path.svg" alt="">
+    <img class="pn" src="img/deco-plane.webp" alt="" loading="lazy">
+    <img class="cb" src="img/k-scrap.webp" alt=""><img class="ca" src="img/cla.svg" alt="">
+    <img class="cc" src="img/k-strip1.webp" alt="">
+    <img class="cd" src="img/p-strip1.webp" alt=""><img class="ce" src="img/cle.svg" alt="">
+    <img class="cf" src="img/clf.svg" alt="">
+  </div>
+  <img class="dec" src="img/y3.webp" alt="" style="left:6%;top:48%;width:clamp(50px,7vw,96px)" loading="lazy">
+  <img class="dec hs" src="img/deco-ring.webp" alt="" style="left:84%;top:52%;width:clamp(60px,9vw,130px)" loading="lazy">
+  <img class="dec hs" src="img/y1.webp" alt="" style="left:15%;top:80%;width:clamp(40px,6vw,90px)" loading="lazy">
+  <img class="dec" src="img/y4.webp" alt="" style="left:88%;top:86%;width:clamp(34px,5vw,70px)" loading="lazy">
+  <img class="dec" src="img/s2.webp" alt="" style="left:26%;top:58%;width:26px" loading="lazy">
+  <img class="dec" src="img/s4.webp" alt="" style="left:72%;top:66%;width:24px" loading="lazy">
+  <img class="dec hs" src="img/s5.webp" alt="" style="left:44%;top:94%;width:24px" loading="lazy">
+  <img class="dec" src="img/s1.webp" alt="" style="left:94%;top:62%;width:22px" loading="lazy">
+  <img class="dec hs stk" src="img/st-moon.webp" alt="" style="left:4%;top:61%;width:clamp(52px,6vw,90px);--r:-6deg" loading="lazy">
+  <img class="dec hs stk" src="img/st-star.webp" alt="" style="left:87%;top:69%;width:clamp(48px,5.4vw,82px);--r:8deg" loading="lazy">
+  <div class="stage one">
+    <div class="rh"><p>Раунд 4, главы 16–20</p><h2 class="disp">Земля</h2></div>
+    <div class="card" data-r="3" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.chars{background:var(--yel);color:var(--ink);padding-top:calc(var(--pad) + 22vw)}
+.chars .rh p{color:#7a2f18}.chars .rh h2{color:var(--brick)}
+.wave{position:absolute;left:0;top:-14vw;width:100%;max-width:none;z-index:2;pointer-events:none}
+.a5{position:relative;max-width:500px;margin:0 auto}
+.a5 .pf{position:relative;z-index:1;width:100%}
+.a5 .pb{position:absolute;z-index:0;width:42%;left:-14%;top:-18%;opacity:.95}
+</style>
+<section class="band chars" id="r5">
+  <img class="wave" src="img/wave1.svg" alt="">
+  <img class="dec" src="img/s3.webp" alt="" style="left:10%;top:4%;width:26px" loading="lazy">
+  <img class="dec" src="img/y5.webp" alt="" style="left:80%;top:6%;width:clamp(40px,6vw,80px)" loading="lazy">
+  <img class="dec" src="img/s1.webp" alt="" style="left:55%;top:2%;width:24px" loading="lazy">
+  <div class="stage rev">
+    <div class="art">
+      <div class="a5">
+        <img class="pb hs" src="img/pl-baobab.webp" alt="" loading="lazy">
+        <span class="pf sw"><img class="base" src="img/prince-fox.webp" width="900" height="778" alt="Маленький принц и Лис сидят рядом на планете, неподалёку растёт роза" loading="lazy"><img class="tail" src="img/scarf-prince-fox.webp" alt="" style="--ox:62.78%;--oy:22.88%;--fd:2s"></span>
+      </div>
+    </div>
+    <div class="rh"><p>Раунд 5, глава 21</p><h2 class="disp">Лис</h2></div>
+    <div class="card" data-r="4" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.drip{position:absolute;left:0;top:-1px;width:100%;max-width:none;z-index:2;pointer-events:none}
+#r6{padding-top:calc(34vw + clamp(28px,3.5vw,56px))}
+.a6{max-width:380px;margin:0 auto}
+.a6 img{width:auto;max-height:min(560px,66vh);margin:0 auto}
+</style>
+<section class="band brick" id="r6">
+  <img class="drip" src="img/wave3.svg" alt="">
+  <img class="dec" src="img/y2.webp" alt="" style="left:7%;top:30%;width:clamp(44px,6vw,86px)" loading="lazy">
+  <img class="dec" src="img/s4.webp" alt="" style="left:88%;top:34%;width:26px" loading="lazy">
+  <img class="dec hs" src="img/y4.webp" alt="" style="left:47%;top:90%;width:clamp(36px,5vw,70px)" loading="lazy">
+  <img class="dec hs" src="img/s2.webp" alt="" style="left:93%;top:80%;width:24px" loading="lazy">
+  <div class="stage">
+    <div class="art a6"><span class="sw"><img class="base" src="img/prince-green.webp" width="448" height="907" alt="Маленький принц в зелёном костюме и жёлтом шарфе" loading="lazy"><img class="tail" src="img/scarf-prince-green.webp" alt="" style="--ox:34.82%;--oy:27.56%;--fd:1.8s"></span></div>
+    <div class="rh"><p>Раунд 6, главы 24–27</p><h2 class="disp">Колодец и прощание</h2></div>
+    <div class="card" data-r="5" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+#r7{position:relative;z-index:5;padding-bottom:calc(var(--pad) + 6vw)}
+.book{position:relative;container-type:inline-size;width:min(380px,78vw);aspect-ratio:552/688;margin:0 auto}
+.book .bk{position:absolute;inset:0;width:100%}
+.book .bt{position:absolute;left:8%;top:6%;width:84%;text-align:center;text-transform:uppercase;color:var(--yel);font-size:11.5cqw;line-height:1}
+.book .cp{position:absolute;left:15%;top:29%;width:66%}
+.bcl{position:absolute;z-index:5;pointer-events:none}
+</style>
+<section class="band brick" id="r7">
+  <img class="dec" src="img/s1.webp" alt="" style="left:12%;top:8%;width:24px" loading="lazy">
+  <img class="dec" src="img/y5.webp" alt="" style="left:86%;top:10%;width:clamp(40px,5vw,70px)" loading="lazy">
+  <div class="stage rev">
+    <div class="art">
+      <div class="book">
+        <img class="bk" src="img/book.svg" alt="">
+        <p class="bt disp">Маленький принц</p>
+        <img class="cp" src="img/prince-coat.webp" width="700" height="852" alt="Маленький принц в королевском плаще и со шпагой" loading="lazy">
+      </div>
+    </div>
+    <div class="rh"><p>Раунд 7, а вы знали?</p><h2 class="disp">Книга и автор</h2></div>
+    <div class="card" data-r="6" aria-live="polite"></div>
+  </div>
+  <img class="bcl kp" src="img/p-strip2.webp" alt="" style="left:-3%;bottom:-3vw;width:106%;--r:-1.6deg">
+  <img class="bcl kp" src="img/k-strip2.webp" alt="" style="left:-3%;bottom:-7vw;width:106%;--r:1deg">
+  <img class="bcl kst" src="img/st-plane.webp" alt="" style="left:9%;bottom:-1.5vw;width:clamp(52px,7vw,108px);--r:-8deg">
+  <img class="bcl kst" src="img/fl-corn1.webp" alt="" style="left:81%;bottom:-6.5vw;width:clamp(30px,4.2vw,66px);--r:24deg">
+</section>
+
+<style>
+#symbols{position:relative;z-index:4;padding-bottom:calc(var(--pad) + 7vw)}
+#symbols .rh{position:relative;z-index:3;text-align:center;margin-bottom:6px}
+#symbols .lead{position:relative;z-index:3;text-align:center;margin:0 auto clamp(10px,2vw,24px);font-size:19px;max-width:32em}
+.symgrid{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;max-width:1180px;margin:0 auto}
+.wwrap{position:relative;width:100%;max-width:620px;justify-self:center}
+.wheel{position:relative;width:100%;aspect-ratio:1}
+.ring{position:absolute;inset:0;transition:rotate 1.3s cubic-bezier(.55,0,.25,1)}
+.ring .pl{position:absolute;left:21%;top:21%;width:58%;height:58%;object-fit:contain}
+.ring .who{position:absolute;left:50%;top:50%;width:19%;height:19%;margin:-19% 0 0 -9.5%;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;transform:rotate(var(--a)) translateY(-146%)}
+.ring .who img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:scale .4s}
+.ring .who:hover img,.ring .who.on img{scale:1.12}
+.ring .who:focus-visible{outline:3px solid var(--navy);outline-offset:4px;border-radius:12px}
+.hero-in{position:absolute;left:50%;top:50%;width:34%;height:34%;translate:-50% -50%;object-fit:contain;pointer-events:none;transition:opacity .3s,scale .3s}
+.hero-in.out{opacity:0;scale:.85}
+.say{min-height:clamp(230px,22vw,300px);text-align:left;color:var(--navy);transition:opacity .3s}
+.say.out{opacity:0}
+.say h3{font-size:clamp(42px,4.8vw,64px);margin:0 0 12px;color:var(--brick)}
+.say p{margin:0;font-size:clamp(21px,2vw,26px);line-height:1.45}
+.wnav{position:relative;z-index:3;display:flex;justify-content:flex-start;align-items:center;gap:12px;margin-top:clamp(14px,2vw,26px)}
+.wnav .arr{width:48px;height:48px;padding:0;border-radius:50%;font-size:22px}
+.wdots{display:flex;gap:2px}
+.wdots button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.wdots button::after{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--navy)}
+.wdots button.on::after{background:var(--navy)}
+.wdots button:focus-visible{outline:2px solid var(--navy);border-radius:50%}
+.para{position:relative;z-index:3;max-width:1080px;margin:clamp(50px,7vw,90px) auto 0}
+.para .whead p{color:#7a2f18}.para .whead h3{color:var(--brick)}
+.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.6vw,30px)}
+.plist li{display:grid;grid-template-columns:clamp(84px,10vw,130px) minmax(0,1fr);gap:clamp(12px,1.6vw,20px);align-items:start;background:var(--paper);border:2px solid var(--line);border-radius:22px 28px 24px 30px/28px 22px 30px 24px;padding:20px 24px;box-shadow:0 14px 0 -8px rgba(0,0,0,.12)}
+.plist .pimg{width:100%;height:auto;margin-top:6px;animation:sway 5s ease-in-out infinite;transform-origin:50% 90%}
+.plist li:nth-child(2n) .pimg{animation-delay:-2.2s}.plist li:nth-child(3n) .pimg{animation-delay:-3.6s}
+.plist .pwho{margin:0;font-size:16px;color:var(--brick);font-weight:500}
+.plist h4{margin:4px 0 8px;font-size:clamp(27px,2.9vw,35px);color:var(--navy)}
+.plist .ptx{margin:0 0 12px;font-size:19px;line-height:1.5}
+.plist .pq{margin:0;background:#fff1bd;border-radius:14px;padding:12px 16px;font-size:19px}
+@media(max-width:760px){.plist{grid-template-columns:minmax(0,1fr)}.plist li{grid-template-columns:minmax(0,1fr)}.plist .pimg{width:120px;justify-self:center;margin-top:0}}
+@media(max-width:860px){.symgrid{grid-template-columns:minmax(0,1fr)}.say{min-height:0;text-align:center;max-width:30em;margin:6px auto 0}.wnav{justify-content:center}}
+</style>
+<section class="band yellow" id="symbols">
+  <img class="dec hs" src="img/p2.webp" alt="" style="left:4%;top:12%;width:clamp(60px,9vw,130px)" loading="lazy">
+  <img class="dec hs" src="img/p1.webp" alt="" style="left:80%;top:20%;width:clamp(70px,11vw,160px)" loading="lazy">
+  <img class="dec" src="img/p3.webp" alt="" style="left:86%;top:62%;width:clamp(50px,8vw,110px)" loading="lazy">
+  <img class="dec hs" src="img/p4.webp" alt="" style="left:10%;top:66%;width:clamp(40px,6vw,80px)" loading="lazy">
+  <img class="dec" src="img/s2.webp" alt="" style="left:22%;top:40%;width:26px" loading="lazy">
+  <img class="dec hs" src="img/s5.webp" alt="" style="left:72%;top:84%;width:24px" loading="lazy">
+  <div class="rh"><p>После игры</p><h2 class="disp">Что значат герои</h2></div>
+  <p class="lead">Покрутите планету: за каждым героем книги стоит что-то большее.</p>
+  <div class="symgrid">
+    <div class="wwrap">
+      <div class="wheel">
+        <div class="ring">
+          <img class="pl" src="img/symb-planet.webp" alt="" loading="lazy">
+            <button type="button" class="who" style="--a:0deg" data-i="0" aria-label="Маленький принц"><img src="img/prince-green-full.webp" alt="" loading="lazy"></button>
+            <button type="button" class="who" style="--a:60deg" data-i="1" aria-label="Роза"><img src="img/deco-rose.webp" alt="" loading="lazy"></button>
+            <button type="button" class="who" style="--a:120deg" data-i="2" aria-label="Лис"><img src="img/deco-fox.webp" alt="" loading="lazy"></button>
+            <button type="button" class="who" style="--a:180deg" data-i="3" aria-label="Барашек"><img src="img/deco-lamb.webp" alt="" loading="lazy"></button>
+            <button type="button" class="who" style="--a:240deg" data-i="4" aria-label="Баобабы"><img src="img/deco-baobab.webp" alt="" loading="lazy"></button>
+            <button type="button" class="who" style="--a:300deg" data-i="5" aria-label="Лётчик"><img src="img/deco-helmet.webp" alt="" loading="lazy"></button>
+        </div>
+        <img class="hero-in" src="img/prince-green.webp" alt="">
+      </div>
+    </div>
+    <div class="side">
+      <div class="say" aria-live="polite"><h3 class="disp"></h3><p></p></div>
+      <div class="wnav">
+        <button type="button" class="btn ghost arr prev" aria-label="Предыдущий герой">←</button>
+        <div class="wdots"><button type="button" data-i="0" aria-label="Маленький принц"></button><button type="button" data-i="1" aria-label="Роза"></button><button type="button" data-i="2" aria-label="Лис"></button><button type="button" data-i="3" aria-label="Барашек"></button><button type="button" data-i="4" aria-label="Баобабы"></button><button type="button" data-i="5" aria-label="Лётчик"></button></div>
+        <button type="button" class="btn ghost arr next" aria-label="Следующий герой">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="para">
+    <div class="whead"><p>Отсылки к реальности</p><h3 class="disp">Планеты и жизнь</h3><p class="wsub">На что намекает автор: взрослые с планет живут и среди нас.</p></div>
+    <ul class="plist">
+      <li><img class="pimg" src="img/plan-king.webp" alt="Король на своей планете" loading="lazy"><div class="pbody"><p class="pwho">Король</p><h4 class="disp">Власть ради власти</h4><p class="ptx">Король правит пустой планетой: ему нужны не люди, а подданные. Книга писалась в 1942 году, когда Европой правили диктаторы.</p><p class="pq"><b>Поговорим.</b> Где в школе встречается власть ради власти — у взрослых и у детей?</p></div></li>
+      <li><img class="pimg" src="img/plan-vain.webp" alt="Честолюбец с зеркальцем" loading="lazy"><div class="pbody"><p class="pwho">Честолюбец</p><h4 class="disp">Жизнь ради похвалы</h4><p class="ptx">Ему важно не то, что он делает, а то, как им восхищаются. Сегодня его, пожалуй, назвали бы человеком, который живёт ради лайков.</p><p class="pq"><b>Поговорим.</b> Как соцсети меняют желание нравиться? Что с этим делать учителю?</p></div></li>
+      <li><img class="pimg" src="img/plan-drunk.webp" alt="Пьяница с бутылками" loading="lazy"><div class="pbody"><p class="pwho">Пьяница</p><h4 class="disp">Бегство от себя</h4><p class="ptx">Он делает то, чего стыдится, чтобы забыть стыд. Это не только про алкоголь: так же затягивают игры, телефон и бесконечные сериалы.</p><p class="pq"><b>Поговорим.</b> Какие «бутылки» бывают у подростков? Как заметить их вовремя?</p></div></li>
+      <li><img class="pimg" src="img/plan-biz.webp" alt="Деловой человек за столом" loading="lazy"><div class="pbody"><p class="pwho">Деловой человек</p><h4 class="disp">Жизнь в цифрах</h4><p class="ptx">Он без конца считает, но от его богатства никому нет пользы. Это намёк на мир, где всё измеряют деньгами, отчётами и цифрами.</p><p class="pq"><b>Поговорим.</b> Что в школе превращается в цифры? Не заслоняют ли оценки самого ребёнка?</p></div></li>
+      <li><img class="pimg" src="img/plan-lamp.webp" alt="Фонарщик у фонаря" loading="lazy"><div class="pbody"><p class="pwho">Фонарщик</p><h4 class="disp">Долг без смысла</h4><p class="ptx">Правила остались прежними, а мир изменился. Его сравнивают и с рабочим у конвейера, и с чиновником, который исполняет инструкцию, не спрашивая зачем.</p><p class="pq"><b>Поговорим.</b> Что бы вы посоветовали фонарщику, если бы он был вашим коллегой?</p></div></li>
+      <li><img class="pimg" src="img/plan-geo.webp" alt="Географ с глобусом" loading="lazy"><div class="pbody"><p class="pwho">Географ</p><h4 class="disp">Знание без опыта</h4><p class="ptx">Он описывает мир, ни разу его не увидев. Это отсылка к кабинетной науке и к учёбе, где всё знают по учебнику и ничего — из жизни.</p><p class="pq"><b>Поговорим.</b> Как сделать урок похожим на путешествие, а не на страницу учебника?</p></div></li>
+      <li><img class="pimg" src="img/plan-scope.webp" alt="Подзорная труба" loading="lazy"><div class="pbody"><p class="pwho">Турецкий астроном</p><h4 class="disp">Встречают по одёжке</h4><p class="ptx">В 1920-х годах в Турции провели реформу одежды: закон запретил фески и велел носить европейские шляпы. В книге это становится притчей: учёному поверили не из-за открытия, а из-за костюма.</p><p class="pq"><b>Поговорим.</b> Что сегодня играет роль «европейского костюма»: диплом, бренд, акцент?</p></div></li>
+      <li><img class="pimg" src="img/plan-plane.webp" alt="Маленький принц летит на самолёте" loading="lazy"><div class="pbody"><p class="pwho">Земля</p><h4 class="disp">Все планеты сразу</h4><p class="ptx">На Земле живут все сразу: и короли, и деловые люди, и честолюбцы — тысячами и миллионами. Путешествие принца — это путешествие по взрослому миру, а Земля собирает его целиком.</p><p class="pq"><b>Поговорим.</b> Как помочь детям вырасти и не поселиться ни на одной из этих планет?</p></div></li>
+    </ul>
+  </div>
+  <div class="para" id="signs">
+    <div class="whead"><p>Что ещё спрятано в книге</p><h3 class="disp">Символы и эпизоды</h3><p class="wsub">Образы, которые легко пропустить при первом чтении.</p></div>
+    <ul class="plist">
+      <li><img class="pimg" src="img/deco-plane.webp" alt="Самолёт лётчика" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Пустыня</h4><p class="ptx">Лётчик терпит аварию и остаётся один среди песка — и именно здесь встречает Маленького принца.</p><p class="pq"><b>Смысл:</b> иногда только в одиночестве человек начинает понимать себя и искать то, что по-настоящему ценно.</p></div></li>
+      <li><img class="pimg" src="img/p2.webp" alt="" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Закаты</h4><p class="ptx">Когда принцу грустно, он смотрит на закат. На его крошечной планете для этого достаточно передвинуть стул.</p><p class="pq"><b>Смысл:</b> красота помогает пережить печаль: человек ищет в природе то, чего ему не хватает внутри.</p></div></li>
+      <li><img class="pimg" src="img/st-rose.webp" alt="Роза на марке" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Шипы розы</h4><p class="ptx">Роза уверена, что четыре шипа защитят её от любой опасности, даже от тигров.</p><p class="pq"><b>Смысл:</b> за гордостью, резкостью и капризами часто прячутся страх и желание защититься.</p></div></li>
+      <li><img class="pimg" src="img/deco-rose.webp" alt="Роза под стеклянным колпаком" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Стеклянный колпак</h4><p class="ptx">Принц накрывает розу колпаком, чтобы уберечь её от ветра и холода.</p><p class="pq"><b>Смысл:</b> забота — это любовь, но страх потерять близкого иногда заставляет оберегать его слишком сильно.</p></div></li>
+      <li><img class="pimg" src="img/plan-small.webp" alt="Маленькая планета" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Три вулкана</h4><p class="ptx">Принц прочищает все три вулкана — даже потухший: мало ли что.</p><p class="pq"><b>Смысл:</b> забота о своём мире состоит из незаметных ежедневных дел, а не только из спасения в минуту опасности.</p></div></li>
+      <li><img class="pimg" src="img/st-moon.webp" alt="Луна на марке" loading="lazy"><div class="pbody"><p class="pwho">Герой</p><h4 class="disp">Змея</h4><p class="ptx">Она говорит загадками и обещает однажды вернуть принца туда, откуда он пришёл.</p><p class="pq"><b>Смысл:</b> смерть в книге показана как тайна и переход, а не только как конец.</p></div></li>
+      <li><img class="pimg" src="img/lying2.webp" alt="Маленький принц лежит в траве" loading="lazy"><div class="pbody"><p class="pwho">Эпизод</p><h4 class="disp">Сад роз</h4><p class="ptx">На Земле принц видит целый сад роз, похожих на его розу, и думает, что она самая обыкновенная.</p><p class="pq"><b>Смысл:</b> человек уникален не своей редкостью, а историей отношений, которая у вас с ним сложилась.</p></div></li>
+      <li><img class="pimg" src="img/st-fox.webp" alt="Лис на марке" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Пшеничные поля</h4><p class="ptx">Хлеб Лису не нужен, но золотая пшеница будет напоминать ему о волосах принца.</p><p class="pq"><b>Смысл:</b> любовь меняет смысл обычных вещей: они становятся памятью о дорогом человеке.</p></div></li>
+      <li><img class="pimg" src="img/train.webp" alt="Поезд" loading="lazy"><div class="pbody"><p class="pwho">Эпизод</p><h4 class="disp">Поезда и стрелочник</h4><p class="ptx">Скорые поезда с грохотом мчатся туда и обратно, а пассажиры сами не знают, чего ищут. И только немногие смотрят в окно по-настоящему — помните кто?</p><p class="pq"><b>Смысл:</b> люди меняют работу, города и обстоятельства, надеясь найти счастье, но не спрашивают себя, куда и зачем едут.</p></div></li>
+      <li><img class="pimg" src="img/p3.webp" alt="" loading="lazy"><div class="pbody"><p class="pwho">Эпизод</p><h4 class="disp">Торговец пилюлями</h4><p class="ptx">Он продаёт пилюли, которые утоляют жажду, — так можно сэкономить время. Принц знает, на что потратил бы эти минуты.</p><p class="pq"><b>Смысл:</b> мы так стараемся всё ускорить и оптимизировать, что забываем, ради чего экономим время.</p></div></li>
+      <li><img class="pimg" src="img/p1.webp" alt="" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Колодец в пустыне</h4><p class="ptx">После долгих поисков принц и лётчик находят колодец — с воротом, ведром и верёвкой, как в деревне. Он напоминает о доме и о людях.</p><p class="pq"><b>Смысл:</b> самое ценное не видно с первого взгляда, и путь к нему требует терпения.</p></div></li>
+      <li><img class="pimg" src="img/deco-lamb.webp" alt="Барашек" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Намордник для барашка</h4><p class="ptx">Принц просит нарисовать барашку намордник, чтобы тот не съел розу.</p><p class="pq"><b>Смысл:</b> любить — значит не только чувствовать, но и защищать того, кто от нас зависит.</p></div></li>
+      <li><img class="pimg" src="img/g0f.webp" alt="Маленький принц у розы под колпаком" loading="lazy"><div class="pbody"><p class="pwho">Эпизод</p><h4 class="disp">Возвращение домой</h4><p class="ptx">Принц решает вернуться к своей розе, хотя дорога туда трудна.</p><p class="pq"><b>Смысл:</b> иногда нужно пройти долгий путь, чтобы понять ценность того, что у тебя уже было.</p></div></li>
+      <li><img class="pimg" src="img/st-star.webp" alt="Звезда на марке" loading="lazy"><div class="pbody"><p class="pwho">Образ</p><h4 class="disp">Звёзды</h4><p class="ptx">После встречи с принцем звёзды для лётчика уже не просто звёзды.</p><p class="pq"><b>Смысл:</b> память о близких меняет то, как мы видим мир вокруг.</p></div></li>
+    </ul>
+  </div>
+  <img class="bcl kp" src="img/k-strip1.webp" alt="" style="left:-3%;bottom:-3vw;width:106%;--r:1.4deg">
+  <img class="bcl kp" src="img/p-strip1.webp" alt="" style="left:-3%;bottom:-6.5vw;width:106%;--r:-.8deg">
+  <img class="bcl kst" src="img/st-fox.webp" alt="" style="left:75%;bottom:-.5vw;width:clamp(52px,7vw,108px);--r:7deg">
+  <img class="bcl kst" src="img/fl-daisy1.webp" alt="" style="left:13%;bottom:-5.5vw;width:clamp(30px,4.2vw,66px);--r:-28deg">
+  <img class="bcl kst bfly" src="img/bf-1.webp" alt="" style="left:45%;bottom:2.5vw;width:clamp(42px,5.2vw,80px);--r:-10deg">
+</section>
+
+<style>
+.finale{background:var(--sky);color:var(--ink);padding-top:calc(var(--pad) + 8vw);padding-bottom:0;z-index:3}
+.finale .rh{text-align:center}.finale .rh p{color:#2d5466}.finale .rh h2{color:var(--navy)}
+.words{position:relative;z-index:3;max-width:1000px;margin:clamp(40px,6vw,80px) auto 0}
+.whead{text-align:center;max-width:640px;margin:0 auto clamp(18px,3vw,30px)}
+.whead p{margin:0 0 6px;font-size:17px;color:#2d5466}
+.whead h3{font-size:clamp(36px,4.6vw,58px);color:var(--navy);margin:0 0 10px}
+.whead .wsub{font-size:19px;color:var(--ink)}
+.wlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.6vw,30px)}
+.wlist li{perspective:1400px;animation:bobs 6s ease-in-out infinite}
+.flip{position:relative;display:grid;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.1,.2,1)}
+.flip.on{transform:rotateY(180deg)}
+.flip:focus-visible{outline:none}.flip:focus-visible .face{outline:3px solid var(--navy);outline-offset:3px}
+.face{grid-area:1/1;display:flex;flex-direction:column;gap:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);border:2px solid var(--line);border-radius:22px 28px 24px 30px/28px 22px 30px 24px;padding:20px 24px;box-shadow:0 14px 0 -8px rgba(0,0,0,.12)}
+.face.back{transform:rotateY(180deg);background:#fffbea;border-color:#e9cf6a}
+.face .turn{margin-top:auto;font-size:16px;color:#56656e}
+.face .mean{font-size:clamp(24px,2.5vw,30px);line-height:1.25;color:var(--navy)}
+.wlist li:nth-child(2n){animation-delay:-3s;rotate:.6deg}.wlist li:nth-child(2n+1){rotate:-.5deg}
+.wlist .wch{display:block;margin:0;font-size:16px;color:var(--brick);font-weight:500}
+.wlist .wctx{display:block;margin:4px 0 6px;font-size:clamp(25px,2.7vw,32px);line-height:1.2;color:var(--navy)}
+.wlist .wq{display:block;margin:auto 0 0;background:#fff1bd;border-radius:14px;padding:12px 16px;font-size:19px}
+@media(max-width:760px){.wlist{grid-template-columns:minmax(0,1fr)}}
+.closing{position:relative;z-index:3;text-align:center;font-size:clamp(28px,3.6vw,44px);color:var(--navy);margin:clamp(34px,5vw,64px) auto 0;max-width:20em}
+.mount{position:relative;z-index:2;margin-top:clamp(10px,3vw,40px)}
+.mount .mt{width:100%;max-width:none}
+.mount .ps{position:absolute;left:59.3%;top:-0.4%;width:10.4%;transform-origin:0 60%;animation:flutter 3.2s ease-in-out infinite}
+</style>
+<section class="band finale" id="talk">
+  <img class="dec" src="img/ybig.webp" alt="" style="left:76%;top:46%;width:clamp(70px,12vw,170px)" loading="lazy">
+  <img class="dec" src="img/yq.webp" alt="" style="left:6%;top:38%;width:clamp(50px,8vw,110px)" loading="lazy">
+  <img class="dec hs" src="img/s3.webp" alt="" style="left:22%;top:24%;width:24px" loading="lazy">
+  <img class="dec" src="img/s5.webp" alt="" style="left:90%;top:30%;width:24px" loading="lazy">
+  <div class="stage one">
+    <div class="rh"><p>Без правильных ответов</p><h2 class="disp">Поговорим</h2></div>
+    <div class="card" data-r="7" aria-live="polite"></div>
+  </div>
+  <div class="why" id="why">
+    <div class="whead"><p>Для будущих учителей</p><h3 class="disp">Зачем учителю эта книга</h3></div>
+    <article class="whycard"><span class="tape" aria-hidden="true"></span>
+      <p>Это книга о том, как взрослые разучились понимать детей. Рассказчик с первой страницы жалуется: его рисунок удава, проглотившего слона, все взрослые принимали за шляпу. Учитель — тоже взрослый, и ему легко стать тем, кто видит только шляпу.</p>
+      <p>Лис учит Маленького принца приручать: на это нужно время, терпение и одно и то же место каждый день. Это почти готовая инструкция к тому, как строить доверие с классом.</p>
+      <p class="whyclass"><b>В класс.</b> За «неправильным» ответом ребёнка часто стоит свой, детский смысл. Прежде чем исправлять, спросите, что он имел в виду.</p>
+    </article>
+  </div>
+  <div class="words">
+    <div class="wtop">
+      <figure class="wpic wl"><span class="tape" aria-hidden="true"></span><img src="img/hug-fox.webp" width="600" height="800" alt="Маленький принц обнимает Лиса" loading="lazy"></figure>
+      <div class="whead"><p>Слова автора</p><h3 class="disp">Найдите и разберите</h3><p class="wsub">Антуан де Сент-Экзюпери. Найдите эти места в своих книгах и прочитайте вслух, потом переверните карточку: на обороте мысль автора и вопрос для разговора.</p></div>
+      <figure class="wpic wr"><span class="tape" aria-hidden="true"></span><img src="img/hug-rose.webp" width="600" height="800" alt="Маленький принц уснул, обняв розу" loading="lazy"></figure>
+    </div>
+    <ul class="wlist">
+      <li><button type="button" class="flip" aria-pressed="false">
+        <span class="face front"><span class="wch">Сент-Экзюпери, глава 21 · Лис</span><span class="wctx disp">Секрет, который Лис открывает принцу на прощание.</span><span class="turn">Найдите эти слова в книге, прочитайте вслух и переверните карточку ↻</span></span>
+        <span class="face back"><span class="wch">Мысль автора своими словами</span><span class="mean disp">Самое ценное в человеке — доброту, верность, заботу — не разглядишь со стороны. Это видит только тот, кто любит.</span><span class="wq"><b>Поговорим.</b> Как этот секрет помогает понять учеников?</span></span>
+      </button></li>
+      <li><button type="button" class="flip" aria-pressed="false">
+        <span class="face front"><span class="wch">Сент-Экзюпери, глава 21 · Лис</span><span class="wctx disp">Слова Лиса о тех, кого приручили, и о том, почему роза принца единственная на свете.</span><span class="turn">Найдите эти слова в книге, прочитайте вслух и переверните карточку ↻</span></span>
+        <span class="face back"><span class="wch">Мысль автора своими словами</span><span class="mean disp">Дорогим становится то, во что ты вложил время и заботу. А за тех, с кем ты сблизился, ты отвечаешь всегда.</span><span class="wq"><b>Поговорим.</b> За что учитель в ответе перед учениками? Где граница этой ответственности?</span></span>
+      </button></li>
+      <li><button type="button" class="flip" aria-pressed="false">
+        <span class="face front"><span class="wch">Сент-Экзюпери, глава 24 · Пустыня</span><span class="wctx disp">Что, по словам принца, делает пустыню прекрасной.</span><span class="turn">Найдите эти слова в книге, прочитайте вслух и переверните карточку ↻</span></span>
+        <span class="face back"><span class="wch">Мысль автора своими словами</span><span class="mean disp">Место и жизнь прекрасны не тем, что видно сразу, а тем, что спрятано внутри и ждёт, когда его найдут.</span><span class="wq"><b>Поговорим.</b> Что в работе учителя скрыто от чужих глаз, но делает её прекрасной?</span></span>
+      </button></li>
+      <li><button type="button" class="flip" aria-pressed="false">
+        <span class="face front"><span class="wch">Сент-Экзюпери, глава 26 · Прощание</span><span class="wctx disp">Подарок, который принц оставляет лётчику, когда смотрит на звёзды.</span><span class="turn">Найдите эти слова в книге, прочитайте вслух и переверните карточку ↻</span></span>
+        <span class="face back"><span class="wch">Мысль автора своими словами</span><span class="mean disp">Когда любимый уходит, остаётся память о нём, и весь мир начинает по-новому о нём напоминать.</span><span class="wq"><b>Поговорим.</b> Что остаётся от хорошего учителя, когда ученики выросли?</span></span>
+      </button></li>
+    </ul>
+  </div>
+  <p class="closing disp">Хотел бы я знать, зачем звёзды светятся…</p>
+  <div class="mount bleed" aria-hidden="true">
+    <img class="mt" src="img/mount.webp" width="1200" height="724" alt="" loading="lazy">
+    <img class="ps" src="img/peak-scarf.webp" alt="" loading="lazy">
+  </div>
+</section>
+
+<style>
+.why{position:relative;z-index:3;max-width:860px;margin:clamp(40px,6vw,80px) auto 0}
+.whycard{position:relative;background:linear-gradient(rgba(255,251,242,.2),rgba(255,251,242,.2)),var(--c-kraft,none) 0 0/620px #c8b89e;border:2px solid rgba(92,70,44,.28);border-radius:22px 28px 24px 30px/28px 22px 30px 24px;padding:clamp(26px,3.4vw,40px) clamp(22px,3.4vw,44px);box-shadow:0 14px 0 -8px rgba(0,0,0,.12);rotate:-.6deg;animation:bobs 7s ease-in-out infinite}
+.whycard p{margin:0 0 14px;font-size:20px;line-height:1.55;color:var(--ink)}
+.whycard .whyclass{margin:6px 0 0;background:#fff1bd;border-radius:14px;padding:14px 18px;font-size:19px}
+.whycard .whyclass b{color:#8f3517}
+</style>
+<style>
+.foot{position:relative;background:#fff url(img/notebook.webp) center top/100% auto no-repeat;color:var(--ink);padding:calc(9vw + 28px) var(--gut) clamp(40px,5vw,64px)}
+.foot .in{max-width:760px;margin:0 auto}
+.foot h3{font-size:clamp(30px,3.4vw,42px);color:var(--brick);margin-bottom:10px}
+.foot p{margin:0 0 12px;font-size:18px}
+.foot a{color:var(--brick)}
+.foot .up{margin-top:8px}
+</style>
+<footer class="foot">
+  <div class="in">
+    <h3 class="disp">Книжный клуб, встреча 12 декабря</h3>
+    <p>Викторина по «Маленькому принцу» Антуана де Сент-Экзюпери. Вопросы — по переводу Норы Галь.</p>
+  </div>
+</footer>
+
+<style>
+/* next meeting: the gentle fairy tale ends, the poster of "Animal Farm" begins */
+.nextb{--red:#d8352a;--cream:#efe6d2;--black:#161413;position:relative;z-index:3;overflow:hidden;background:var(--cream);color:var(--black)}
+.nx-bar{margin:0;background:var(--black);color:var(--cream);text-align:center;font:400 clamp(18px,2.4vw,28px)/1.25 "Russo One","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:clamp(14px,2vw,22px) var(--gut)}
+.nx-bar b{color:var(--red);font-weight:400;white-space:nowrap}
+.nx-in{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--gut) clamp(48px,7vw,96px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"rest art";column-gap:clamp(28px,5vw,72px);align-items:center}
+.nx-rest{grid-area:rest}
+.nx-over{margin:0 0 10px;font:500 clamp(17px,1.6vw,21px)/1.3 Roboto,sans-serif;color:#fff}
+.nx-title{margin:0;font:700 clamp(44px,7.4vw,108px)/1 "PT Serif",Georgia,serif;text-transform:uppercase;letter-spacing:.01em;color:#fff;white-space:nowrap}
+.nx-hook{font-size:clamp(19px,1.7vw,22px);line-height:1.5;margin:0;max-width:30em;color:#fff}
+.nx-farm{position:relative;background:#6cb6d9;padding-top:clamp(40px,6vw,84px)}
+.nx-top{max-width:1180px;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.nx-scene{position:relative;aspect-ratio:1672/941;margin-top:clamp(10px,2vw,24px);overflow:hidden}
+.nx-scene::before{content:"";position:absolute;left:0;right:0;top:0;height:14%;z-index:1;background:linear-gradient(#6cb6d9,transparent)}
+.nx-scene .land{position:absolute;inset:0;transform-origin:50% 100%}
+.nx-scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nx-scene .sign{position:absolute;left:74.6%;top:31.4%;width:14.6%;height:8.6%;display:grid;place-items:center;font:700 clamp(5px,1.45vw,26px) "PT Serif",Georgia,serif;color:#a8261b;text-transform:uppercase;white-space:nowrap}
+.nx-scene .major{position:absolute;left:3%;bottom:4%;width:30%;z-index:2}
+.nx-scene .sheep{position:absolute;left:37%;bottom:7%;width:27%;z-index:2}
+.nx-scene .bubble{position:absolute;left:25%;top:16%;z-index:3;max-width:min(260px,30%);background:#fff;color:#a8261b;border:2px solid #a8261b;border-radius:50%;text-align:center;font:500 clamp(9px,1.3vw,16px)/1.35 Roboto,sans-serif;padding:clamp(8px,2vw,28px) clamp(10px,2.2vw,32px)}
+.nx-tear{position:relative;z-index:2;height:clamp(14px,2vw,26px);margin-top:calc(-1 * clamp(14px,2vw,26px));background:var(--red);clip-path:polygon(0 38%,4% 0,8% 46%,12% 8%,16% 52%,21% 12%,25% 40%,29% 0,34% 50%,38% 14%,43% 44%,47% 4%,52% 54%,56% 10%,60% 42%,65% 0,69% 48%,73% 12%,78% 50%,82% 6%,86% 44%,91% 10%,95% 50%,100% 18%,100% 100%,0 100%)}
+.nx-h{margin:30px 0 12px;font:400 clamp(20px,2vw,26px)/1.2 "Russo One",sans-serif;text-transform:uppercase;color:var(--red)}
+.nx-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:19px;line-height:1.45}
+.nx-list li{position:relative;padding-left:28px}
+.nx-list li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;background:var(--red)}
+.nx-fact{margin:24px 0 0;padding:12px 16px;border-left:6px solid var(--red);background:rgba(255,255,255,.55);font-size:18px;line-height:1.45;max-width:36em}
+.nx-btn{display:inline-block;margin-top:28px;background:var(--black);color:var(--cream);text-decoration:none;font:400 18px/1 "Russo One",sans-serif;text-transform:uppercase;padding:16px 24px;box-shadow:6px 6px 0 var(--red);transition:background .2s}
+.nx-btn:hover,.nx-btn:focus-visible{background:var(--red);color:#fff}
+.nx-art{grid-area:art;align-self:center;position:relative;perspective:1300px;display:grid;justify-items:center;padding:clamp(10px,3vw,40px) 0}
+.nx-art::before{content:"";position:absolute;left:50%;top:46%;width:min(150%,920px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(var(--red) 0 7deg,transparent 7deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,transparent 100%);opacity:var(--flip,0);transition:opacity .35s;animation:turn 90s linear infinite;pointer-events:none}
+.nx-coin{position:relative;width:min(400px,78vw);aspect-ratio:4/5;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;font:inherit;color:inherit}
+.nx-coin.turning{transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.nx-coin.on{transform:rotateY(180deg)}
+.nx-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:22px 18px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.nx-face img{width:100%;flex:1;min-height:0;object-fit:contain;object-position:center bottom}
+.nx-front{background:var(--sky);border-radius:22px;box-shadow:0 14px 34px rgba(10,52,71,.22)}
+.nx-front .nx-cap{font:italic 400 clamp(24px,2.4vw,30px)/1.15 Cormorant,Georgia,serif;color:var(--navy);text-align:center}
+.nx-back{transform:rotateY(180deg);background:var(--cream);border:4px solid var(--black);box-shadow:10px 10px 0 var(--black)}
+.nx-back .nx-cap{background:var(--black);color:var(--cream);font:400 clamp(20px,2vw,26px)/1.1 "Russo One",sans-serif;text-transform:uppercase;padding:8px 16px}
+.nx-up{margin:30px 0 0;font-size:16px}.nx-up a{color:var(--black)}
+.sign{display:block;width:104px;margin:0 auto;padding:7px 0;opacity:.75}.sign:hover{opacity:1}.sign img{display:block;width:100%;height:auto}
+.credit{margin:0 auto 10px;padding:0 var(--gut);max-width:46em;text-align:center;font-size:13px;line-height:1.45;color:#5b4d45}.credit a{color:inherit}.nx-sign{padding:0 0 34px}
+.nx-hint{position:relative;margin:24px 0 0;font-size:15px;color:#6b5a52;text-align:center}
+@media(max-width:860px){.nx-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "rest"}.nx-rest{margin-top:30px}}
+@media(max-width:760px){.nx-top{grid-template-columns:minmax(0,1fr);gap:16px}.nx-title{white-space:normal}}
+</style>
+<section class="nextb" id="next" aria-labelledby="nxTitle">
+  <p class="nx-bar">Следующая встреча — <b>суббота, 19 декабря</b></p>
+  <div class="nx-farm">
+    <div class="nx-top">
+      <div class="nx-head">
+        <p class="nx-over">Джордж Оруэлл · 1945 · «Сказка»</p>
+        <h2 class="nx-title" id="nxTitle">Скотный<br>двор</h2>
+      </div>
+      <p class="nx-hook">Король Маленького принца правил пустой планетой, и это было смешно. А здесь звери прогоняют хозяина фермы и решают, что отныне все равны. Оруэлл назвал эту историю сказкой. Не спешите ему верить.</p>
+    </div>
+    <div class="nx-scene" aria-hidden="true">
+      <div class="land"><img class="bg" src="img/af-farm.webp" width="1672" height="941" alt="" loading="lazy"><span class="sign">Скотный двор</span></div>
+      <img class="major" src="img/af-major.webp" alt="" loading="lazy">
+      <div class="bubble">Товарищи! Я видел сон: жизнь без людей!</div>
+      <img class="sheep" src="img/af-sheep.webp" alt="" loading="lazy">
+    </div>
+  </div>
+  <div class="nx-tear" aria-hidden="true"></div>
+  <div class="nx-in">
+    <div class="nx-rest">
+      <h3 class="nx-h">О чём поговорим</h3>
+      <ul class="nx-list">
+        <li>Как мечта о равенстве становится новой властью.</li>
+        <li>Почему одни молчат, а другие повторяют лозунги — и как это выглядит в школе.</li>
+        <li>Кого Оруэлл спрятал за свиньями и лошадьми — и почему в СССР книгу запрещали.</li>
+      </ul>
+      <p class="nx-fact"><b>А вы знали?</b> В 1989 году, вскоре после снятия запрета, повесть напечатал журнал «Литературный Кыргызстан» — здесь, в Бишкеке (тогда город назывался Фрунзе).</p>
+      <a class="nx-btn" href="../farm/">Заглянуть на ферму →</a>
+      <p class="nx-up"><a href="#top">Наверх ↑</a></p>
+    </div>
+    <div class="nx-art">
+      <button class="nx-coin" type="button" aria-pressed="false" aria-label="Перевернуть карточку">
+        <span class="nx-face nx-front"><img src="img/af-sheep.webp" alt="" loading="lazy"><span class="nx-cap">Ещё одна сказка про животных?</span></span>
+        <span class="nx-face nx-back"><img src="img/af-napoleon.webp" alt="" loading="lazy"><span class="nx-cap">Не совсем</span></span>
+      </button>
+      <p class="nx-hint">Прокрутите страницу или нажмите на карточку</p>
+    </div>
+  </div>
+<div class="nx-sign"><p class="credit">Книжный клуб Life Matter · оформление и часть рисунков — по мотивам сайта <a href="https://malprince.tilda.ws" target="_blank" rel="noopener">Марии Шалимовой</a></p><a class="sign" href="https://alinauxui.github.io" aria-label="Alina Rys — портфолио"><img src="img/logo.png" alt="ALINA RYS" width="1400" height="262"></a></div>
+</section>
+
+<script>
+{
+const R = [
+ {lab:'Раунд 1', qs:[
+  ['О чём рассказчик заводил разговор со взрослыми, которые видели на «Рисунке № 1» шляпу?','О бридже, гольфе, политике и галстуках, то есть о том, что понятно взрослым. И взрослый радовался знакомству с таким здравомыслящим человеком.','Ученик приносит рисунок, а вы видите на нём «шляпу». Как спросить, чтобы он сам рассказал, что нарисовал?'],
+  ['Как далеко от людей оказался лётчик после аварии и на сколько дней ему хватило бы воды?','За тысячу миль от человеческого жилья. Воды было едва на неделю, поэтому мотор надо было починить как можно скорее.'],
+  ['Что развеселило Маленького принца, когда он узнал, как лётчик попал в пустыню?','Что лётчик, как и он сам, упал с неба. Принц звонко рассмеялся и тут же спросил, с какой он планеты.'],
+  ['Зачем рассказчик через шесть лет снова взялся за краски и карандаши?','Чтобы рассказать о друге и нарисовать его: очень грустно, когда забывают друзей. А ещё он боится стать похожим на взрослых, которым интересны только цифры.','Что помогает вам помнить своих учителей? А что вам хотелось бы оставить в памяти своих учеников?']
+ ]},
+ {lab:'Раунд 2', qs:[
+  ['Что нужно сделать на крохотной планете, чтобы ещё раз увидеть закат?','Просто передвинуть стул на несколько шагов. Когда принцу бывало очень грустно, он смотрел на закат снова и снова.'],
+  ['Для чего ещё пригодились Маленькому принцу два действующих вулкана?','На них очень удобно по утрам разогревать завтрак. А потухший вулкан он тоже прочищал: мало ли что может случиться.'],
+  ['Чего на самом деле боялась гордая роза: тигров или чего-то совсем другого?','Тигров она не боялась, а вот сквозняков ужасно. Поэтому и попросила ширму.'],
+  ['Что принц понял о розе слишком поздно?','Что судить надо было не по словам, а по делам. Роза дарила ему аромат и свет, а за её хитростями пряталась нежность. Но он был слишком молод и ещё не умел любить.','У некоторых учеников тоже есть «шипы». Как разглядеть за ними нежность и не обидеться на колючки?']
+ ]},
+ null, // раунд 3 теперь путеводитель: вопросы — на самих планетах
+ {lab:'Раунд 4', qs:[
+  ['Сколько фонарщиков, по подсчётам рассказчика, нужно было Земле, пока не изобрели электричество?','Целая армия: 462 511 человек. Огни на всех континентах зажигались по очереди, слаженно, как в балете.'],
+  ['Что ответила змея, когда принц сказал, что в пустыне одиноко?','«Среди людей тоже одиноко».','Можно ли быть одиноким в классе, где тридцать человек? По каким признакам это заметить?'],
+  ['Что подумал Маленький принц о людях, когда в горах ему ответило только эхо?','Что у людей нет воображения: они только повторяют то, что им скажешь. А дома у него была роза, и она всегда заговаривала первой.']
+ ]},
+ {lab:'Раунд 5', qs:[
+  ['Что сказал Лис, узнав, что на планете принца нет охотников, но нет и кур?','«Нет в мире совершенства!» И вздохнул.'],
+  ['Почему на первых встречах Лис просил садиться поодаль и молчать?','Слова только мешают понимать друг друга. Зато каждый день можно садиться чуть-чуть ближе.','Как «приручить» новый класс? С чего вы начнёте первую неделю?'],
+  ['Что сказал принц пяти тысячам роз, когда вернулся в сад после разговора с Лисом?','Что они красивые, но пустые: ради них не захочется умереть. Его роза одна дороже их всех. Её он поливал, укрывал, защищал и слушал, даже когда она молчала.']
+ ]},
+ {lab:'Раунд 6', qs:[
+  ['Почему вода из колодца показалась лётчику особенной?','Они достали её сами, после долгого пути под звёздами, под скрип ворота, своими руками. Такая вода радует сердце, как подарок: так в детстве сияли для лётчика рождественские подарки.'],
+  ['Что Маленький принц сказал о рисунках лётчика?','Что баобабы похожи на капусту, а у лисицы уши немножко похожи на рога. И засмеялся.'],
+  ['За что схватился лётчик, увидев рядом с принцем змею?','За револьвер в кармане. Но жёлтая змейка, из тех, чей укус убивает за полминуты, тихо скользнула по песку и скрылась между камнями.'],
+  ['Какой пейзаж рассказчик называет самым красивым и самым печальным на свете?','Тот уголок пустыни, где Маленький принц появился на Земле и откуда исчез. Последний рисунок книги повторяет этот пейзаж.','Почему книга о дружбе кончается не встречей, а ожиданием? Как бы вы говорили об этом финале с детьми?']
+ ]},
+ {lab:'Раунд 7', facts:true, qs:[
+  ['А вы знали, что в детстве Антуана прозвали Королём-Солнцем?','Так его звала сестра Симона — за золотые кудри: он был белокурым, как Маленький принц. Было и ещё одно домашнее прозвище — Pique-la-Lune, по-русски его часто передают как «Лунатик».'],
+  ['А вы знали, что у Маленького принца, возможно, был живой прообраз — восьмилетний мальчик из Квебека?','Весной 1942 года Экзюпери выступал в Квебеке и ночевал в доме философа Шарля де Конинка. Его кудрявый белокурый сын Томас весь вечер засыпал гостя вопросами: почему, когда, как. В Квебеке верят, что принц отчасти списан с него. Томас вырос и тоже стал философом.'],
+  ['А вы знали, что прощание принца перекликается с настоящей историей — смертью младшего брата Экзюпери?','Франсуа умер в 1917 году, ему было пятнадцать. Перед смертью он успокаивал Антуана: «Мне не больно… Это всего лишь моё тело». Об этом Экзюпери рассказал в книге «Военный лётчик». В сказке принц тоже утешает лётчика: тело — только старая оболочка.'],
+  ['А вы знали, что рукопись «Маленького принца» хранится в Нью-Йорке?','В Библиотеке и музее Моргана, вместе с рисунками автора. Сказка и написана в Америке: в Нью-Йорке и на Лонг-Айленде, летом и осенью 1942 года.']
+ ]},
+ {lab:'Напоследок', talk:true, qs:[
+  ['«Все взрослые сначала были детьми». Что из своего детства вы хотите помнить, когда станете учителем?'],
+  ['Король, честолюбец, деловой человек, фонарщик… Кого из этих взрослых вы встречали в школе? А кем боитесь стать сами?'],
+  ['Принц понял розу, только когда ушёл от неё. Бывало ли, что вы поняли человека спустя время: ученика, учителя, друга?'],
+  ['Если бы вы читали «Маленького принца» со своими учениками, какую главу обсудили бы первой и почему?']
+ ]}
+];
+
+const setup = (el, round) => {
+  let i = 0, open = false;
+  const n = round.qs.length;
+  const draw = (focus) => {
+    const [q, a, talk] = round.qs[i];
+    const last = i === n - 1;
+    let main;
+    const word = round.facts ? 'Факт' : 'Вопрос';
+    if (round.talk) main = last ? 'Сначала' : 'Следующий вопрос';
+    else if (round.facts) main = !open ? 'Подробнее' : (last ? 'Сначала' : 'Следующий факт');
+    else main = !open ? 'Показать ответ' : (last ? 'Сначала' : 'Следующий вопрос');
+    el.innerHTML =
+      '<div class="top"><span>' + word + ' ' + (i + 1) + ' из ' + n + '</span><span>' + round.lab + '</span></div>' +
+      '<p class="q"></p>' +
+      (open && a ? '<div class="ans"><p class="a"></p>' + (talk ? '<p class="talk"><b>Поговорим.</b> <span class="t"></span></p>' : '') + '</div>' : '') +
+      '<div class="btns"><button type="button" class="btn go">' + main + '</button>' + (i > 0 ? '<button type="button" class="btn ghost back">Назад</button>' : '') + '</div>' +
+      '<div class="dots">' + round.qs.map((x, k) => '<button type="button" data-k="' + k + '" class="' + (k === i ? 'on' : (k < i ? 'done' : '')) + '" aria-label="' + word + ' ' + (k + 1) + '"></button>').join('') + '</div>';
+    el.querySelector('.q').textContent = q;
+    if (open && a) {
+      el.querySelector('.a').textContent = a;
+      if (talk) el.querySelector('.t').textContent = talk;
+    }
+    if (focus) el.querySelector('.go').focus({preventScroll: true});
+  };
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.classList.contains('go')) {
+      if (!round.talk && !open) open = true;
+      else if (i === n - 1) { i = 0; open = false; }
+      else { i += 1; open = false; }
+    } else if (b.classList.contains('back')) { i = Math.max(0, i - 1); open = false; }
+    else if (b.dataset.k) { i = +b.dataset.k; open = false; }
+    else return;
+    draw(true);
+  });
+  draw(false);
+};
+
+document.querySelectorAll('.card[data-r]').forEach((el) => {
+  const round = R[+el.dataset.r];
+  if (round) setup(el, round);
+});
+}
+</script>
+<script>
+{
+const G = [
+ {nm:'Б-612', ask:'Кто живёт на этой планете?', lead:'Здесь живёт', who:'Маленький принц', show:'Показать, кто здесь живёт',
+  alt:'Маленький принц склонился над розой под стеклянным колпаком',
+  stems:['принц'],
+  near:[[['роз','цвет'],'Роза здесь тоже живёт. А кто о ней заботится?'],[['барашк','баран','овц','ягн'],'Барашек появится позже, его нарисует лётчик. А кто здесь хозяин?']],
+  clues:['На этой планете три вулкана: два действующих и один потухший. Их здесь аккуратно прочищают.',
+         'Каждое утро хозяин выпалывает ростки баобабов, пока они ещё совсем маленькие.',
+         'Под стеклянным колпаком здесь живёт капризная красавица с четырьмя шипами.'],
+  tip:'У хозяина твёрдое правило: утром привёл себя в порядок — приведи в порядок и планету.',
+  qs:[['Почему астроному, который открыл астероид Б-612, сначала никто не поверил?','Он делал доклад в турецком костюме, и учёные отнеслись к нему несерьёзно. Через несколько лет он повторил доклад в европейском костюме, и тогда все с ним согласились.','По каким «костюмам» мы иногда судим об учениках? Как не попасться в эту ловушку?'],
+      ['Какого размера была планета Маленького принца?','Чуть больше дома. Такие астероиды трудно разглядеть даже в телескоп: этот видели всего один раз.']]},
+ {nm:'Король', ask:'Кто живёт на этой планете?', lead:'Здесь живёт', who:'Король', show:'Показать, кто здесь живёт',
+  alt:'Король в горностаевой мантии сидит на троне на своей планете',
+  stems:['корол','монарх','царь','владык','государ','правител'],
+  clues:['Хозяин этой планеты считает всех на свете своими подданными. Гостю он очень обрадовался: наконец-то есть кем повелевать!',
+         'Его горностаевая мантия укрыла почти всю планету, так что гостю даже сесть было негде.',
+         'Он уверен, что ему подвластно всё: его планета, другие планеты и даже звёзды.'],
+  tip:'Зевать в его присутствии этикет не позволяет. Но если он сам прикажет зевать, придётся зевать.',
+  qs:[['Почему король никогда не прикажет генералу обернуться морской чайкой?','Приказ должен быть исполнимым. Если генерал не выполнит невыполнимое, виноват будет не он, а король: власть должна быть разумной.','Какие ваши требования к классу разумны? Как понять, что задание не выполнили, потому что оно было невыполнимым?'],
+      ['Кем король назначил Маленького принца, когда тот всё-таки решил улететь?','Своим послом. Король крикнул это ему вдогонку, и вид у него был очень властный.']]},
+ {nm:'Честолюбец', ask:'Кто живёт на этой планете?', lead:'Здесь живёт', who:'Честолюбец', show:'Показать, кто здесь живёт',
+  alt:'Честолюбец стоит на своей планете среди зеркал и любуется собой',
+  stems:['честолюб','тщеслав','самовлюбл','хвастун','хвастл','нарцис','гордец','позер','франт','щеголь'],
+  clues:['Хозяин этой планеты ужасно рад гостям: каждого, кто заглянет, он считает своим поклонником.',
+         'Ему очень нужно, чтобы его считали самым красивым, самым нарядным, самым богатым и самым умным на планете. Хотя, кроме него, на планете никого нет.',
+         'Он не слышит ничего, кроме похвал.'],
+  tip:'Долго здесь не задерживаются. Принц скоро заскучал и улетел, подумав, что взрослые — очень странный народ.',
+  qs:[['Зачем честолюбцу шляпа?','Чтобы раскланиваться, когда его приветствуют. Только, к несчастью, к нему никто не заглядывает.'],
+      ['Честолюбец слышит только похвалы. Как хвалить учеников, чтобы похвала помогала расти, а не делала их честолюбцами?','','']]},
+ {nm:'Пьяница', ask:'Кто живёт на этой планете?', lead:'Здесь живёт', who:'Пьяница', show:'Показать, кто здесь живёт',
+  alt:'Пьяница сидит за столом с бутылками на своей планете',
+  stems:['пьян','пьющ','алкаш','алкогол','выпивох','забулдыг'],
+  clues:['Хозяин этой планеты молча сидит перед двумя рядами бутылок: пустых и полных.',
+         'Спросите, зачем он пьёт, и он ответит: чтобы забыть.',
+         'А забыть он хочет, что ему стыдно. Стыдно ему оттого, что он пьёт.'],
+  tip:'Визит будет коротким и грустным. Принц улетел в растерянности: взрослые — очень-очень странные люди.',
+  qs:[['Пьяница пьёт, чтобы забыть, что ему стыдно пить. Какие «замкнутые круги» бывают у учеников, например «не учу, потому что всё равно не получится»? Как помочь их разорвать?','','']]},
+ {nm:'Деловой человек', ask:'Кто живёт на этой планете?', lead:'Здесь живёт', who:'Деловой человек', show:'Показать, кто здесь живёт',
+  alt:'Деловой человек склонился над бумагами за столом на своей планете',
+  stems:['делов','бизнес','делец','дельц','счетовод','бухгалт','банкир','предприним','коммерс','серьезн'],
+  clues:['Хозяин так занят, что даже не поднял головы, когда пришёл гость. Он всё время что-то складывает и повторяет, что он человек серьёзный.',
+         'За пятьдесят четыре года его отвлекали всего три раза: однажды майский жук, однажды ревматизм, а теперь вот гость.',
+         'У него даже погасла сигарета, а раскурить её некогда: три да два — пять, пять да семь — двенадцать…'],
+  tip:'Не отвлекайте хозяина: у него серьёзные дела. Принц ушёл, решив, что взрослые — совершенно необыкновенный народ.',
+  qs:[['Деловой человек всё время занят «серьёзными делами», но пользы от них никому нет. Как отличить занятость от настоящего дела — у учителя и у ученика?','','']]},
+ {nm:'Фонарщик', ask:'Кто живёт на этой планете?', lead:'Здесь живёт', who:'Фонарщик', show:'Показать, кто здесь живёт',
+  alt:'Фонарщик зажигает фонарь на крошечной планете',
+  stems:['фонар'],
+  clues:['Это самая маленькая планета из всех: на ней едва помещаются уличный фонарь и один человек.',
+         'Хозяин здоровается с гостем: «Добрый день!» А через минуту говорит: «Добрый вечер!»',
+         'Принц подсказал ему, как отдыхать: идти по планете медленно, тогда день не кончится. Но больше всего хозяин любит спать.'],
+  tip:'Посмотрите, как он зажигает фонарь: принцу казалось, что в эту минуту рождается ещё одна звезда или цветок.',
+  qs:[['Сколько закатов в сутки можно увидеть на планете фонарщика?','Тысячу четыреста сорок: планета делает оборот за минуту. Принцу было жаль улетать с этой планеты, и больше всего из-за закатов.'],
+      ['Фонарщик верен уговору, даже когда уговор потерял смысл. Бывают ли в школе правила, которые пора пересмотреть? Как это понять?','','']]},
+ {nm:'Географ', ask:'Кто живёт на этой планете?', lead:'Здесь живёт', who:'Географ', show:'Показать, кто здесь живёт',
+  alt:'Географ сидит за большой книгой на своей планете',
+  stems:['географ','картограф','учен'],
+  clues:['Эта планета в десять раз больше предыдущей. Живёт на ней старичок, который пишет огромные книги.',
+         'Завидев гостя, он сразу решил, что прибыл путешественник, и стал расспрашивать про его планету.',
+         'Он учёный и знает, где находятся моря, реки, города, горы и пустыни.'],
+  tip:'Прежде чем лететь дальше, спросите у хозяина совета. Принцу он посоветовал Землю: у неё, говорят, неплохая репутация.',
+  qs:[['Почему географ ни разу не видел морей и гор, которые отмечает на картах?','Он не путешественник. Учёному некогда выходить из кабинета: он записывает рассказы путешественников и проверяет, можно ли им верить. Пьющий путешественник, например, увидит две горы вместо одной.'],
+      ['Географ знает мир только по чужим рассказам. Чему можно научиться только на собственном опыте, а чему — по книгам?','','']]},
+ {nm:'Земля', ask:'Что это за планета?', lead:'Это', who:'Земля', show:'Показать, что это за планета',
+  alt:'Маленький принц и Лис сидят рядом на планете',
+  stems:['земл'],
+  near:[[['сахар','африк','пустын'],'Почти: это место на ней. А как называется вся планета?']],
+  clues:['На этой планете сто одиннадцать королей и семь тысяч географов.',
+         'А ещё девятьсот тысяч деловых людей, семь с половиной миллионов пьяниц и триста одиннадцать миллионов честолюбцев.',
+         'Всего здесь около двух миллиардов взрослых. Лететь сюда принцу посоветовал географ.'],
+  tip:'Если хотите встретить людей, не приземляйтесь в пустыне: там никто не живёт. Принц это проверил.',
+  qs:[['Сколько места заняли бы все люди Земли, если бы встали тесно, как на митинге?','Совсем немного: площадь двадцать на двадцать миль. Всё человечество поместилось бы на самом маленьком островке в Тихом океане. Только взрослые не поверят: им кажется, что они занимают очень много места.']]}
+];
+const box = document.getElementById('guide');
+if (box) {
+  const card = box.querySelector('.gcard'), art = box.querySelector('.gart');
+  const ge = art.querySelector('.ge'), gf = art.querySelector('.gf');
+  const map = box.querySelector('.gmap'), path = map.querySelector('path');
+  const lis = [...map.querySelectorAll('.gplanets li')], btns = lis.map((li) => li.querySelector('button'));
+  const N = G.length;
+  const fresh = () => G.map(() => ({shown: 1, open: false, right: false, qi: 0, qa: false}));
+  let st = fresh(), k = 0;
+  const norm = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z]/g, '');
+  const has = (v, list) => list.some((x) => v.includes(x));
+  const pre = (src) => { const i = new Image(); i.src = src; };
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const showArt = () => { if (art.getBoundingClientRect().top < 0) art.scrollIntoView({behavior: smooth(), block: 'start'}); };
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  const drawPath = () => {
+    const pts = lis.map((li) => { const p = li.querySelector('.pic'); return [p.offsetLeft + p.offsetWidth / 2, p.offsetTop + p.offsetHeight / 2]; });
+    let d = 'M' + pts[0].join(' ');
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 5).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 5).toFixed(1) + ' ' +
+                 (p2[0] - (p3[0] - p1[0]) / 5).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 5).toFixed(1) + ' ' + p2.join(' ');
+    }
+    path.setAttribute('d', d);
+  };
+  const paintArt = () => {
+    const j = Math.min(k, N - 1);
+    art.classList.add('instant');
+    ge.src = 'img/g' + j + 'e.webp';
+    gf.src = 'img/g' + j + 'f.webp';
+    ge.alt = 'Планета ' + (j + 1) + ': ' + (j === N - 1 ? 'всё в тумане' : 'на ней пока никого не видно');
+    gf.alt = st[j].open ? G[j].alt : '';
+    art.classList.toggle('shown', st[j].open);
+    void art.offsetWidth;
+    art.classList.remove('instant');
+    if (j + 1 < N) pre('img/g' + (j + 1) + 'e.webp');
+    pre('img/g' + j + 'f.webp');
+  };
+  const paintMap = () => {
+    btns.forEach((b, j) => {
+      b.classList.toggle('on', j === k);
+      b.classList.toggle('done', st[j].open);
+      if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      const im = b.querySelector('img'), want = 'img/t' + j + (st[j].open ? 'f' : 'e') + '.webp';
+      if (!im.getAttribute('src').endsWith(want)) im.src = want;
+      b.querySelector('.nm').textContent = j === 0 ? G[0].nm : (st[j].open ? G[j].nm : '?');
+      b.setAttribute('aria-label', 'Планета ' + (j + 1) + ' из ' + N + (st[j].open || j === 0 ? ': ' + G[j].nm : ''));
+    });
+  };
+  const draw = (focus) => {
+    let h;
+    if (k === N) {
+      h = '<div class="top"><span>Конец пути</span><span>Путеводитель</span></div>' +
+          '<p class="q" tabindex="-1">Путешествие окончено</p>' +
+          '<p class="fin">Все восемь планет пройдены. Дальше — раунд «Земля»: что ещё принц увидел на седьмой планете.</p>' +
+          '<div class="btns"><a class="btn yel" href="#r4">К раунду «Земля»</a><button type="button" class="btn ghost again">Пройти ещё раз</button></div>';
+      card.innerHTML = h;
+    } else {
+      const g = G[k], s = st[k];
+      h = '<div class="top"><span>Планета ' + (k + 1) + ' из ' + N + '</span><span>' + (s.open || k === 0 ? esc(g.nm) : 'Путеводитель') + '</span></div>';
+      if (!s.open) {
+        h += '<p class="q" tabindex="-1">' + esc(g.ask) + '</p>' +
+          '<ol class="clues">' + g.clues.slice(0, s.shown).map((c) => '<li>' + esc(c) + '</li>').join('') + '</ol>' +
+          '<form class="guess" novalidate><label class="vh" for="gguess">Ваш ответ</label>' +
+          '<input id="gguess" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ваш ответ">' +
+          '<button type="submit" class="btn">Проверить</button></form>' +
+          '<p class="fb" role="status"></p>' +
+          '<div class="btns">' + (s.shown < g.clues.length ? '<button type="button" class="btn ghost more">Ещё подсказка</button>' : '') +
+          '<button type="button" class="btn yel show">' + esc(g.show) + '</button></div>';
+      } else {
+        const [q, a, talk] = g.qs[s.qi], n = g.qs.length, last = s.qi === n - 1;
+        const plain = !a;
+        h += '<p class="ok" tabindex="-1">' + (s.right ? 'Верно! ' : '') + esc(g.lead) + '</p><p class="who disp">' + esc(g.who) + '</p>' +
+          '<p class="talk tip"><b>Совет путешественнику.</b> ' + esc(g.tip) + '</p>' +
+          '<div class="pq"><p class="lab">' + (plain ? 'Поговорим' : 'Вопрос об этой планете') + (n > 1 ? ', ' + (s.qi + 1) + ' из ' + n : '') + '</p>' +
+          '<p class="q">' + esc(q) + '</p>' +
+          (s.qa && a ? '<div class="ans"><p class="a">' + esc(a) + '</p>' + (talk ? '<p class="talk"><b>Поговорим.</b> ' + esc(talk) + '</p>' : '') + '</div>' : '') +
+          '</div><div class="btns">';
+        if (a && !s.qa) h += '<button type="button" class="btn qa">Показать ответ</button>';
+        else if (!last) h += '<button type="button" class="btn nq">Следующий вопрос</button>';
+        else h += '<button type="button" class="btn np">' + (k < N - 1 ? 'Следующая планета' : 'Конец пути') + '</button>';
+        if (!last && k < N - 1) h += '<button type="button" class="btn ghost np">К следующей планете</button>';
+        h += '</div>';
+      }
+      card.innerHTML = h;
+    }
+    paintMap();
+    if (focus) { const f = card.querySelector(focus); if (f) f.focus({preventScroll: true}); }
+  };
+  const go = (j) => { k = j; draw('.q'); paintArt(); showArt(); };
+  const reveal = (right) => {
+    st[k].open = true; st[k].right = right; st[k].qi = 0; st[k].qa = false;
+    gf.alt = G[k].alt;
+    draw('.ok');
+    art.classList.add('shown');
+    showArt();
+  };
+  card.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const s = st[k];
+    if (b.classList.contains('more')) { s.shown += 1; draw(s.shown < G[k].clues.length ? '.more' : '.show'); }
+    else if (b.classList.contains('show')) reveal(false);
+    else if (b.classList.contains('qa')) { s.qa = true; draw('.btns .btn'); }
+    else if (b.classList.contains('nq')) { s.qi += 1; s.qa = false; draw('.pq .q'); }
+    else if (b.classList.contains('np')) go(k + 1);
+    else if (b.classList.contains('again')) { st = fresh(); go(0); }
+  });
+  card.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = card.querySelector('#gguess'), fb = card.querySelector('.fb');
+    const v = norm(inp.value), g = G[k];
+    if (!v) { fb.textContent = 'Сначала напишите ответ.'; inp.focus(); return; }
+    if (has(v, g.stems)) { reveal(true); return; }
+    const near = (g.near || []).find(([list]) => has(v, list));
+    if (near) fb.textContent = near[1];
+    else if (G.some((x, j) => j !== k && has(v, x.stems))) fb.textContent = 'Этот житель с другой планеты. Подумайте ещё.';
+    else fb.textContent = st[k].shown < g.clues.length ? 'Пока нет. Попробуйте ещё раз или откройте подсказку.' : 'Пока нет. Попробуйте ещё раз или посмотрите ответ.';
+    inp.select();
+  });
+  btns.forEach((b, j) => b.addEventListener('click', () => go(j)));
+  drawPath();
+  if ('ResizeObserver' in window) new ResizeObserver(drawPath).observe(map);
+  addEventListener('load', drawPath);
+  draw(); paintArt();
+}
+}
+{
+// movement like on malprince.tilda.ws: planets turn, stars twinkle, birds flap, clouds drift, decorations shift on scroll
+const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+const rnd = (i, a, b) => a + (((Math.sin(i * 12.9898 + 4.1) * 43758.5453) % 1 + 1) % 1) * (b - a);
+const decs = [...document.querySelectorAll('.dec')];
+decs.forEach((el, i) => {
+  const s = el.getAttribute('src') || '';
+  if (/\/(y\d|ybig|yq|p\d|deco-ring)\./.test(s)) {
+    el.classList.add('m-turn');
+    el.style.setProperty('--d', Math.round(rnd(i, 16, 38)) + 's');
+    if (i % 2) el.style.setProperty('--dir', 'reverse');
+  } else if (/\/s\d\./.test(s)) {
+    el.classList.add('m-twinkle');
+    el.style.setProperty('--d', rnd(i, 2.4, 4.4).toFixed(1) + 's');
+    el.style.setProperty('--dl', '-' + rnd(i + 7, 0, 3).toFixed(1) + 's');
+  } else if (/bird/.test(s)) {
+    el.classList.add('m-flap');
+    el.style.setProperty('--d', rnd(i, 1.3, 2.1).toFixed(1) + 's');
+  } else if (/cloud/.test(s)) {
+    el.classList.add('m-drift');
+    el.style.setProperty('--d', Math.round(rnd(i, 12, 20)) + 's');
+  }
+});
+const par = decs.filter((el) => !el.classList.contains('m-drift')).map((el, i) => {
+  let k = [-0.18, 0.13, -0.1, 0.2, -0.14, 0.09][i % 6];
+  if (parseFloat(el.style.top) < 8) k = Math.abs(k);   // ones peeking over a seam only sink, never climb into the band above
+  return {el, k, sec: el.closest('section,header')};
+});
+let raf = 0;
+const upd = () => {
+  raf = 0;
+  const vh = innerHeight;
+  for (const p of par) {
+    if (!p.sec) continue;
+    const r = p.sec.getBoundingClientRect();
+    if (r.bottom < -300 || r.top > vh + 300) continue;
+    const off = Math.max(-110, Math.min(110, (r.top + r.height / 2 - vh / 2) * p.k));
+    p.el.style.translate = '0 ' + off.toFixed(1) + 'px';
+  }
+  if (!quiet.matches) upd3();
+};
+document.querySelectorAll('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }));
+const coin = document.querySelector('.nx-coin');
+if (coin) coin.addEventListener('click', () => {
+  const art = coin.parentElement;
+  if (quiet.matches) { const on = coin.classList.toggle('on'); art.style.setProperty('--flip', on ? '1' : '0'); coin.setAttribute('aria-pressed', on ? 'true' : 'false'); return; }
+  const cur = parseFloat((coin.style.transform.match(/rotateY\(([-\d.]+)deg/) || [0, '0'])[1]);
+  const to = cur < 90 ? 180 : 0;
+  coin.dataset.manual = '1'; coin.classList.add('turning');
+  coin.style.transform = 'rotateY(' + to + 'deg)'; art.style.setProperty('--flip', to ? '1' : '0');
+  coin.setAttribute('aria-pressed', to ? 'true' : 'false');
+});
+const cast = document.querySelector('.cast');
+if (cast && 'IntersectionObserver' in window && !quiet.matches) {
+  cast.classList.add('js');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0.15});
+  [...cast.children].forEach((li, i) => { li.style.transitionDelay = (i % 3) * 0.12 + 's'; io.observe(li); });
+}
+const L3 = [];
+const add3 = (el, ref, kind, k) => { if (el && ref) { el.classList.add('layer3d'); L3.push({el, ref, kind, k}); } };
+add3(document.querySelector('.planet'), document.querySelector('.hero'), 'art');
+document.querySelectorAll('.stage>.art').forEach((el) => add3(el, el.parentElement, 'art'));
+document.querySelectorAll('.stage>.card').forEach((el) => add3(el, el.parentElement, 'card'));
+add3(document.querySelector('.gart'), document.querySelector('.gstage'), 'art');
+add3(document.querySelector('.gcard'), document.querySelector('.gstage'), 'card');
+add3(document.querySelector('.wwrap'), document.querySelector('.symgrid'), 'art');
+document.querySelectorAll('.cast .pic').forEach((el) => add3(el, el.parentElement, 'pic'));
+document.querySelectorAll('.plist li').forEach((el) => add3(el, el, 'card'));
+document.querySelectorAll('.bcl').forEach((el) => add3(el, el.closest('section'), 'near'));
+const seam = document.querySelector('.seam');
+if (seam) [['cb', 12], ['ca', 12], ['cc', 26], ['cd', 40], ['ce', 40], ['cf', 56]].forEach(([c, k]) => add3(seam.querySelector('.' + c), seam, 'seam', k));
+add3(document.querySelector('.nx-coin'), document.querySelector('.nx-art'), 'coin');
+add3(document.querySelector('.nx-scene .land'), document.querySelector('.nx-scene'), 'zoom');
+add3(document.querySelector('.nx-scene .bubble'), document.querySelector('.nx-scene'), 'seam', 34);
+const box = (o) => {
+  if (o.ref !== o.el) return o.ref.getBoundingClientRect();
+  const op = o.el.offsetParent; if (!op) return null;   // measured without its own tilt
+  const t = op.getBoundingClientRect().top + o.el.offsetTop;
+  return {top: t, bottom: t + o.el.offsetHeight};
+};
+const upd3 = () => {
+  const vh = innerHeight, w = innerWidth, a = w < 700 ? 0.5 : 1, s = Math.min(1, w / 1280);
+  for (const o of L3) {
+    const r = box(o);
+    if (o.kind === 'coin' && o.el.dataset.manual && r && (r.top > vh || r.bottom < 0)) { delete o.el.dataset.manual; o.el.classList.remove('turning'); }
+    if (!r || r.bottom < -300 || r.top > vh + 300) continue;
+    const p = Math.max(-1, Math.min(1, ((o.kind === 'near' ? r.bottom : (r.top + r.bottom) / 2) - vh / 2) / vh));
+    if (o.kind === 'coin') {   // the fairy-tale card turns into the poster as it rises up the screen
+      if (!o.el.dataset.manual) {
+        const y = scrollY, max = document.documentElement.scrollHeight - vh;
+        const start = r.bottom + y - vh + 20, end = Math.max(start + 1, Math.min(start + vh * 0.35, max - 4));   // turns once fully on screen, and always finishes before the page ends
+        const f = Math.max(0, Math.min(1, (y - start) / (end - start)));
+        o.el.style.transform = 'rotateY(' + (f * 180).toFixed(1) + 'deg)'; o.ref.style.setProperty('--flip', f.toFixed(3)); o.el.setAttribute('aria-pressed', f > 0.5 ? 'true' : 'false');
+      }
+      continue;
+    }
+    let t;
+    if (o.kind === 'art') t = 'perspective(1200px) translate3d(0,' + (p * 70 * a).toFixed(1) + 'px,0) rotateX(' + (p * 12 * a).toFixed(2) + 'deg) scale(' + (1 - Math.abs(p) * 0.06).toFixed(3) + ')';
+    else if (o.kind === 'card') t = 'perspective(1400px) rotateX(' + (p * 7 * a).toFixed(2) + 'deg)';
+    else if (o.kind === 'pic') t = 'perspective(900px) rotateY(' + (p * 16 * a).toFixed(2) + 'deg)';
+    else if (o.kind === 'zoom') t = 'scale(' + (1 + Math.max(0, p) * 0.08).toFixed(3) + ')';
+    else if (o.kind === 'seam') t = 'translate3d(0,' + ((p - 1) / 2 * o.k * s).toFixed(1) + 'px,0)';   // nearer cloud layers climb faster
+    else t = 'translate3d(0,' + (Math.min(0, p) * Math.min(60, w * 0.04)).toFixed(1) + 'px,0)';   // border clouds only rise, never over the next title
+    o.el.style.transform = t;
+  }
+};
+if (!quiet.matches) {
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, {passive: true});
+  addEventListener('resize', upd);
+  upd();
+}
+}
+</script>
+<script>
+{
+const W = [
+  ['Маленький принц','Детство, которое живёт в каждом взрослом. Он видит главное, задаёт честные вопросы и не соглашается на ответ «так принято».'],
+  ['Роза','Любовь — прекрасная, хрупкая и непростая. Роза учит, что любить значит заботиться и прощать, даже когда трудно понять другого.'],
+  ['Лис','Дружба. Лис объясняет, что близость рождается из времени и внимания, а за тех, кто стал нам дорог, мы в ответе.'],
+  ['Барашек','Воображение: принц видит барашка там, где взрослый увидел бы просто рисунок. И вечная тревога любящего: вдруг барашек съест розу?'],
+  ['Баобабы','Зло, с которым нельзя медлить. Книга написана в разгар Второй мировой войны, и многие видят в баобабах фашизм, который мир не остановил вовремя.'],
+  ['Лётчик','Взрослый, который не забыл, что был ребёнком. Во многом это сам Сент-Экзюпери: он тоже был лётчиком и тоже терпел аварию в Сахаре.']
+];
+const box = document.getElementById('symbols');
+if (box) {
+  const ring = box.querySelector('.ring'), say = box.querySelector('.say'), center = box.querySelector('.hero-in');
+  const whos = [...box.querySelectorAll('.who')], dots = [...box.querySelectorAll('.wdots button')];
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+  const n = W.length;
+  let step = 0, timer = 0, hold = 0, seen = false;
+  const cur = () => ((step % n) + n) % n;
+  const paint = (first) => {
+    const i = cur();
+    ring.style.rotate = (-step * 360 / n) + 'deg';
+    whos.forEach((b, j) => b.classList.toggle('on', j === i));
+    dots.forEach((b, j) => { b.classList.toggle('on', j === i); if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const put = () => {
+      say.querySelector('h3').textContent = W[i][0]; say.querySelector('p').textContent = W[i][1];
+      center.src = whos[i].querySelector('img').getAttribute('src'); center.alt = W[i][0];
+      say.classList.remove('out'); center.classList.remove('out');
+    };
+    if (first || quiet.matches) put(); else { say.classList.add('out'); center.classList.add('out'); setTimeout(put, 320); }
+  };
+  const goTo = (i) => { let d = i - cur(); if (d > n / 2) d -= n; if (d < -n / 2) d += n; step += d; paint(); };
+  const user = () => { hold = Date.now() + 15000; };
+  box.querySelector('.prev').addEventListener('click', () => { user(); step -= 1; paint(); });
+  box.querySelector('.next').addEventListener('click', () => { user(); step += 1; paint(); });
+  whos.forEach((b, j) => b.addEventListener('click', () => { user(); goTo(j); }));
+  dots.forEach((b, j) => b.addEventListener('click', () => { user(); goTo(j); }));
+  box.addEventListener('pointerenter', user);
+  box.addEventListener('focusin', user);
+  if (quiet.matches) ring.style.transition = 'none';
+  paint(true);
+  if (!quiet.matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, {threshold: 0.35}).observe(box.querySelector('.wheel'));
+    timer = setInterval(() => { if (seen && Date.now() > hold && !document.hidden) { step += 1; paint(); } }, 6500);
+  }
+}
+}
+</script>
+<style id="bgs">
+/* backgrounds from the collage copy (10 Dec): starry-swirl night paper on the dark bands, torn scraps of paper behind the round pictures */
+:root{--c-night:url(img/col-night.webp);--c-page:url(img/col-page.webp);--c-music:url(img/col-music.webp);--c-ink:url(img/col-ink.webp);--tn:900px}
+.loader{background:#12224a var(--c-night) 0 0/var(--tn)}
+.hero{background:radial-gradient(ellipse 72% 34% at 50% 19%,rgba(6,14,38,.62),transparent 72%),#12224a var(--c-night) 0 0/var(--tn) repeat}
+#r1,#r4,#r6{background:#12224a var(--c-night) 0 0/var(--tn) repeat}
+#r7{background:#6c2820 var(--c-ink) 0 0/512px repeat}
+#r1,#r4,#r6{--tex:var(--c-night);--bgc:#12224a;--ts:var(--tn)}
+#r7{--tex:var(--c-ink);--bgc:#6c2820;--ts:512px}
+#r1>.edge{display:none}
+.tear{position:absolute;left:0;right:0;top:-24px;height:26px;z-index:7;pointer-events:none;filter:drop-shadow(0 -3px 3px rgba(0,0,0,.3))}
+.tear i{position:absolute;inset:0;background-color:var(--bgc);background-image:var(--tex);background-size:var(--ts);background-position:0 24px;-webkit-mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0wLDQwIEwwLjAsMTYuMiBMNS4wLDI0LjkgTDEwLjAsMjQuNCBMMTUuMCwyMy4yIEwyMC4wLDIzLjQgTDI1LjAsMjQuMCBMMzAuMCwyNy40IEwzNS4wLDI5LjIgTDQwLjAsMjkuMiBMNDUuMCwyOS40IEw1MC4wLDI2LjkgTDU1LjAsMjUuOSBMNjAuMCwyNy45IEw2NS4wLDI2LjYgTDcwLjAsMjkuOSBMNzUuMCwzMC4zIEw4MC4wLDMwLjAgTDg1LjAsMzAuOCBMOTAuMCwyOC40IEw5NS4wLDI1LjYgTDEwMC4wLDIwLjkgTDEwNS4wLDIyLjYgTDExMC4wLDIxLjUgTDExNS4wLDI1LjAgTDEyMC4wLDIwLjQgTDEyNS4wLDIzLjEgTDEzMC4wLDIxLjMgTDEzNS4wLDIxLjcgTDE0MC4wLDIxLjEgTDE0NS4wLDE2LjkgTDE1MC4wLDE5LjIgTDE1NS4wLDIwLjYgTDE2MC4wLDE4LjcgTDE2NS4wLDE5LjggTDE3MC4wLDI0LjcgTDE3NS4wLDI2LjQgTDE4MC4wLDI1LjAgTDE4NS4wLDMwLjEgTDE5MC4wLDMwLjcgTDE5NS4wLDMxLjIgTDIwMC4wLDI2LjkgTDIwNS4wLDE5LjQgTDIxMC4wLDE3LjUgTDIxNS4wLDEwLjUgTDIyMC4wLDE0LjAgTDIyNS4wLDE3LjEgTDIzMC4wLDE4LjMgTDIzNS4wLDE4LjIgTDI0MC4wLDIwLjIgTDI0NS4wLDIxLjkgTDI1MC4wLDE5LjcgTDI1NS4wLDE1LjkgTDI2MC4wLDE3LjcgTDI2NS4wLDE0LjIgTDI3MC4wLDguOSBMMjc1LjAsMTEuMyBMMjgwLjAsOS4xIEwyODUuMCwxMS45IEwyOTAuMCwxMC44IEwyOTUuMCw5LjcgTDMwMC4wLDE3LjAgTDMwNS4wLDE1LjQgTDMxMC4wLDEzLjAgTDMxNS4wLDE3LjUgTDMyMC4wLDE2LjYgTDMyNS4wLDIxLjggTDMzMC4wLDE5LjEgTDMzNS4wLDE4LjQgTDM0MC4wLDEwLjggTDM0NS4wLDExLjAgTDM1MC4wLDguOCBMMzU1LjAsMTAuNCBMMzYwLjAsOS42IEwzNjUuMCwxMC4zIEwzNzAuMCwxMS4zIEwzNzUuMCwxMi41IEwzODAuMCwxMS44IEwzODUuMCwxNS41IEwzOTAuMCwxNC40IEwzOTUuMCwxNy42IEw0MDAuMCwyMS4xIEw0MDUuMCwyMy40IEw0MTAuMCwyMy4yIEw0MTUuMCwyNy43IEw0MjAuMCwyNS41IEw0MjUuMCwyNC42IEw0MzAuMCwyNy40IEw0MzUuMCwxOC44IEw0NDAuMCwxOC42IEw0NDUuMCwxOC45IEw0NTAuMCwxOS4wIEw0NTUuMCwyMy42IEw0NjAuMCwyMi42IEw0NjUuMCwxOC42IEw0NzAuMCwxNi41IEw0NzUuMCwyMC40IEw0ODAuMCwxOC45IEw0ODUuMCwxOS4xIEw0OTAuMCwyMi44IEw0OTUuMCwyMi4xIEw1MDAuMCwyNS41IEw1MDUuMCwyMS4xIEw1MTAuMCwyMC4yIEw1MTUuMCwxNy40IEw1MjAuMCwxOC45IEw1MjUuMCwyMC4yIEw1MzAuMCwyMC4xIEw1MzUuMCwyMS45IEw1NDAuMCwyMC4zIEw1NDUuMCwxNi40IEw1NTAuMCwxOS4wIEw1NTUuMCwxNi4zIEw1NjAuMCwxNS4zIEw1NjUuMCwxNS43IEw1NzAuMCwxNi4yIEw1NzUuMCwxMi4yIEw1ODAuMCw5LjAgTDU4NS4wLDExLjEgTDU5MC4wLDE0LjUgTDU5NS4wLDE2LjAgTDYwMC4wLDE3LjUgTDYwMCw0MFoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjQ1Ii8+PHBhdGggZD0iTTAsNDAgTDAuMCwyMC4wIEw1LjAsMjcuMiBMMTAuMCwyNi4xIEwxNS4wLDI1LjEgTDIwLjAsMjUuNCBMMjUuMCwyNy4yIEwzMC4wLDI5LjYgTDM1LjAsMzAuOCBMNDAuMCwzMi4zIEw0NS4wLDMyLjYgTDUwLjAsMjkuNiBMNTUuMCwyOS44IEw2MC4wLDI5LjkgTDY1LjAsMjguOCBMNzAuMCwzMS4wIEw3NS4wLDMzLjAgTDgwLjAsMzIuNCBMODUuMCwzMy4wIEw5MC4wLDI5LjggTDk1LjAsMjkuMiBMMTAwLjAsMjMuOCBMMTA1LjAsMjYuNSBMMTEwLjAsMjUuMCBMMTE1LjAsMjcuMiBMMTIwLjAsMjMuOCBMMTI1LjAsMjQuNiBMMTMwLjAsMjMuNiBMMTM1LjAsMjQuMiBMMTQwLjAsMjQuNyBMMTQ1LjAsMjAuNiBMMTUwLjAsMjEuNiBMMTU1LjAsMjMuNiBMMTYwLjAsMjIuMSBMMTY1LjAsMjAuOSBMMTcwLjAsMjYuMyBMMTc1LjAsMjguNCBMMTgwLjAsMjguNSBMMTg1LjAsMzEuNSBMMTkwLjAsMzMuMCBMMTk1LjAsMzMuMCBMMjAwLjAsMzAuNiBMMjA1LjAsMjEuOCBMMjEwLjAsMTkuNyBMMjE1LjAsMTQuMyBMMjIwLjAsMTYuNyBMMjI1LjAsMjAuOCBMMjMwLjAsMTkuNyBMMjM1LjAsMjAuNyBMMjQwLjAsMjMuNSBMMjQ1LjAsMjQuNiBMMjUwLjAsMjIuNiBMMjU1LjAsMTcuNiBMMjYwLjAsMTkuMCBMMjY1LjAsMTYuMiBMMjcwLjAsMTIuNCBMMjc1LjAsMTQuNyBMMjgwLjAsMTIuMiBMMjg1LjAsMTUuNiBMMjkwLjAsMTQuNyBMMjk1LjAsMTIuOCBMMzAwLjAsMTkuMiBMMzA1LjAsMTkuMiBMMzEwLjAsMTYuOSBMMzE1LjAsMjEuMiBMMzIwLjAsMjAuMCBMMzI1LjAsMjIuOCBMMzMwLjAsMjEuNCBMMzM1LjAsMjAuNyBMMzQwLjAsMTMuMyBMMzQ1LjAsMTIuMSBMMzUwLjAsMTAuOCBMMzU1LjAsMTQuNCBMMzYwLjAsMTIuOSBMMzY1LjAsMTMuOCBMMzcwLjAsMTMuNiBMMzc1LjAsMTUuMiBMMzgwLjAsMTUuMyBMMzg1LjAsMTguNCBMMzkwLjAsMTcuNCBMMzk1LjAsMjAuMiBMNDAwLjAsMjMuMyBMNDA1LjAsMjUuMiBMNDEwLjAsMjUuMyBMNDE1LjAsMzAuOCBMNDIwLjAsMjkuMyBMNDI1LjAsMjguMCBMNDMwLjAsMjguNyBMNDM1LjAsMjIuMiBMNDQwLjAsMjAuNCBMNDQ1LjAsMjIuMCBMNDUwLjAsMjAuNCBMNDU1LjAsMjQuOSBMNDYwLjAsMjUuMiBMNDY1LjAsMjAuOCBMNDcwLjAsMjAuNSBMNDc1LjAsMjIuMiBMNDgwLjAsMTkuOSBMNDg1LjAsMjIuMiBMNDkwLjAsMjUuOCBMNDk1LjAsMjUuMiBMNTAwLjAsMjYuNyBMNTA1LjAsMjQuNyBMNTEwLjAsMjIuMiBMNTE1LjAsMTkuNSBMNTIwLjAsMjEuMiBMNTI1LjAsMjIuMyBMNTMwLjAsMjMuMCBMNTM1LjAsMjMuMyBMNTQwLjAsMjMuNiBMNTQ1LjAsMTkuNiBMNTUwLjAsMjAuNiBMNTU1LjAsMTguOSBMNTYwLjAsMTguMyBMNTY1LjAsMTcuNiBMNTcwLjAsMTcuNiBMNTc1LjAsMTQuMyBMNTgwLjAsMTIuMiBMNTg1LjAsMTMuNCBMNTkwLjAsMTUuNSBMNTk1LjAsMTcuMSBMNjAwLjAsMjAuMCBMNjAwLDQwWiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==) 0 0/600px 100% repeat-x;mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0wLDQwIEwwLjAsMTYuMiBMNS4wLDI0LjkgTDEwLjAsMjQuNCBMMTUuMCwyMy4yIEwyMC4wLDIzLjQgTDI1LjAsMjQuMCBMMzAuMCwyNy40IEwzNS4wLDI5LjIgTDQwLjAsMjkuMiBMNDUuMCwyOS40IEw1MC4wLDI2LjkgTDU1LjAsMjUuOSBMNjAuMCwyNy45IEw2NS4wLDI2LjYgTDcwLjAsMjkuOSBMNzUuMCwzMC4zIEw4MC4wLDMwLjAgTDg1LjAsMzAuOCBMOTAuMCwyOC40IEw5NS4wLDI1LjYgTDEwMC4wLDIwLjkgTDEwNS4wLDIyLjYgTDExMC4wLDIxLjUgTDExNS4wLDI1LjAgTDEyMC4wLDIwLjQgTDEyNS4wLDIzLjEgTDEzMC4wLDIxLjMgTDEzNS4wLDIxLjcgTDE0MC4wLDIxLjEgTDE0NS4wLDE2LjkgTDE1MC4wLDE5LjIgTDE1NS4wLDIwLjYgTDE2MC4wLDE4LjcgTDE2NS4wLDE5LjggTDE3MC4wLDI0LjcgTDE3NS4wLDI2LjQgTDE4MC4wLDI1LjAgTDE4NS4wLDMwLjEgTDE5MC4wLDMwLjcgTDE5NS4wLDMxLjIgTDIwMC4wLDI2LjkgTDIwNS4wLDE5LjQgTDIxMC4wLDE3LjUgTDIxNS4wLDEwLjUgTDIyMC4wLDE0LjAgTDIyNS4wLDE3LjEgTDIzMC4wLDE4LjMgTDIzNS4wLDE4LjIgTDI0MC4wLDIwLjIgTDI0NS4wLDIxLjkgTDI1MC4wLDE5LjcgTDI1NS4wLDE1LjkgTDI2MC4wLDE3LjcgTDI2NS4wLDE0LjIgTDI3MC4wLDguOSBMMjc1LjAsMTEuMyBMMjgwLjAsOS4xIEwyODUuMCwxMS45IEwyOTAuMCwxMC44IEwyOTUuMCw5LjcgTDMwMC4wLDE3LjAgTDMwNS4wLDE1LjQgTDMxMC4wLDEzLjAgTDMxNS4wLDE3LjUgTDMyMC4wLDE2LjYgTDMyNS4wLDIxLjggTDMzMC4wLDE5LjEgTDMzNS4wLDE4LjQgTDM0MC4wLDEwLjggTDM0NS4wLDExLjAgTDM1MC4wLDguOCBMMzU1LjAsMTAuNCBMMzYwLjAsOS42IEwzNjUuMCwxMC4zIEwzNzAuMCwxMS4zIEwzNzUuMCwxMi41IEwzODAuMCwxMS44IEwzODUuMCwxNS41IEwzOTAuMCwxNC40IEwzOTUuMCwxNy42IEw0MDAuMCwyMS4xIEw0MDUuMCwyMy40IEw0MTAuMCwyMy4yIEw0MTUuMCwyNy43IEw0MjAuMCwyNS41IEw0MjUuMCwyNC42IEw0MzAuMCwyNy40IEw0MzUuMCwxOC44IEw0NDAuMCwxOC42IEw0NDUuMCwxOC45IEw0NTAuMCwxOS4wIEw0NTUuMCwyMy42IEw0NjAuMCwyMi42IEw0NjUuMCwxOC42IEw0NzAuMCwxNi41IEw0NzUuMCwyMC40IEw0ODAuMCwxOC45IEw0ODUuMCwxOS4xIEw0OTAuMCwyMi44IEw0OTUuMCwyMi4xIEw1MDAuMCwyNS41IEw1MDUuMCwyMS4xIEw1MTAuMCwyMC4yIEw1MTUuMCwxNy40IEw1MjAuMCwxOC45IEw1MjUuMCwyMC4yIEw1MzAuMCwyMC4xIEw1MzUuMCwyMS45IEw1NDAuMCwyMC4zIEw1NDUuMCwxNi40IEw1NTAuMCwxOS4wIEw1NTUuMCwxNi4zIEw1NjAuMCwxNS4zIEw1NjUuMCwxNS43IEw1NzAuMCwxNi4yIEw1NzUuMCwxMi4yIEw1ODAuMCw5LjAgTDU4NS4wLDExLjEgTDU5MC4wLDE0LjUgTDU5NS4wLDE2LjAgTDYwMC4wLDE3LjUgTDYwMCw0MFoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjQ1Ii8+PHBhdGggZD0iTTAsNDAgTDAuMCwyMC4wIEw1LjAsMjcuMiBMMTAuMCwyNi4xIEwxNS4wLDI1LjEgTDIwLjAsMjUuNCBMMjUuMCwyNy4yIEwzMC4wLDI5LjYgTDM1LjAsMzAuOCBMNDAuMCwzMi4zIEw0NS4wLDMyLjYgTDUwLjAsMjkuNiBMNTUuMCwyOS44IEw2MC4wLDI5LjkgTDY1LjAsMjguOCBMNzAuMCwzMS4wIEw3NS4wLDMzLjAgTDgwLjAsMzIuNCBMODUuMCwzMy4wIEw5MC4wLDI5LjggTDk1LjAsMjkuMiBMMTAwLjAsMjMuOCBMMTA1LjAsMjYuNSBMMTEwLjAsMjUuMCBMMTE1LjAsMjcuMiBMMTIwLjAsMjMuOCBMMTI1LjAsMjQuNiBMMTMwLjAsMjMuNiBMMTM1LjAsMjQuMiBMMTQwLjAsMjQuNyBMMTQ1LjAsMjAuNiBMMTUwLjAsMjEuNiBMMTU1LjAsMjMuNiBMMTYwLjAsMjIuMSBMMTY1LjAsMjAuOSBMMTcwLjAsMjYuMyBMMTc1LjAsMjguNCBMMTgwLjAsMjguNSBMMTg1LjAsMzEuNSBMMTkwLjAsMzMuMCBMMTk1LjAsMzMuMCBMMjAwLjAsMzAuNiBMMjA1LjAsMjEuOCBMMjEwLjAsMTkuNyBMMjE1LjAsMTQuMyBMMjIwLjAsMTYuNyBMMjI1LjAsMjAuOCBMMjMwLjAsMTkuNyBMMjM1LjAsMjAuNyBMMjQwLjAsMjMuNSBMMjQ1LjAsMjQuNiBMMjUwLjAsMjIuNiBMMjU1LjAsMTcuNiBMMjYwLjAsMTkuMCBMMjY1LjAsMTYuMiBMMjcwLjAsMTIuNCBMMjc1LjAsMTQuNyBMMjgwLjAsMTIuMiBMMjg1LjAsMTUuNiBMMjkwLjAsMTQuNyBMMjk1LjAsMTIuOCBMMzAwLjAsMTkuMiBMMzA1LjAsMTkuMiBMMzEwLjAsMTYuOSBMMzE1LjAsMjEuMiBMMzIwLjAsMjAuMCBMMzI1LjAsMjIuOCBMMzMwLjAsMjEuNCBMMzM1LjAsMjAuNyBMMzQwLjAsMTMuMyBMMzQ1LjAsMTIuMSBMMzUwLjAsMTAuOCBMMzU1LjAsMTQuNCBMMzYwLjAsMTIuOSBMMzY1LjAsMTMuOCBMMzcwLjAsMTMuNiBMMzc1LjAsMTUuMiBMMzgwLjAsMTUuMyBMMzg1LjAsMTguNCBMMzkwLjAsMTcuNCBMMzk1LjAsMjAuMiBMNDAwLjAsMjMuMyBMNDA1LjAsMjUuMiBMNDEwLjAsMjUuMyBMNDE1LjAsMzAuOCBMNDIwLjAsMjkuMyBMNDI1LjAsMjguMCBMNDMwLjAsMjguNyBMNDM1LjAsMjIuMiBMNDQwLjAsMjAuNCBMNDQ1LjAsMjIuMCBMNDUwLjAsMjAuNCBMNDU1LjAsMjQuOSBMNDYwLjAsMjUuMiBMNDY1LjAsMjAuOCBMNDcwLjAsMjAuNSBMNDc1LjAsMjIuMiBMNDgwLjAsMTkuOSBMNDg1LjAsMjIuMiBMNDkwLjAsMjUuOCBMNDk1LjAsMjUuMiBMNTAwLjAsMjYuNyBMNTA1LjAsMjQuNyBMNTEwLjAsMjIuMiBMNTE1LjAsMTkuNSBMNTIwLjAsMjEuMiBMNTI1LjAsMjIuMyBMNTMwLjAsMjMuMCBMNTM1LjAsMjMuMyBMNTQwLjAsMjMuNiBMNTQ1LjAsMTkuNiBMNTUwLjAsMjAuNiBMNTU1LjAsMTguOSBMNTYwLjAsMTguMyBMNTY1LjAsMTcuNiBMNTcwLjAsMTcuNiBMNTc1LjAsMTQuMyBMNTgwLjAsMTIuMiBMNTg1LjAsMTMuNCBMNTkwLjAsMTUuNSBMNTk1LjAsMTcuMSBMNjAwLjAsMjAuMCBMNjAwLDQwWiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==) 0 0/600px 100% repeat-x}
+.seam .cf,.seam::after,#r5>.wave{display:none}
+.seam{background:transparent}
+.ntex{background:#12224a var(--c-night) 0 0/var(--tn) repeat;pointer-events:none}
+.seam .cf-tex{position:absolute;left:0;top:53.8%;width:100%;aspect-ratio:1200/218;z-index:6;-webkit-mask:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4gPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjIxOCIgdmlld0JveD0iMCAwIDEyMDAgMjE4IiBmaWxsPSJub25lIj4gPHBhdGggZD0iTS0xOSAxMDQuNDk0Qy0xOSA2Ni4wNTYzIDM0Ljc0MjIgMjMuOTEgODkuNTg1MiA4MS40MzE1QzE0MS42MjYgMi43NDY0MiAyMjAuNjg4IDQwLjI4MDEgMjI5LjY5NSAxMDQuNDk0QzI0MS4wMzYgNTUuOTI0MSAzNTQuODkzIDU3Ljg0ODIgMzUwLjU2MSAxMjEuOTQ5QzM1NS42MjggOTUuNzIwNSA0MjkuODUyIDEwMC4zMTMgNDI5Ljg1MiAxNDguMzU5QzQ3Ni44ODkgMTI1LjI5NiA1MjEgMTI0Ljg0NCA1NDkuOTQ2IDE5MC44NjdDNTQ5Ljk0NiAxNDcuNDU1IDYxNSAxMzIgNjMyLjUxMSAxNjguMjU2QzYzMCAxMjAuNSA2OTQuNTYgMTAwLjQyNCA3MjYuMDg0IDEzOC44NjNDNzIyLjA4MSAxMDguNTY0IDc2Mi4xMTMgNzUuMTAwMyA4MDEuMTQzIDExNS44QzgwMS4xNDMgNjYuMDU2MyA4NzcuNTAzIDIzLjcyODggOTQyLjc1NCA3NS4xMDAzQzk1OS45MzUgNDcuODE2OCAxMDAyLjggMzYuNjYyNCAxMDMxLjMyIDgxLjQzMTVDMTA0MCAtMjcuMDAwMSAxMTY2LjMzIC0xOS40MTIyIDEyNTYgNjAuMTc3NUwxMjM3Ljk5IDIxOEgtMTlWMTA0LjQ5NFoiIGZpbGw9IiMwQTM0NDciPjwvcGF0aD4gPC9zdmc+IA==) 0 0/100% 100% no-repeat;mask:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4gPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjIxOCIgdmlld0JveD0iMCAwIDEyMDAgMjE4IiBmaWxsPSJub25lIj4gPHBhdGggZD0iTS0xOSAxMDQuNDk0Qy0xOSA2Ni4wNTYzIDM0Ljc0MjIgMjMuOTEgODkuNTg1MiA4MS40MzE1QzE0MS42MjYgMi43NDY0MiAyMjAuNjg4IDQwLjI4MDEgMjI5LjY5NSAxMDQuNDk0QzI0MS4wMzYgNTUuOTI0MSAzNTQuODkzIDU3Ljg0ODIgMzUwLjU2MSAxMjEuOTQ5QzM1NS42MjggOTUuNzIwNSA0MjkuODUyIDEwMC4zMTMgNDI5Ljg1MiAxNDguMzU5QzQ3Ni44ODkgMTI1LjI5NiA1MjEgMTI0Ljg0NCA1NDkuOTQ2IDE5MC44NjdDNTQ5Ljk0NiAxNDcuNDU1IDYxNSAxMzIgNjMyLjUxMSAxNjguMjU2QzYzMCAxMjAuNSA2OTQuNTYgMTAwLjQyNCA3MjYuMDg0IDEzOC44NjNDNzIyLjA4MSAxMDguNTY0IDc2Mi4xMTMgNzUuMTAwMyA4MDEuMTQzIDExNS44QzgwMS4xNDMgNjYuMDU2MyA4NzcuNTAzIDIzLjcyODggOTQyLjc1NCA3NS4xMDAzQzk1OS45MzUgNDcuODE2OCAxMDAyLjggMzYuNjYyNCAxMDMxLjMyIDgxLjQzMTVDMTA0MCAtMjcuMDAwMSAxMTY2LjMzIC0xOS40MTIyIDEyNTYgNjAuMTc3NUwxMjM3Ljk5IDIxOEgtMTlWMTA0LjQ5NFoiIGZpbGw9IiMwQTM0NDciPjwvcGF0aD4gPC9zdmc+IA==) 0 0/100% 100% no-repeat}
+.seam .floor{position:absolute;left:0;right:0;bottom:-1px;height:12%;z-index:7}
+.wave-tex{position:absolute;left:0;top:-14vw;width:100%;aspect-ratio:1200/441;z-index:2;-webkit-mask:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4gPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjQ0MSIgdmlld0JveD0iMCAwIDEyMDAgNDQxIiBmaWxsPSJub25lIj4gPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMjAwIDBIMFYxNDFIMC4wMTE5OTQ1Qy0wLjUgMTQ4IDYwLjAxMjcgMTg1LjUgNDA0LjUxMyAzMjEuNUM3NDkuMDEzIDQ1Ny41IDkzOCA0NjAuNSAxMjAwIDQxMi41TDEyMDAgMTQxVjBaIiBmaWxsPSIjMEEzNDQ3Ij48L3BhdGg+IDwvc3ZnPiA=) 0 0/100% 100% no-repeat;mask:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4gPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjQ0MSIgdmlld0JveD0iMCAwIDEyMDAgNDQxIiBmaWxsPSJub25lIj4gPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMjAwIDBIMFYxNDFIMC4wMTE5OTQ1Qy0wLjUgMTQ4IDYwLjAxMjcgMTg1LjUgNDA0LjUxMyAzMjEuNUM3NDkuMDEzIDQ1Ny41IDkzOCA0NjAuNSAxMjAwIDQxMi41TDEyMDAgMTQxVjBaIiBmaWxsPSIjMEEzNDQ3Ij48L3BhdGg+IDwvc3ZnPiA=) 0 0/100% 100% no-repeat}
+.hero h1{text-shadow:0 0 28px rgba(6,14,38,.9),0 4px 18px rgba(0,0,0,.55)}
+.hero .how{position:relative;background:#f6edd6;color:var(--ink);padding:26px 28px 28px;rotate:-1.2deg;box-shadow:0 18px 34px rgba(0,0,0,.42);margin-bottom:6vw}
+.hero .how .sub{color:#9b2c2c}.hero .how p{color:var(--ink)}
+.tape{position:absolute;z-index:4;top:-15px;left:50%;width:clamp(96px,10vw,132px);height:30px;translate:-50% 0;rotate:-4deg;pointer-events:none;background-color:rgba(242,203,108,.82);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px);box-shadow:0 2px 5px rgba(0,0,0,.14);clip-path:polygon(3% 0,97% 0,100% 15%,96% 30%,100% 50%,96% 70%,100% 85%,97% 100%,3% 100%,0 85%,4% 70%,0 50%,4% 30%,0 15%)}
+@media(max-width:860px){.hero .how{margin-top:34px;padding:22px 20px 24px}}
+.nav{background:rgba(9,18,46,.55);border-radius:0 0 14px 14px;padding:0 18px 4px}
+#r1 .rh h2,#r4 .rh h2,#r6 .rh h2,#r7 .rh h2{text-shadow:0 0 22px rgba(6,14,38,.85),0 3px 10px rgba(0,0,0,.55)}
+#r1 .rh p,#r4 .rh p,#r6 .rh p,#r7 .rh p{display:inline-block;background:rgba(6,16,40,.66);padding:4px 13px;border-radius:999px}
+/* scraps: night paper behind pictures on the light bands, book page or sheet music on the dark ones */
+#r1{--scrap:var(--c-music)}#r2,#r5,#symbols{--scrap:var(--c-night)}#r6{--scrap:var(--c-page)}#r7{--scrap:var(--c-music)}
+.stage>.art,.wwrap{position:relative;filter:drop-shadow(0 0 1.3px #fff) drop-shadow(0 0 1.3px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 8px 12px rgba(0,0,0,.32))}
+.stage>.art::before,.wwrap::before{content:"";position:absolute;z-index:-1;inset:4% 0 -2% 0;background:var(--scrap,var(--c-page)) 0 0/360px;rotate:-4deg;-webkit-mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48cGF0aCBkPSJNMC4wLDEuMiBMMTAuMywxLjIgTDIwLjUsMS4xIEwzMC44LDQuMiBMNDEuMCw2LjcgTDUxLjMsOS40IEw2MS41LDcuMSBMNzEuOCw0LjkgTDgyLjEsNC45IEw5Mi4zLDguNSBMMTAyLjYsNy44IEwxMTIuOCwxLjIgTDEyMy4xLDEuMyBMMTMzLjMsMi4zIEwxNDMuNiw2LjkgTDE1My44LDguOSBMMTY0LjEsMTAuMiBMMTc0LjQsMy4xIEwxODQuNiw1LjUgTDE5NC45LDQuMyBMMjA1LjEsNS40IEwyMTUuNCwzLjkgTDIyNS42LDIuNCBMMjM1LjksMi43IEwyNDYuMiw3LjkgTDI1Ni40LDEwLjAgTDI2Ni43LDQuOCBMMjc2LjksMi41IEwyODcuMiwyLjMgTDI5Ny40LDEwLjAgTDMwNy43LDguOSBMMzE3LjksMy4xIEwzMjguMiw1LjkgTDMzOC41LDYuMyBMMzQ4LjcsOC41IEwzNTkuMCwxLjggTDM2OS4yLDUuMiBMMzc5LjUsMi42IEwzODkuNyw5LjYgTDQwMC4wLDkuMCBMMzkxLjcsMC4wIEwzOTIuOSwxMC4zIEwzOTQuNywyMC43IEwzOTIuMSwzMS4wIEwzOTcuNyw0MS40IEwzOTcuNSw1MS43IEwzODkuOCw2Mi4xIEwzOTcuOSw3Mi40IEwzOTAuMSw4Mi44IEwzOTIuNiw5My4xIEwzOTEuMiwxMDMuNCBMMzkxLjYsMTEzLjggTDM5MS45LDEyNC4xIEwzOTMuMiwxMzQuNSBMMzk1LjcsMTQ0LjggTDM4OS43LDE1NS4yIEwzOTMuNywxNjUuNSBMMzk4LjEsMTc1LjkgTDM5My4wLDE4Ni4yIEwzOTguNSwxOTYuNiBMMzk4LjgsMjA2LjkgTDM5MS4zLDIxNy4yIEwzOTEuNSwyMjcuNiBMMzk2LjYsMjM3LjkgTDM5Ny43LDI0OC4zIEwzOTIuMCwyNTguNiBMMzkyLjIsMjY5LjAgTDM5NS45LDI3OS4zIEwzOTAuMiwyODkuNyBMMzk0LjYsMzAwLjAgTDQwMC4wLDI5NS45IEwzODkuNywyOTMuNiBMMzc5LjUsMjk0LjQgTDM2OS4yLDI5Ny41IEwzNTkuMCwyOTEuMiBMMzQ4LjcsMjkxLjcgTDMzOC41LDI5MC45IEwzMjguMiwyOTEuMSBMMzE3LjksMjg5LjQgTDMwNy43LDI5MS45IEwyOTcuNCwyOTguMyBMMjg3LjIsMjkxLjYgTDI3Ni45LDI5Ni4zIEwyNjYuNywyODkuMyBMMjU2LjQsMjk4LjUgTDI0Ni4yLDI5NC43IEwyMzUuOSwyOTMuNyBMMjI1LjYsMjk0LjAgTDIxNS40LDI4OS45IEwyMDUuMSwyOTYuOSBMMTk0LjksMjk2LjkgTDE4NC42LDI5Ny45IEwxNzQuNCwyOTMuNiBMMTY0LjEsMjk1LjAgTDE1My44LDI5MC43IEwxNDMuNiwyOTMuOSBMMTMzLjMsMjkwLjAgTDEyMy4xLDI5NC4zIEwxMTIuOCwyOTMuMiBMMTAyLjYsMjg5LjEgTDkyLjMsMjkwLjYgTDgyLjEsMjkwLjIgTDcxLjgsMjk3LjYgTDYxLjUsMjk4LjEgTDUxLjMsMjk0LjYgTDQxLjAsMjk2LjUgTDMwLjgsMjkwLjEgTDIwLjUsMjk1LjMgTDEwLjMsMjk1LjMgTDAuMCwyOTcuOSBMOS4wLDMwMC4wIEwyLjQsMjg5LjcgTDYuOSwyNzkuMyBMNC4xLDI2OS4wIEwzLjQsMjU4LjYgTDIuNSwyNDguMyBMOS4wLDIzNy45IEw2LjgsMjI3LjYgTDUuNCwyMTcuMiBMNS4wLDIwNi45IEw1LjIsMTk2LjYgTDEwLjAsMTg2LjIgTDMuOCwxNzUuOSBMNS45LDE2NS41IEwxMC45LDE1NS4yIEw1LjEsMTQ0LjggTDcuNywxMzQuNSBMMTAuMywxMjQuMSBMNS44LDExMy44IEwzLjAsMTAzLjQgTDUuMyw5My4xIEwxLjgsODIuOCBMMS42LDcyLjQgTDcuMCw2Mi4xIEw1LjAsNTEuNyBMOC45LDQxLjQgTDYuMiwzMS4wIEw4LjQsMjAuNyBMNC43LDEwLjMgTDcuNywwLjBaIiBmaWxsPSIjZmZmIi8+PC9zdmc+) 0 0/100% 100%;mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48cGF0aCBkPSJNMC4wLDEuMiBMMTAuMywxLjIgTDIwLjUsMS4xIEwzMC44LDQuMiBMNDEuMCw2LjcgTDUxLjMsOS40IEw2MS41LDcuMSBMNzEuOCw0LjkgTDgyLjEsNC45IEw5Mi4zLDguNSBMMTAyLjYsNy44IEwxMTIuOCwxLjIgTDEyMy4xLDEuMyBMMTMzLjMsMi4zIEwxNDMuNiw2LjkgTDE1My44LDguOSBMMTY0LjEsMTAuMiBMMTc0LjQsMy4xIEwxODQuNiw1LjUgTDE5NC45LDQuMyBMMjA1LjEsNS40IEwyMTUuNCwzLjkgTDIyNS42LDIuNCBMMjM1LjksMi43IEwyNDYuMiw3LjkgTDI1Ni40LDEwLjAgTDI2Ni43LDQuOCBMMjc2LjksMi41IEwyODcuMiwyLjMgTDI5Ny40LDEwLjAgTDMwNy43LDguOSBMMzE3LjksMy4xIEwzMjguMiw1LjkgTDMzOC41LDYuMyBMMzQ4LjcsOC41IEwzNTkuMCwxLjggTDM2OS4yLDUuMiBMMzc5LjUsMi42IEwzODkuNyw5LjYgTDQwMC4wLDkuMCBMMzkxLjcsMC4wIEwzOTIuOSwxMC4zIEwzOTQuNywyMC43IEwzOTIuMSwzMS4wIEwzOTcuNyw0MS40IEwzOTcuNSw1MS43IEwzODkuOCw2Mi4xIEwzOTcuOSw3Mi40IEwzOTAuMSw4Mi44IEwzOTIuNiw5My4xIEwzOTEuMiwxMDMuNCBMMzkxLjYsMTEzLjggTDM5MS45LDEyNC4xIEwzOTMuMiwxMzQuNSBMMzk1LjcsMTQ0LjggTDM4OS43LDE1NS4yIEwzOTMuNywxNjUuNSBMMzk4LjEsMTc1LjkgTDM5My4wLDE4Ni4yIEwzOTguNSwxOTYuNiBMMzk4LjgsMjA2LjkgTDM5MS4zLDIxNy4yIEwzOTEuNSwyMjcuNiBMMzk2LjYsMjM3LjkgTDM5Ny43LDI0OC4zIEwzOTIuMCwyNTguNiBMMzkyLjIsMjY5LjAgTDM5NS45LDI3OS4zIEwzOTAuMiwyODkuNyBMMzk0LjYsMzAwLjAgTDQwMC4wLDI5NS45IEwzODkuNywyOTMuNiBMMzc5LjUsMjk0LjQgTDM2OS4yLDI5Ny41IEwzNTkuMCwyOTEuMiBMMzQ4LjcsMjkxLjcgTDMzOC41LDI5MC45IEwzMjguMiwyOTEuMSBMMzE3LjksMjg5LjQgTDMwNy43LDI5MS45IEwyOTcuNCwyOTguMyBMMjg3LjIsMjkxLjYgTDI3Ni45LDI5Ni4zIEwyNjYuNywyODkuMyBMMjU2LjQsMjk4LjUgTDI0Ni4yLDI5NC43IEwyMzUuOSwyOTMuNyBMMjI1LjYsMjk0LjAgTDIxNS40LDI4OS45IEwyMDUuMSwyOTYuOSBMMTk0LjksMjk2LjkgTDE4NC42LDI5Ny45IEwxNzQuNCwyOTMuNiBMMTY0LjEsMjk1LjAgTDE1My44LDI5MC43IEwxNDMuNiwyOTMuOSBMMTMzLjMsMjkwLjAgTDEyMy4xLDI5NC4zIEwxMTIuOCwyOTMuMiBMMTAyLjYsMjg5LjEgTDkyLjMsMjkwLjYgTDgyLjEsMjkwLjIgTDcxLjgsMjk3LjYgTDYxLjUsMjk4LjEgTDUxLjMsMjk0LjYgTDQxLjAsMjk2LjUgTDMwLjgsMjkwLjEgTDIwLjUsMjk1LjMgTDEwLjMsMjk1LjMgTDAuMCwyOTcuOSBMOS4wLDMwMC4wIEwyLjQsMjg5LjcgTDYuOSwyNzkuMyBMNC4xLDI2OS4wIEwzLjQsMjU4LjYgTDIuNSwyNDguMyBMOS4wLDIzNy45IEw2LjgsMjI3LjYgTDUuNCwyMTcuMiBMNS4wLDIwNi45IEw1LjIsMTk2LjYgTDEwLjAsMTg2LjIgTDMuOCwxNzUuOSBMNS45LDE2NS41IEwxMC45LDE1NS4yIEw1LjEsMTQ0LjggTDcuNywxMzQuNSBMMTAuMywxMjQuMSBMNS44LDExMy44IEwzLjAsMTAzLjQgTDUuMyw5My4xIEwxLjgsODIuOCBMMS42LDcyLjQgTDcuMCw2Mi4xIEw1LjAsNTEuNyBMOC45LDQxLjQgTDYuMiwzMS4wIEw4LjQsMjAuNyBMNC43LDEwLjMgTDcuNywwLjBaIiBmaWxsPSIjZmZmIi8+PC9zdmc+) 0 0/100% 100%}
+.stage.rev>.art::before{rotate:3.5deg}
+.wwrap::before{inset:2%;rotate:5deg}
+</style>
+<script>
+{
+// a torn edge of the section's own paper where its colour used to meet the band above
+const tear = (cls) => { const t = document.createElement('div'); t.className = cls; t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i>'; return t; };
+['#r1', '#r4', '#r7'].forEach((id) => { const s = document.querySelector(id); if (s) s.prepend(tear('tear')); });
+const how = document.querySelector('.hero .how'); if (how) { const t = document.createElement('span'); t.className = 'tape'; t.setAttribute('aria-hidden', 'true'); how.appendChild(t); }
+// night paper pieces that must continue round 4's sky exactly
+const r4 = document.getElementById('r4'), seam = document.querySelector('#r4 .seam'), r5 = document.getElementById('r5');
+const piece = (cls, host) => { const d = document.createElement('div'); d.className = 'ntex ' + cls; d.setAttribute('aria-hidden', 'true'); host.appendChild(d); return d; };
+if (seam) { piece('cf-tex', seam); piece('floor', seam); }
+if (r5) { const w = piece('wave-tex', r5); r5.prepend(w); }
+const align = () => {
+  if (!r4) return;
+  const top = r4.getBoundingClientRect().top;
+  document.querySelectorAll('.ntex').forEach((el) => { el.style.backgroundPosition = '0 ' + (-(el.getBoundingClientRect().top - top)).toFixed(1) + 'px'; });
+};
+align(); addEventListener('load', align); addEventListener('resize', align); setTimeout(align, 1200);
+}
+</script>
+<style id="scarf">
+/* flying scarves: the end of each scarf is its own layer that flutters from the knot at the neck */
+.sw{display:block;position:relative}
+.sw>.base{display:block;width:100%;height:auto;animation:none!important}
+.sw>.tail{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;pointer-events:none;transform-origin:var(--ox) var(--oy);animation:flut var(--fd,2s) ease-in-out infinite!important}
+@keyframes flut{0%,100%{transform:rotate(0deg) skewY(0deg) scaleX(1)}30%{transform:rotate(-5deg) skewY(-2.5deg) scaleX(.97)}60%{transform:rotate(3deg) skewY(2deg) scaleX(1.02)}80%{transform:rotate(-1.5deg) skewY(-1deg) scaleX(.99)}}
+.a1 .sw{animation:sway 4.6s ease-in-out infinite;transform-origin:50% 85%}
+.a6 .sw{width:fit-content;margin:0 auto;animation:sway 5.5s ease-in-out infinite;transform-origin:50% 85%}
+.a6 .sw>.base{width:auto;max-height:min(560px,66vh)}
+.loader .scope .sw{position:absolute}
+.loader .sw>.base{position:static}
+.loader .sw>.tail{position:absolute}
+.cast .pic .swp{display:inline-block;width:auto;height:100%;animation:sway 5s ease-in-out infinite;transform-origin:50% 92%}
+.cast .pic .swp>.base{height:100%;width:auto;max-width:none}
+.cast.game .pic .swp img{filter:none!important}
+.cast.game>li .pic .swp{filter:brightness(0) opacity(.86);transition:filter .7s ease}
+.cast.game>li[data-k="2"] .pic .swp{filter:brightness(.22) blur(5px)}
+.cast.game>li[data-k="3"] .pic .swp{filter:brightness(.5) blur(2.5px)}
+.cast.game>li.shown .pic .swp{filter:none}
+.hero-tail{position:absolute;left:50%;top:50%;width:34%;height:34%;translate:-50% -50%;object-fit:contain;pointer-events:none;transition:opacity .3s,scale .3s;transform-origin:42.5% 27.56%;animation:flut 1.9s ease-in-out infinite}
+.hero-tail.out{opacity:0;scale:.85}.hero-tail[hidden]{display:none}
+.gart .gt{opacity:0;transition:opacity 1.4s ease;transform-origin:var(--ox) var(--oy);animation:flut 2.1s ease-in-out infinite}
+.gart.shown .gt{opacity:1}.gart.instant .gt{transition:none}.gart .gt[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.sw>.tail,.hero-tail,.gart .gt{animation:none!important}}
+</style>
+<script>
+{
+// the prince in the middle of the symbols planet: his scarf flies too
+const ctr = document.querySelector('.hero-in');
+if (ctr) {
+  const t = document.createElement('img'); t.className = 'hero-tail'; t.alt = ''; t.src = 'img/scarf-prince-green.webp'; ctr.after(t);
+  const sync = () => {
+    const src = ctr.getAttribute('src') || '';
+    if (src.includes('prince-green-full')) { ctr.setAttribute('src', 'img/prince-green.webp'); return; }
+    t.hidden = !src.includes('prince-green'); t.classList.toggle('out', ctr.classList.contains('out'));
+  };
+  new MutationObserver(sync).observe(ctr, { attributes: true, attributeFilter: ['src', 'class'] }); sync();
+}
+// the guide: B-612 and Earth show the prince with his scarf
+const gart = document.querySelector('.gart'), gf = gart && gart.querySelector('.gf');
+if (gf) {
+  const gt = document.createElement('img'); gt.className = 'gt'; gt.alt = ''; gt.hidden = true; gart.appendChild(gt);
+  const T = { g0f: ['scarf-g0f.webp', '60%', '40.67%'], g7f: ['scarf-g7f.webp', '62.89%', '36.67%'] };
+  const sync = () => {
+    const m = (gf.getAttribute('src') || '').match(/(g\d+f)\.webp/); const t = m && T[m[1]];
+    gt.hidden = !t;
+    if (t) { if (!(gt.getAttribute('src') || '').endsWith(t[0])) gt.src = 'img/' + t[0]; gt.style.setProperty('--ox', t[1]); gt.style.setProperty('--oy', t[2]); }
+  };
+  new MutationObserver(sync).observe(gf, { attributes: true, attributeFilter: ['src'] }); sync();
+}
+}
+</script>
+<style id="paper">
+/* Papers and stickers. Kraft instead of the cream paper on the scrap and the cards;
+   torn kraft and book-page strips where the clouds were, as on her collage poster; stamps, butterflies and flowers stuck on */
+:root{--c-kraft:url(img/col-kraft.webp)}
+.card,.plist li,.face,.hero .how{background:linear-gradient(rgba(255,251,242,.2),rgba(255,251,242,.2)),var(--c-kraft) 0 0/620px #c8b89e;border-color:rgba(92,70,44,.28)}
+.face.back{background:linear-gradient(rgba(255,212,84,.24),rgba(255,212,84,.24)),var(--c-kraft) 0 0/620px #cdb98f;border-color:rgba(150,108,28,.45)}
+.card .top{color:#4a4237}
+.card .ans{border-top-color:rgba(92,70,44,.35)}
+.wlist .wch,.plist .pwho{color:#8f3517}
+.wlist .turn{color:#4a4237}
+.stk{rotate:var(--r,0deg);filter:drop-shadow(0 5px 6px rgba(0,0,0,.28))}
+.bfly{animation:flutter 1.5s ease-in-out infinite}
+@keyframes flutter{0%,100%{scale:1 1}50%{scale:.72 1}}
+.a2 .cl{rotate:2.5deg;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.seam .ca,.seam .ce,.seam .cf-tex,.seam .floor{display:none}
+.seam .cb{left:66%;top:26%;width:30%;rotate:-9deg}
+.seam .cc{left:-3%;top:44%;width:106%;rotate:-3deg}
+.seam .cd{left:-3%;top:57%;width:106%;rotate:2.2deg}
+.seam .cb,.seam .cc,.seam .cd{filter:drop-shadow(0 -2px 3px rgba(0,0,0,.28)) drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.bcl.kp{max-width:none;rotate:var(--r,0deg);filter:drop-shadow(0 -2px 3px rgba(0,0,0,.22)) drop-shadow(0 6px 9px rgba(0,0,0,.28))}
+.bcl.kst{z-index:6;rotate:var(--r,0deg);filter:drop-shadow(0 5px 6px rgba(0,0,0,.3))}
+.wtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr);align-items:center;gap:clamp(14px,2.4vw,32px);margin-bottom:clamp(18px,3vw,30px)}
+.wtop .whead{margin:0 auto}
+.wpic{position:relative;margin:0;justify-self:center;width:min(100%,230px);background:#fff;padding:8px 8px 10px;box-shadow:0 14px 26px rgba(10,52,71,.28);animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+.wpic img{display:block;width:100%;height:auto}
+.wpic.wl{transform:rotate(-5deg)}
+.wpic.wr{transform:rotate(4deg);animation-delay:-3s}
+.wpic .tape{top:-13px;width:clamp(70px,7vw,96px);height:26px}
+@media(max-width:760px){.wtop{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"h h" "l r";row-gap:24px}.wtop .whead{grid-area:h}.wpic.wl{grid-area:l}.wpic.wr{grid-area:r}.wpic{width:min(100%,180px)}}
+.seam .fly{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
+.seam.flying .pa{display:none}
+.seam.flying .pn{left:0;top:0;width:17%;animation:none;transform-origin:50% 50%;will-change:transform}
+.seam .fly .tr{transition:opacity 1.2s}
+@media(max-width:860px){#r2>.bfly{left:80%!important}}
+@media(prefers-reduced-motion:reduce){.bfly,.wpic{animation:none!important}}
+</style>
+<script>
+{
+// round 4: the plane flies — out from behind the torn paper, a loop, then away to the left, drawing its dashed trail
+const seam = document.querySelector('#r4 .seam'), pn = seam && seam.querySelector('.pn');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+if (pn && !still.matches && 'IntersectionObserver' in window) {
+  const D = 'M935 270C935 160 930 55 880 55C800 55 720 177 640 177C605.8 177 578 149.2 578 115C578 80.8 605.8 53 640 53C674.2 53 702 80.8 702 115C702 149.2 674.2 177 640 177C560 177 440 172 360 150C280 128 200 62 120 70C40 78 -60 100 -170 110';
+  seam.insertAdjacentHTML('afterbegin', '<svg class="fly" viewBox="0 0 1024 400" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="flyMask" maskUnits="userSpaceOnUse" x="-400" y="-200" width="1800" height="800"><path class="tm" d="' + D + '" fill="none" stroke="#fff" stroke-width="18"/></mask></defs><path class="tr" d="' + D + '" fill="none" stroke="#cf8176" stroke-width="3.4" stroke-dasharray="9 9" mask="url(#flyMask)"/></svg>');
+  const svg = seam.querySelector('.fly'), tm = svg.querySelector('.tm'), tr = svg.querySelector('.tr');
+  const L = tm.getTotalLength();
+  seam.classList.add('flying');
+  const F = 15, Ta = 1.6, PAUSE = 2.6, TRAIL = 1150;   // seconds along the route, seconds to speed up, seconds waiting behind the paper; trail length in route units
+  const v = L / (F - Ta / 2);
+  let t = 0, last = 0, on = false, prevA = null, raf = 0;
+  const at = (d) => tm.getPointAtLength(Math.max(0, Math.min(L, d)));
+  const frame = (now) => {
+    raf = 0;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    t = (t + dt) % (F + PAUSE);
+    const tf = Math.min(t, F);
+    const d = tf < Ta ? 0.5 * (v / Ta) * tf * tf : 0.5 * v * Ta + v * (tf - Ta);
+    const p = at(d), p1 = at(d - 5), p2 = at(d + 5);
+    let a = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI - 180;   // the drawing faces left
+    if (prevA !== null) { while (a - prevA > 180) a -= 360; while (a - prevA < -180) a += 360; }
+    prevA = a;
+    const k = seam.clientWidth / 1024, w = seam.clientWidth * 0.17, h = w * 211 / 365;
+    const bob = Math.sin(now / 1000 * 2.4) * 2.2, wob = Math.sin(now / 1000 * 1.7) * 2.5;
+    pn.style.transform = 'translate(' + (p.x * k - w / 2).toFixed(1) + 'px,' + ((p.y + bob) * k - h / 2).toFixed(1) + 'px) rotate(' + (a + wob).toFixed(1) + 'deg)';
+    const g = Math.max(0, d - TRAIL);
+    tm.setAttribute('stroke-dasharray', '0 ' + g.toFixed(1) + ' ' + (d - g).toFixed(1) + ' ' + (L + 10).toFixed(0));
+    tr.style.opacity = t < F ? '1' : '0';
+    if (t >= F + PAUSE - 0.05) prevA = null;
+    if (on) raf = requestAnimationFrame(frame);
+  };
+  const io = new IntersectionObserver((es) => { on = es[0].isIntersecting; if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); } }, {rootMargin: '120px'});
+  io.observe(seam);
+  still.addEventListener('change', () => { if (still.matches) { on = false; io.disconnect(); seam.classList.remove('flying'); pn.style.transform = ''; svg.remove(); } });
+}
+}
+</script>
+</body>
+</html>

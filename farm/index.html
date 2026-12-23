@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Внутри Наполеона</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Russo+One&family=Caveat:wght@500;700&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: тот же коллаж, что в презентации, но длинной страницей с прокруткой: всё оживает, когда до него доходишь.
+   COLOUR: графит #262525, красный #b8302c, бумага #e9e4da, чернила #151414. TYPE: Oswald, Golos Text, Caveat. */
+:root{color-scheme:dark;--bg:#262525;--red:#b8302c;--paper:#e9e4da;--ink:#151414;--soft:#bdb6ab;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.45;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;margin:0}
+h2{font-size:clamp(44px,8vw,120px)}h2 span,h1 span{color:var(--red)}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f3c64a;outline-offset:3px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#load{position:fixed;inset:0;z-index:200;background:#111;display:grid;place-items:center;text-align:center;transition:opacity .7s}
+#load.off{opacity:0;pointer-events:none}
+#load b{display:block;font:700 clamp(80px,14vw,160px) Oswald,sans-serif;color:var(--red);line-height:1}
+#load span{color:var(--soft)}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:80;text-transform:none;display:flex;align-items:center;gap:6px 22px;padding:12px var(--pad);background:linear-gradient(#111e,#1110);font:500 14px "Golos Text",sans-serif;text-transform:lowercase;flex-wrap:wrap}
+nav.top a{color:var(--paper);text-decoration:none;opacity:.75}nav.top a:hover,nav.top a.on{opacity:1;color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+nav.top .logo{font:700 18px Oswald,sans-serif;text-transform:uppercase;opacity:1;margin-right:auto}
+@media(max-width:900px){nav.top a:not(.logo){display:none}nav.top.open a{display:block}#burger{display:block!important}}
+#burger{display:none;all:unset;cursor:pointer;font:700 15px Oswald,sans-serif;text-transform:uppercase;padding:8px 12px;background:var(--red)}
+#rec{position:fixed;right:22px;bottom:22px;z-index:85;width:84px;height:84px;border-radius:50%;border:0;background:radial-gradient(circle,var(--red) 0 12px,#111 13px 26px,#222 27px 29px,#111 30px);animation:spin 8s linear infinite;box-shadow:0 6px 20px #000a}
+#rec span{position:absolute;inset:0;display:grid;place-items:center;font:700 11px Oswald,sans-serif;color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tear{position:absolute;left:0;right:0;height:60px;background:var(--paper);clip-path:polygon(0 40%,4% 55%,7% 30%,12% 50%,16% 35%,21% 60%,26% 38%,30% 52%,35% 28%,40% 55%,45% 40%,50% 62%,55% 35%,60% 50%,64% 30%,69% 58%,74% 40%,79% 55%,84% 32%,88% 52%,93% 38%,97% 56%,100% 42%,100% 100%,0 100%);z-index:4}
+.pol{position:relative;background:#f2efe8;padding:12px 12px 44px;box-shadow:0 14px 30px rgba(0,0,0,.55);margin:0}
+.pol::before{content:"";position:absolute;left:50%;top:-13px;width:100px;height:28px;margin-left:-50px;background:rgba(233,228,218,.55);transform:rotate(-3deg);z-index:2}
+.pol figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 26px Caveat,cursive;color:var(--ink)}
+.slot{position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.slot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);display:block}
+.slot.cut{overflow:visible}.slot.cut img{object-fit:contain}
+.slot .ph{width:100%;height:100%;min-height:120px;display:grid;place-items:center;text-align:center;padding:12px;border:2px dashed rgba(189,182,171,.6);color:var(--soft);font:500 14px/1.3 "Golos Text",sans-serif;background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 8px,transparent 8px 16px)}
+.pol .slot .ph{border-color:#9b958c;color:#6c665e;background:#dcd7cd}
+.slot .ph b{display:block;font:700 24px Oswald,sans-serif}
+.slot .edit{position:absolute;top:6px;right:6px;z-index:5;display:none;gap:4px}
+.slot .edit span{background:rgba(0,0,0,.75);color:#fff;font:500 12px "Golos Text",sans-serif;padding:4px 8px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:0;font:700 20px Oswald,sans-serif;text-transform:uppercase;padding:12px 26px;min-height:50px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn.dark{background:var(--ink);box-shadow:5px 5px 0 var(--red)}
+.voice{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#e1dcd2;max-width:62ch}
+.voice::before{content:"Наполеон: ";color:var(--red);font-weight:700}
+p.tag{display:inline-block;margin:0 0 14px;font:700 14px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;background:#141010;color:#f1e8d6;padding:6px 12px;border-left:5px solid var(--red)}
+section{position:relative;padding:clamp(70px,9vw,130px) var(--pad)}
+.in{max-width:1320px;margin:0 auto;position:relative}
+[data-par]{will-change:transform}
+</style>
+<div id="load"><div><b id="pct">10%</b><span>Ищем ферму, где все равны…</span></div></div>
+<nav class="top" id="nav">
+  <a class="logo" href="#top">Внутри Наполеона</a>
+  <a href="#plan">план</a><a href="#p1">1 · события</a><a href="#p2">2 · кто есть кто</a><a href="#p3">3 · обсуждаем</a><a href="#p4">4 · kahoot</a><a href="#final">финал</a>
+  <button id="burger" aria-expanded="false">Меню</button>
+</nav>
+<style>
+#tmr{position:fixed;right:18px;bottom:116px;z-index:85;transition:opacity .3s,transform .3s;display:flex;align-items:center;gap:6px;background:#141010ee;padding:6px;border-radius:30px;box-shadow:0 6px 20px #000a}
+#tmr button{all:unset;cursor:pointer;min-width:40px;height:40px;border-radius:20px;display:grid;place-items:center;font:700 15px Oswald,sans-serif;color:#f1e8d6;padding:0 10px}
+#tmr button:hover{background:#333}
+#tmr .lbl{font:700 13px Oswald,sans-serif;text-transform:uppercase;color:#bdb6ab;padding:0 6px 0 10px}
+#tmr .t{font:700 22px Oswald,sans-serif;color:#fff;min-width:64px;text-align:center;display:none}
+#tmr.run .t{display:block}#tmr.run .lbl{display:none}
+#tmr:not(.run):not(:hover):not(:focus-within) button{display:none}
+#tmr:not(.run):not(:hover):not(:focus-within) .lbl{padding:6px 10px}
+#tmr.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+#tmr.end{animation:flash .5s 6}
+@keyframes flash{50%{background:var(--red)}}
+</style>
+<div id="tmr" class="hide" aria-label="Таймер обсуждения"><span class="lbl">Таймер</span><span class="t" id="tT" aria-live="polite"></span><button data-m="1">1 мин</button><button data-m="2">2</button><button data-m="3">3</button><button id="tStop" aria-label="Остановить таймер">✕</button></div>
+<button id="rec" aria-label="Наверх"><span>наверх</span></button>
+
+<!-- ОБЛОЖКА -->
+<style>
+@property --ray{syntax:"<angle>";inherits:false;initial-value:0deg}
+#top{position:relative;min-height:100vh;padding:0;overflow:hidden;background:#9c231c}
+#top .rays{position:absolute;inset:-20%;background:repeating-conic-gradient(from var(--ray) at 62% 78%,#c4342b 0 6deg,#a3261e 6deg 12deg);animation:rays 90s linear infinite}
+@keyframes rays{to{--ray:360deg}}
+#top .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 75%,transparent 30%,rgba(20,8,6,.55) 100%)}
+#top .title{position:absolute;left:var(--pad);top:clamp(96px,15vh,150px);z-index:4;transform:rotate(-4deg);transform-origin:left bottom}
+#top h1{font:400 clamp(52px,9.5vw,160px)/.9 "Russo One","Arial Black",sans-serif;text-transform:uppercase;color:#f1e8d6;-webkit-text-stroke:2px #141010;
+  text-shadow:2px 2px 0 #141010,4px 4px 0 #141010,6px 6px 0 #141010,8px 8px 0 #141010,10px 10px 0 #141010,12px 12px 0 #141010,14px 14px 0 #141010}
+#top .sub{display:inline-block;margin:28px 0 0;background:#141010;color:#f1e8d6;font:700 clamp(16px,1.8vw,24px) Oswald,sans-serif;text-transform:uppercase;padding:8px 16px;transform:rotate(1deg)}
+#top .sub span{color:#ff5a4e}
+#top .scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:3;display:block}
+#top .blades{transform-origin:1310px 292px;animation:fan 6s linear infinite}
+@keyframes fan{to{transform:rotate(360deg)}}
+#top .barn:hover .later{opacity:1}
+#top .later{opacity:.0;transition:opacity .6s}
+#top.seen .later{opacity:1;transition-delay:2.2s;transition-duration:1.2s}
+#top .farm{position:absolute;right:-2vw;bottom:0;width:min(1150px,76vw);aspect-ratio:1672/941;z-index:3}
+#top .farm img{width:100%;height:100%;display:block;filter:contrast(1.1) drop-shadow(0 0 1px #141010)}
+#top .wall{position:absolute;left:5.5%;top:56%;width:57%;height:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:skewY(-1deg);text-align:center;pointer-events:none}
+#top .wall span{font:700 clamp(22px,4.2vw,68px)/1 Caveat,cursive;color:#f6f1e6;text-shadow:0 2px 0 #3a2c25;mix-blend-mode:normal}
+#top .wall em{font:700 clamp(16px,2.6vw,42px)/1.1 Caveat,cursive;font-style:normal;color:#f3c64a;opacity:0;transition:opacity 1.2s 2.4s;text-shadow:0 2px 0 #3a2c25}
+#top.seen .wall em{opacity:1}
+#top .ground{position:absolute;left:0;right:0;bottom:0;height:5%;background:#262525;z-index:3}
+@media(max-width:700px){#top .farm{width:165vw;right:-45vw}}
+#top .scroll{position:absolute;right:calc(var(--pad) + 110px);bottom:28px;z-index:5;font:700 30px Caveat,cursive;color:#f1e8d6;animation:bob 1.6s ease-in-out infinite;margin:0}
+@keyframes bob{50%{transform:translateY(10px)}}
+#top .meta{position:absolute;left:var(--pad);bottom:14px;z-index:5;color:#b7aaa0;font-size:14px;margin:0;max-width:60%}
+@media(max-width:700px){#top .scroll,#top .meta{display:none}#top .scene{width:230%;max-width:none;left:-62%}}
+</style>
+<header id="top">
+  <div class="rays" data-par="60"></div><div class="vig"></div>
+  <div class="title">
+    <h1>Скотный<br>двор</h1>
+    <p class="sub">Внутри Наполеона · <span>история о том, как ферма вырастила диктатора</span></p>
+  </div>
+  <div class="farm" data-par="-30">
+    <img src="img/farm-cover.webp" alt="Амбар и ветряк на холме">
+    <div class="wall"><span>Все животные равны</span><em>но некоторые — равнее</em></div>
+  </div>
+  <div class="ground"></div>
+  <p class="scroll">листайте вниз ↓</p>
+  <p class="meta">Джордж Оруэлл · «Скотный двор» · перевод Л. Беспаловой · игра книжного клуба · очков нет, отвечаем вслух</p>
+</header>
+
+<style>
+.part{position:relative;background:var(--red);color:#fff;padding:clamp(50px,7vw,90px) var(--pad);overflow:hidden}
+.part::before,.part::after{content:"";position:absolute;left:0;right:0;height:26px;background:var(--bg);clip-path:polygon(0 0,100% 0,100% 40%,96% 70%,91% 35%,86% 75%,80% 40%,74% 70%,68% 30%,62% 65%,56% 35%,50% 72%,44% 38%,38% 68%,32% 30%,26% 70%,20% 42%,14% 74%,8% 36%,3% 66%,0 40%)}
+.part::before{top:-1px}.part::after{bottom:-1px;transform:scaleY(-1)}
+.part .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.part .num{font:700 clamp(90px,14vw,200px)/.8 Oswald,sans-serif;color:#141010;opacity:.85}
+.part small{font:700 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#ffd9d4}
+.part h2{color:#fff;font-size:clamp(40px,6vw,90px)}
+.part p{margin:12px 0 0;max-width:60ch;font-size:clamp(16px,1.5vw,19px);color:#ffe9e5}
+</style>
+<!-- ПЛАН ВСТРЕЧИ -->
+<style>
+#plan{background:var(--paper);color:var(--ink);padding:clamp(40px,6vw,80px) var(--pad)}
+#plan h2{color:var(--ink);font-size:clamp(36px,5vw,70px)}
+#plan .lead{margin:12px 0 0;max-width:62ch;color:#4a443f}
+#plan .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px}
+#plan a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border-top:6px solid var(--ink);padding-top:12px;transition:border-color .2s}
+#plan a:hover{border-color:var(--red)}
+#plan a b{font:700 clamp(40px,4vw,60px)/1 Oswald,sans-serif;color:var(--red)}
+#plan a span{font:700 20px/1.1 Oswald,sans-serif;text-transform:uppercase}
+#plan a small{color:#5a534d;font-size:15px}
+#plan .bar{display:flex;height:12px;margin-top:26px;border:2px solid var(--ink)}
+#plan .bar i{display:block;height:100%}
+@media(max-width:800px){#plan .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="plan">
+  <div class="in">
+    <h2 class="rv">План встречи <span>· 90 минут</span></h2>
+    <p class="lead rv">Сначала вспоминаем, что случилось на ферме. Потом узнаём, про кого на самом деле эта сказка. Спорим, что из этого взять в школу. И в конце — игра на телефонах.</p>
+    <div class="steps rv">
+      <a href="#p1"><b>35</b><span>1 · События</span><small>плёнка, досье, заповеди, правда или пропаганда</small></a>
+      <a href="#p2"><b>20</b><span>2 · Кто есть кто</span><small>Оруэлл, словарик, карточки-перевёртыши</small></a>
+      <a href="#p3"><b>20</b><span>3 · Обсуждаем</span><small>а вы бы что сделали? пластинка, «возьму в класс»</small></a>
+      <a href="#p4"><b>10</b><span>4 · Kahoot</span><small>играем на скорость</small></a>
+      <a href="#final"><b>5</b><span>Финал</span><small>любимая фраза и следующая книга</small></a>
+    </div>
+    <div class="bar" aria-hidden="true"><i style="width:39%;background:var(--red)"></i><i style="width:22%;background:#141010"></i><i style="width:22%;background:#7a1813"></i><i style="width:11%;background:#f3c64a"></i><i style="width:6%;background:#bdb6ab"></i></div>
+  </div>
+</section>
+
+<div class="part" id="p1"><div class="in"><span class="num">1</span><div><small>Часть первая</small><h2>События книги</h2><p>Вспоминаем, что случилось на ферме: от восстания до окна, за которым уже не отличить свиней от людей.</p></div></div></div>
+
+<!-- ПЛЁНКА -->
+<style>
+#plenka{overflow:hidden}
+#plenka .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 0}
+#plenka .how div{background:#1b1a1a;border-left:5px solid var(--red);padding:12px 16px;font-size:16px;color:#ddd6cb}
+#plenka .how b{display:block;font:700 22px Oswald,sans-serif;color:#fff}
+#pile{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:40px;min-height:190px}
+.pc{all:unset;cursor:pointer;position:relative;background:#f2efe8;padding:8px 8px 36px;box-shadow:0 10px 22px rgba(0,0,0,.5);transition:transform .25s,box-shadow .25s;animation:pop .35s}
+.pc:nth-child(odd){transform:rotate(-3deg)}.pc:nth-child(even){transform:rotate(3deg)}
+.pc:hover{transform:rotate(0) translateY(-8px) scale(1.04);box-shadow:0 16px 30px rgba(0,0,0,.6)}
+.pc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.pc span{position:absolute;left:6px;right:6px;bottom:6px;font:700 17px/1.05 Caveat,cursive;color:var(--ink);text-align:center}
+.pc.gone{visibility:hidden}
+#pile .empty{grid-column:1/-1;display:grid;place-items:center;border:2px dashed #555;color:var(--soft);font:700 26px Caveat,cursive;min-height:150px}
+#film{margin:46px calc(-1*var(--pad)) 0;background:#0c0b0b;padding:44px var(--pad);position:relative;box-shadow:0 20px 40px rgba(0,0,0,.6);transform:rotate(-1deg)}
+#film::before,#film::after{content:"";position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,transparent 0 16px,#e9e4da 16px 34px,transparent 34px 52px);opacity:.75}
+#film::before{top:13px}#film::after{bottom:13px}
+#track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;max-width:1320px;margin:0 auto}
+.sl{all:unset;position:relative;display:flex;flex-direction:column;gap:6px;cursor:default}
+.sl .box{aspect-ratio:4/3;border:2px dashed #4a4644;display:grid;place-items:center;font:700 54px Oswald,sans-serif;color:#3a3634;overflow:hidden}
+.sl.full{cursor:pointer}.sl.full .box{border:0}
+.sl img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);animation:pop .3s}
+.sl span{min-height:2.5em;font-size:13px;line-height:1.25;color:#d8d2c7;text-align:center}
+.sl i{position:absolute;top:-14px;left:-8px;z-index:3;width:40px;height:40px;border-radius:50%;background:#e9e4da;color:var(--ink);font:700 22px/40px Oswald,sans-serif;text-align:center;font-style:normal}
+.sl.ok .box{outline:4px solid #7fd17f}.sl.ok i{background:#7fd17f}
+.sl.bad .box{outline:4px solid var(--red)}.sl.bad i{background:var(--red);color:#fff}
+.sl.next .box{border-color:#f3c64a;color:#f3c64a}
+#plenka .ctl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:34px}
+#ordMsg{color:var(--soft);font-size:18px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(max-width:900px){#pile,#track{grid-template-columns:repeat(3,minmax(0,1fr))}#plenka .how{grid-template-columns:1fr}}
+</style>
+<section id="plenka">
+  <div class="in">
+    <h2 class="rv">Когда я ещё<br><span>не был вождём</span></h2>
+    <p class="voice rv" style="margin-top:22px">Я никогда не спорил на собраниях. Я ждал. Пока Обвал говорил о мельнице, я растил щенков. Пока все работали, я считал голоса.</p>
+    <div class="how rv"><div><b>1. Вспомните</b>Шесть кадров из книги перепутались. Что было раньше, что позже?</div><div><b>2. Нажимайте</b>на кадры по порядку событий — они переедут на плёнку.</div><div><b>3. Ошиблись?</b>Нажмите на кадр на плёнке — он вернётся наверх. Потом «Проверить».</div></div>
+    <div id="pile"></div>
+  </div>
+  <div id="film"><div id="track"></div></div>
+  <div class="in ctl"><button class="btn" id="ordCheck">Проверить</button><button class="btn dark" id="ordShow">Показать ответ</button><button class="btn dark" id="ordReset">Сначала</button><span id="ordMsg" aria-live="polite"></span></div>
+</section>
+
+<!-- ПСЫ -->
+<style>
+#psy{overflow:hidden;min-height:90vh}
+#psy .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+#psy .dogs{height:clamp(260px,34vw,540px);transform:translateX(calc((1 - var(--v,0)) * -70vw));transition:transform .1s linear}
+#psy .dogs:hover img{animation:growl .12s linear 6}
+@keyframes growl{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+#psy h2{text-align:right;font-size:clamp(40px,5.6vw,92px)}
+#psy .stage{font-size:clamp(30px,3vw,42px);transform:rotate(-3deg);text-align:right;margin:20px 0}
+#talk ul{margin:0;padding:18px 24px;background:var(--paper);color:var(--ink);list-style:none;display:none;gap:10px;font-size:18px}
+#talk.open ul{display:grid;animation:fadeup .5s}#talk.open .btn{display:none}
+#talk li::before{content:"— "}
+@media(max-width:760px){#psy .grid{grid-template-columns:1fr}#psy h2,#psy .stage{text-align:left}}
+</style>
+<section id="psy">
+  <div class="in grid">
+    <div class="slot cut dogs" data-img="09" data-name="Собаки" id="dogs"></div>
+    <div>
+      <h2 class="rv">Всё изменилось,<br>когда <span>я взял их…</span></h2>
+      <p class="voice rv" style="margin-top:24px">Девять щенков. Я забрал их сразу после рождения и сказал, что сам займусь их воспитанием. Их никто не видел — до того самого собрания.</p>
+      <p class="stage hand">мой первый выход на «сцену»</p>
+      <div id="talk"><button class="btn">Поговорим</button><ul><li>Почему никто не спросил, куда делись щенки?</li><li>Каким вырастет ребёнок, которого воспитывают втайне от всех?</li><li>Когда страх начинает работать вместо доводов?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ТЕПЕРЬ ВСЕ МОЛЧАТ -->
+<style>
+#molchat{text-align:center;padding-bottom:0;overflow:hidden}
+#molchat .lead{color:var(--soft);margin:16px auto 0;max-width:60ch}
+#faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:50px calc(-1*var(--pad)) 0}
+.f{all:unset;position:relative;cursor:pointer;display:block;min-height:clamp(420px,46vw,620px)}
+.f .tri{position:absolute;left:-12%;right:-12%;bottom:0;height:72%;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%);transition:filter .3s}
+.f:hover .tri{filter:brightness(1.15)}
+.f .slot{position:absolute;left:12%;right:12%;top:0;height:46%;z-index:2;transition:transform .4s}
+.f:hover .slot{transform:translateY(-12px) rotate(-2deg)}
+.f .x{position:absolute;left:18%;right:18%;top:4%;z-index:3;pointer-events:none}
+.f .x path{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .5s}
+.f.open .x path{stroke-dashoffset:0}.f.open .x path+path{transition-delay:.25s}
+.f h3{position:absolute;left:0;right:0;top:50%;font-size:clamp(22px,3vw,40px);z-index:2}
+.f h3 small{display:block;font:500 clamp(13px,1.2vw,17px) "Golos Text",sans-serif;text-transform:none;color:#f1d4d0;margin-top:4px}
+.f p{position:absolute;left:12%;right:12%;top:64%;margin:0;font-size:clamp(13px,1.2vw,17px);line-height:1.4;color:#fff;z-index:2}
+.f .a{display:none}.f.open .a{display:block;animation:fadeup .5s}.f.open .q{display:none}
+.f .q{font:700 clamp(20px,2vw,28px) Caveat,cursive;color:#fbe9e6}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:760px){#faces{grid-template-columns:repeat(2,minmax(0,1fr))}.f{min-height:430px}}
+</style>
+<section id="molchat">
+  <h2 class="rv">Теперь все <span>молчат</span></h2>
+  <p class="lead rv">Те, кто стоял у меня на пути. Угадайте вслух, что стало с каждым, — и нажмите на портрет.</p>
+  <div id="faces"></div>
+</section>
+
+<!-- ДОСЬЕ -->
+<style>
+#delo{background:#2d2b2a;overflow:hidden}
+#delo .wanted{position:absolute;left:-1vw;top:40px;font:700 clamp(110px,20vw,320px)/.85 Oswald,sans-serif;color:var(--red);opacity:.92;text-transform:uppercase;white-space:nowrap}
+#delo .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;position:relative;padding-top:clamp(60px,8vw,140px)}
+#delo .pol{transform:rotate(-4deg)}#delo .pol .slot{aspect-ratio:4/5}
+#delo h3{font-size:clamp(28px,3vw,42px);margin-bottom:16px}
+#delo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:clamp(16px,1.4vw,19px);align-items:baseline}
+#delo dt{font-weight:700;white-space:nowrap}
+#delo dt i{font:700 15px Oswald,sans-serif;color:var(--red);margin-right:10px;font-style:normal}
+#delo dd{margin:0}
+.rd{all:unset;cursor:pointer;background:#0d0c0c;color:transparent;border-radius:2px;padding:0 6px;transition:background .4s,color .4s;user-select:none}
+.rd:hover{background:#3b1513}.rd.open{background:transparent;color:#e1dcd2;cursor:default}
+#delo .acc{margin-top:26px;border-top:2px solid #4a4644;padding-top:18px;font-size:clamp(17px,1.5vw,21px)}
+#delo .tip{font-size:30px;transform:rotate(-2deg);margin:26px 0 0}
+#delo .stamp{display:inline-block;border:5px solid var(--red);color:var(--red);font:700 34px Oswald,sans-serif;text-transform:uppercase;padding:4px 18px;transform:rotate(-9deg) scale(2.2);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s;margin-top:20px}
+#delo .stamp.seen{opacity:.9;transform:rotate(-9deg) scale(1)}
+@media(max-width:760px){#delo .grid{grid-template-columns:1fr}}
+</style>
+<section id="delo">
+  <div class="wanted" data-parx="160">Розыск</div>
+  <div class="in grid">
+    <figure class="pol rv"><div class="slot" data-img="01" data-name="Наполеон"></div><figcaption>товарищ Наполеон</figcaption></figure>
+    <div>
+      <h3 class="rv">Характеристика:</h3>
+      <dl id="dossier" class="rv"></dl>
+      <div class="acc rv"><h3>Обвиняется:</h3><button class="rd">Обещал, что никто не будет ничьим хозяином, — и стал новым Джонсом.</button></div>
+      <p class="tip hand">угадайте строчку — потом нажмите на чёрную полосу</p>
+      <div class="stamp" id="stamp">Дело №1</div>
+    </div>
+  </div>
+</section>
+
+<!-- ВЫ САМИ -->
+<style>
+#vyrastili{min-height:100vh;overflow:hidden;padding-bottom:0}
+#vyrastili .splat{position:absolute;right:-12vw;top:-10vw;width:72vw;max-width:1100px;color:var(--red);transform:scale(calc(.6 + var(--v,0)*.5));transform-origin:70% 30%;pointer-events:none}
+#vyrastili .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:start;position:relative;z-index:3}
+#vyrastili .vote{font-size:clamp(26px,2.5vw,36px);transform:rotate(2deg);color:#fff;margin:18px 0 0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 20px}
+.tabs button{all:unset;cursor:pointer;font:700 22px Oswald,sans-serif;text-transform:uppercase;padding:8px 18px;border:2px solid #5a5553;color:var(--soft);transition:background .2s}
+.tabs button:hover{border-color:var(--paper)}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+#raiseQ{font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin-top:18px}
+#stack{position:relative;height:clamp(340px,36vw,500px);cursor:pointer}
+#stack .pol{position:absolute;inset:0 6% auto 6%;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+#stack .pol .slot{aspect-ratio:1}
+#stack .pol.away{transform:translate(120%,-30%) rotate(30deg)!important;opacity:0}
+#stack .tap{position:absolute;right:0;bottom:-30px;font-size:26px}
+#vyrastili .farm{position:relative;height:clamp(200px,26vw,400px);margin:30px calc(-1*var(--pad)) 0;z-index:1}
+#vyrastili .farm img{object-position:center bottom;filter:grayscale(1) brightness(.55) contrast(1.1)}
+@media(max-width:760px){#vyrastili .grid{grid-template-columns:1fr}}
+</style>
+<section id="vyrastili">
+  <svg class="splat" viewBox="0 0 400 300" aria-hidden="true"><g fill="currentColor"><path d="M120 40 C200 0 330 30 360 110 C390 190 300 260 210 250 C120 240 40 200 50 130 C55 80 80 60 120 40Z"/><circle cx="60" cy="250" r="14"/><circle cx="30" cy="210" r="7"/><circle cx="370" cy="260" r="10"/><circle cx="100" cy="280" r="5"/><circle cx="20" cy="160" r="9"/></g></svg>
+  <div class="in grid">
+    <div>
+      <h2 class="rv"><span>Вы сами</span><br>вырастили меня.</h2>
+      <p class="vote hand">голосуем: кто помог мне больше всех?</p>
+      <div class="tabs" role="tablist" id="raiseTabs"></div>
+      <p class="voice" id="raiseText"></p>
+      <p class="hand" id="raiseQ"></p>
+    </div>
+    <div id="stack" title="Нажмите, чтобы перелистнуть"><p class="tap hand">нажмите на фото →</p></div>
+  </div>
+  <div class="slot farm" data-img="10" data-name="Ферма-панорама" data-par="-50"></div>
+</section>
+
+<!-- ПРАВДА ИЛИ СТУКАЧ -->
+<style>
+#pravda{background:#2d2b2a}
+#pravda .lead{color:var(--soft);margin:14px 0 0}
+#tf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px;margin-top:40px}
+.c{perspective:1000px;min-height:250px}
+.c .inr{position:relative;height:100%;min-height:250px;transition:transform .7s;transform-style:preserve-3d}
+.c.open .inr{transform:rotateY(180deg)}
+.c .side{position:absolute;inset:0;backface-visibility:hidden;background:var(--paper);color:var(--ink);padding:24px;display:flex;flex-direction:column;box-shadow:6px 6px 0 #0d0c0c}
+.c .back{transform:rotateY(180deg)}
+.c p{margin:0;font-size:19px;line-height:1.35;font-weight:500;flex:1}
+.c .bs{display:flex;gap:10px;margin-top:14px}
+.c .bs button{all:unset;cursor:pointer;flex:1;text-align:center;font:700 18px Oswald,sans-serif;text-transform:uppercase;padding:10px;border:3px solid var(--ink)}
+.c .bs button:last-child{border-color:var(--red);color:var(--red)}
+.c .bs button:hover{background:#fff}
+.c .st{align-self:flex-start;font:700 30px Oswald,sans-serif;text-transform:uppercase;border:4px solid;padding:2px 12px;transform:rotate(-6deg);margin-bottom:14px}
+.c .st.t{color:var(--ink)}.c .st.f{color:var(--red)}
+.c .ex{font-size:16px;line-height:1.4;color:#3e3936}
+.c .you{font:700 22px Caveat,cursive;color:var(--red);margin-top:8px}
+</style>
+<section id="pravda">
+  <div class="in">
+    <h2 class="rv">Правда или <span>Стукач?</span></h2>
+    <p class="lead rv">Так было в книге — или это Стукач рассказал животным? Решайте вместе, потом нажимайте: карточка перевернётся.</p>
+    <div id="tf"></div>
+  </div>
+</section>
+
+<!-- СТЕНА АМБАРА -->
+<style>
+#zapovedi{background:#7a1813;overflow:hidden}
+#zapovedi .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:36px}
+#zapovedi .wall{position:relative;background:#2a1a16 repeating-linear-gradient(90deg,transparent 0 118px,#1c110e 118px 122px);padding:clamp(24px,3vw,40px);box-shadow:10px 10px 0 #141010;min-height:420px}
+#zapovedi ol{margin:0;padding-left:1.6em;font:500 clamp(22px,2.2vw,30px)/1.35 Caveat,cursive;color:#f4efe4}
+#zapovedi li{margin:4px 0;transition:opacity .5s}
+#zapovedi ins{text-decoration:none;color:#f3c64a}
+#zapovedi .one{display:none;font:700 clamp(30px,3.2vw,46px)/1.15 Caveat,cursive;color:#f4efe4;text-align:center;padding:40px 10px}
+#zapovedi .one ins{display:block}
+#zapovedi.done ol{display:none}#zapovedi.done .one{display:block;animation:fadeup .8s}
+.zq{background:var(--paper);color:var(--ink);padding:18px 22px;margin-bottom:16px;box-shadow:6px 6px 0 #141010}
+.zq small{font:700 13px Oswald,sans-serif;text-transform:uppercase;color:var(--red)}
+.zq p{margin:4px 0 10px;font-size:18px}
+.zq button{all:unset;cursor:pointer;font:700 17px Oswald,sans-serif;text-transform:uppercase;padding:8px 16px;background:var(--ink);color:var(--paper)}
+.zq .a{display:none;font-size:16px;color:#3e3936;margin:10px 0 0}
+.zq.open .a{display:block;animation:fadeup .4s}.zq.open button{display:none}
+@media(max-width:760px){#zapovedi .grid{grid-template-columns:1fr}}
+</style>
+<section id="zapovedi">
+  <div class="in">
+    <h2 class="rv">Стена <span style="color:#f3c64a">амбара</span></h2>
+    <p class="rv" style="color:#f1d4d0;max-width:64ch;margin:14px 0 0">Главный трюк свиней: они не отменяют заповеди, а тихо дописывают к ним пару слов. Прочитайте семь заповедей. Потом угадайте, что дописали, — и нажмите.</p>
+    <div class="grid">
+      <div class="wall"><ol id="law"></ol><div class="one">Все животные равны,<ins>но некоторые животные равнее других.</ins></div></div>
+      <div id="zqs"></div>
+    </div>
+  </div>
+</section>
+
+<div class="part" id="p2"><div class="in"><span class="num">2</span><div><small>Часть вторая</small><h2>Параллели с реальностью</h2><p>Под сказкой о ферме — история настоящей страны. Кто за кем стоит и что хотел сказать Оруэлл.</p></div></div></div>
+
+<!-- ОРУЭЛЛ И СЛОВАРИК -->
+<style>
+#oruell .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);margin-top:36px}
+#oruell .tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--red)}
+#oruell .tl li{position:relative;padding:0 0 22px 26px}
+#oruell .tl li::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+#oruell .tl b{display:block;font:700 26px/1 Oswald,sans-serif;color:var(--red)}
+#oruell .tl span{color:#ddd6cb}
+#oruell .terms{display:grid;gap:14px}
+#oruell .term{all:unset;cursor:pointer;display:block;background:var(--paper);color:var(--ink);padding:16px 20px;box-shadow:6px 6px 0 #0b0a0a}
+#oruell .term b{font:700 24px Oswald,sans-serif;text-transform:uppercase}
+#oruell .term i{font-style:normal;float:right;font:700 22px Caveat,cursive;color:var(--red)}
+#oruell .term p{display:none;margin:8px 0 0;font-size:16px}
+#oruell .term.open p{display:block;animation:fadeup .4s}#oruell .term.open i{display:none}
+#oruell h3{font-size:30px;margin-bottom:18px}
+@media(max-width:760px){#oruell .grid{grid-template-columns:1fr}}
+</style>
+<section id="oruell">
+  <div class="in">
+    <h2 class="rv">Кто такой <span>Оруэлл</span></h2>
+    <p class="rv" style="color:var(--soft);max-width:62ch;margin:14px 0 0">Чтобы понять сказку, нужно понять, почему её написал англичанин, который сам считал себя социалистом.</p>
+    <div class="grid">
+      <div><h3>Пять дат</h3><ul class="tl rv">
+        <li><b>1903</b><span>Эрик Артур Блэр родился в Индии, в семье британского чиновника. «Джордж Оруэлл» — его псевдоним.</span></li>
+        <li><b>1936–1937</b><span>Воевал в Испании против фашистов, был ранен. Увидел, как союзники по борьбе преследуют друг друга, — и перестал верить красивым лозунгам.</span></li>
+        <li><b>1943–1944</b><span>Пишет «Скотный двор». Британия воюет вместе с СССР, и несколько издателей отказываются печатать книгу.</span></li>
+        <li><b>1945</b><span>Повесть наконец выходит — и становится мировой классикой.</span></li>
+        <li><b>1949</b><span>Выходит роман «1984» — про государство, которое следит за каждым. Через полгода Оруэлла не стало.</span></li>
+      </ul></div>
+      <div><h3>Словарик: нажмите на слово</h3><div class="terms" id="terms"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- КОГО ИМЕЛ В ВИДУ АВТОР -->
+<style>
+#kogo{background:#1d1b1b;overflow:hidden}
+#kogo .lead{color:var(--soft);max-width:64ch;margin:16px 0 0}
+#al{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px;margin-top:44px}
+.k{perspective:1200px;height:480px;cursor:pointer}
+.k .inr{position:relative;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.k.open .inr{transform:rotateY(180deg)}
+.k .side{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden;box-shadow:6px 6px 0 #0b0a0a}
+.k .fr{background:var(--paper);color:var(--ink)}
+.k .fr .slot{flex:1;background:#dcd7cd}
+.k .fr .slot.cut img{object-fit:contain;padding:10px}
+.k .fr .big{flex:1;display:grid;place-items:center;background:var(--red);color:#fff;font:700 160px/1 Oswald,sans-serif;text-transform:uppercase;text-align:center;padding:20px}
+.k .fr .cap{padding:14px 18px 16px;border-top:3px solid var(--ink)}
+.k .fr h3{font-size:30px}
+.k .fr .hint{font:700 22px Caveat,cursive;color:var(--red)}
+.k .bk{transform:rotateY(180deg);background:#141212;color:var(--paper);border:3px solid var(--red)}
+.k .bk .slot{height:46%;flex:none}
+.k .bk .txt{padding:14px 18px;overflow:auto}
+.k .bk .who{font:700 13px Oswald,sans-serif;text-transform:uppercase;color:#ff6a5e;letter-spacing:.02em}
+.k .bk h3{font-size:clamp(19px,1.6vw,23px);margin:4px 0 8px;hyphens:auto;overflow-wrap:break-word}
+.k .bk p{margin:0;font-size:15px;line-height:1.45;color:#ddd6cb}
+.k:hover .fr{box-shadow:9px 9px 0 var(--red)}
+#kogo .ctl{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
+#kogo .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:70px}
+#kogo .idea{border-top:4px solid var(--red);padding-top:16px}
+#kogo .idea b{display:block;font:700 26px/1.1 Oswald,sans-serif;text-transform:uppercase;margin-bottom:8px}
+#kogo .idea p{margin:0;color:#d6cfc4}
+</style>
+<section id="kogo">
+  <div class="in">
+    <h2 class="rv">Кого имел<br><span>в виду автор</span></h2>
+    <p class="lead rv">Оруэлл писал «Скотный двор» в 1943–1944 годах. Под сказкой о ферме спрятана история русской революции и того, во что она превратилась. Угадайте, кто стоит за героем, — и переверните карточку.</p>
+    <div id="al"></div>
+    <div class="ctl"><button class="btn" id="alAll">Открыть все</button><button class="btn dark" id="alNone">Закрыть все</button></div>
+    <div class="ideas">
+      <div class="idea rv"><b>Власть без контроля</b><p>Свиньи начинали с мечты о равенстве. Но когда никто не может проверить и остановить власть, она служит уже только себе.</p></div>
+      <div class="idea rv"><b>Слова как оружие</b><p>Заповеди переписывают, прошлое «уточняют», цифры растут. Кто не умеет читать и проверять, тот не может и возразить.</p></div>
+      <div class="idea rv"><b>Не только про СССР</b><p>Оруэлл показал механизм, а не одну страну: так может случиться везде, где все слишком заняты работой, чтобы читать стену.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="part" id="p3"><div class="in"><span class="num">3</span><div><small>Часть третья</small><h2>Обсуждаем</h2><p>А что бы сделали вы? И что из этого взять в свой будущий класс?</p></div></div></div>
+
+<!-- ЗАМЕТКИ -->
+<style>
+#zametki{background:#1f1e1e}
+#zametki .nb{position:relative;max-width:1150px;margin:0 auto;background:#efe9dc repeating-linear-gradient(transparent 0 45px,#b9c8d6 45px 47px);color:#22324a;padding:clamp(30px,4vw,56px) clamp(20px,4vw,60px) 40px clamp(70px,9vw,130px);transform:rotate(-1deg);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#zametki .nb::before{content:"";position:absolute;left:clamp(52px,7vw,96px);top:0;bottom:0;width:3px;background:#d98b84}
+#zametki .nb::after{content:"";position:absolute;left:clamp(14px,2vw,30px);top:30px;bottom:30px;width:24px;background:radial-gradient(circle,#1f1e1e 8px,transparent 9px) 0 0/24px 60px repeat-y}
+#zametki h2{font-size:clamp(40px,5vw,66px);color:var(--ink)}
+#zametki .sub{font:700 clamp(24px,2.4vw,32px) Caveat,cursive;margin:6px 0 20px}
+.n{font:500 clamp(22px,2.3vw,30px)/1.3 Caveat,cursive;margin-bottom:22px;clip-path:inset(0 100% 0 0);transition:clip-path 1.4s ease}
+.n.seen{clip-path:inset(0 0 0 0)}
+.n b{color:var(--red)}
+.n button{all:unset;cursor:pointer;font:700 15px "Golos Text",sans-serif;color:var(--red);text-decoration:underline;margin-left:10px}
+.n .a{display:none;font:500 17px/1.45 "Golos Text",sans-serif;color:#3a3a3a;background:rgba(255,255,255,.65);padding:10px 14px;margin-top:6px}
+.n.open .a{display:block;animation:fadeup .4s}.n.open button{display:none}
+.strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+</style>
+<section id="zametki">
+  <div class="nb">
+    <h2>Заметки <span>Стукача</span></h2>
+    <p class="sub">разговоры, которые <span class="strike">надо пресечь</span> лучше не вести · а что бы сделали вы?</p>
+    <div id="notes"></div>
+  </div>
+</section>
+
+<!-- ПЛАСТИНКА -->
+<style>
+#plastinka .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:center;margin-top:40px}
+#vinyl{all:unset;cursor:pointer;aspect-ratio:1;width:100%;max-width:440px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 16%,#111 16.5% 17%,#1b1a1a 17.5% 34%,#0e0d0d 34.5% 35%,#1b1a1a 35.5% 46%,#0e0d0d 46.5% 47%,#1b1a1a 47.5%);box-shadow:0 20px 50px rgba(0,0,0,.6);position:relative;transition:transform 2.2s cubic-bezier(.2,.8,.2,1)}
+#vinyl span{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(16px,1.6vw,22px)/1 Oswald,sans-serif;color:#fff;text-transform:uppercase;text-align:center}
+#plastinka .card{background:var(--paper);color:var(--ink);padding:clamp(26px,3vw,44px);box-shadow:10px 10px 0 var(--red);min-height:220px;display:flex;align-items:center}
+#wq{margin:0;font:700 clamp(26px,2.8vw,40px)/1.2 Oswald,sans-serif}
+#plastinka .ctl{display:flex;gap:18px;align-items:center;margin-top:30px;flex-wrap:wrap}
+#wleft{color:var(--soft)}
+@media(max-width:760px){#plastinka .grid{grid-template-columns:1fr}#vinyl{max-width:280px;margin:0 auto}}
+</style>
+<section id="plastinka">
+  <div class="in">
+    <h2 class="rv">Почему мне<br><span>не стыдно?</span></h2>
+    <p class="rv" style="color:var(--soft);max-width:60ch;margin:16px 0 0">Вопросы, на которые Наполеон не стал бы отвечать. Нажмите на пластинку — отвечает тот, кто сидит слева от ведущей.</p>
+    <div class="grid">
+      <button id="vinyl" aria-label="Крутить пластинку"><span>Скотный<br>двор</span></button>
+      <div><div class="card"><p id="wq">Нажмите на пластинку, чтобы выпал первый вопрос.</p></div>
+      <div class="ctl"><button class="btn" id="spin">Крутить</button><span id="wleft"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ВОЗЬМУ В КЛАСС -->
+<style>
+#vklass{background:var(--paper);color:var(--ink)}
+#vklass h2{color:var(--ink)}
+#vklass .lead{color:#4a443f;max-width:62ch;margin:14px 0 0}
+#vrows{display:grid;gap:12px;margin-top:30px}
+.vr{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 44px;gap:10px}
+.vr input{font:500 18px "Golos Text",sans-serif;padding:12px 14px;border:3px solid var(--ink);background:#fff;color:var(--ink);min-height:50px;width:100%}
+.vr input:focus{outline:none;border-color:var(--red)}
+.vr button{all:unset;cursor:pointer;text-align:center;font:700 22px Oswald,sans-serif;color:var(--red)}
+#vklass .ctl{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px;align-items:center}
+#vMsg{color:#4a443f}
+#vklass .ex{font:700 26px Caveat,cursive;color:var(--red);margin-top:20px}
+@media(max-width:600px){.vr{grid-template-columns:1fr 44px}.vr input:first-child{grid-column:1/-1}}
+</style>
+<section id="vklass">
+  <div class="in">
+    <h2 class="rv">Возьму <span>в класс</span></h2>
+    <p class="lead rv">Каждая записывает одну идею из «Скотного двора», которую возьмёт в свой будущий класс. Одна строчка — одна идея.</p>
+    <p class="ex">например: «каждый урок хоть раз спросить детей: а откуда вы это знаете?»</p>
+    <div id="vrows"></div>
+    <div class="ctl"><button class="btn dark" id="vAdd">+ ещё строчка</button><button class="btn" id="vCopy">Скопировать для Telegram</button><span id="vMsg" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<div class="part" id="p4"><div class="in"><span class="num">4</span><div><small>Часть четвёртая</small><h2>Игра Kahoot</h2><p>Проверим, что запомнилось, — на скорость и с очками.</p></div></div></div>
+
+<!-- KAHOOT -->
+<style>
+#kahoot{background:#141010}
+#kahoot .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:40px}
+#kahoot ol{margin:0;padding:0;list-style:none;display:grid;gap:18px}
+#kahoot li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;font-size:clamp(17px,1.6vw,21px)}
+#kahoot li b{font:700 52px/1 Oswald,sans-serif;color:var(--red)}
+#kahoot .site{display:inline-block;margin-top:6px;font:700 clamp(28px,3vw,40px) Oswald,sans-serif;color:#fff;text-decoration:none;border-bottom:4px solid var(--red)}
+#kahoot .pinbox{background:var(--paper);color:var(--ink);padding:clamp(24px,3vw,40px);box-shadow:10px 10px 0 var(--red);text-align:center}
+#kahoot .pinbox label{display:block;font:700 18px Oswald,sans-serif;text-transform:uppercase;margin-bottom:10px}
+#pin{width:100%;font:700 clamp(48px,7vw,96px)/1.1 Oswald,sans-serif;text-align:center;letter-spacing:.08em;border:0;border-bottom:4px solid var(--ink);background:transparent;color:var(--ink);padding:6px}
+#pin:focus{outline:none;border-color:var(--red)}
+#kahoot .pinbox .hand{font-size:26px;margin:14px 0 0}
+#kahoot .rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:50px}
+#kahoot .round{border:3px solid #3a3533;padding:22px 24px}
+#kahoot .round small{font:700 14px Oswald,sans-serif;text-transform:uppercase;color:var(--red)}
+#kahoot .round h3{font-size:30px;margin:6px 0 8px}
+#kahoot .round p{margin:0;color:var(--soft)}
+@media(max-width:760px){#kahoot .grid{grid-template-columns:1fr}}
+</style>
+<section id="kahoot">
+  <div class="in">
+    <h2 class="rv">Финальная игра:<br><span>Kahoot</span></h2>
+    <p class="rv" style="color:var(--soft);max-width:62ch;margin:16px 0 0">Единственная игра встречи, где есть очки и победитель. Отвечаем быстро — и проверяем, что запомнилось.</p>
+    <div class="grid">
+      <ol class="rv">
+        <li><b>1</b><span>Откройте на телефоне<br><a class="site" href="https://kahoot.it">kahoot.it</a></span></li>
+        <li><b>2</b><span>Введите PIN-код с экрана и своё имя.</span></li>
+        <li><b>3</b><span>Смотрите вопрос на большом экране, а на телефоне жмите цвет ответа. Чем быстрее, тем больше очков.</span></li>
+      </ol>
+      <div class="pinbox rv"><label for="pin">PIN игры</label><input id="pin" inputmode="numeric" autocomplete="off" placeholder="000 000" maxlength="9"><p class="hand">ведущая впишет код, когда запустит игру</p></div>
+    </div>
+    <div class="rounds">
+      <div class="round rv"><small>Раунд 1 · 20 вопросов</small><h3>Параллели с жизнью</h3><p>Кто есть кто в истории — и где «Скотный двор» встречается в школе и в жизни.</p></div>
+      <div class="round rv"><small>Раунд 2 · если останется время · 15 вопросов</small><h3>Что мы поняли</h3><p>Разминка по событиям книги и вопросы о её смысле.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ФИНАЛ -->
+<style>
+#final{padding:0;min-height:100vh;overflow:hidden}
+#final .win{height:min(78vh,780px)}
+#final .win img{object-position:center 40%;animation:flick 6s infinite}
+@keyframes flick{0%,100%{filter:grayscale(1) contrast(1.15) brightness(1)}47%{filter:grayscale(1) contrast(1.15) brightness(1)}48%{filter:grayscale(1) contrast(1.15) brightness(.75)}50%{filter:grayscale(1) contrast(1.15) brightness(1.05)}52%{filter:grayscale(1) contrast(1.15) brightness(.85)}}
+#final .shade{position:absolute;left:0;right:0;top:calc(min(78vh,780px) - 240px);height:240px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+#final .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;padding:0 var(--pad) 100px;margin-top:-140px;position:relative;z-index:2;max-width:1420px;margin-inline:auto}
+#final h2 .tw::after{content:"|";animation:blink 1s steps(1) infinite;color:var(--red)}
+@keyframes blink{50%{opacity:0}}
+#final .next{background:var(--paper);color:var(--ink);padding:26px 30px;transform:rotate(2deg);box-shadow:8px 8px 0 var(--red);align-self:start}
+#final .next h3{font-size:28px;color:var(--red);margin-bottom:8px}
+#final .next p{margin:0 0 10px}
+#final .teaser{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;background:#1b1716;border:3px solid #f3c64a;padding:clamp(18px,2.5vw,32px);box-shadow:10px 10px 0 #0b0a0a;margin-top:30px}
+#final .teaser .slot{aspect-ratio:4/3}
+#final .teaser .slot.warm img{filter:none}
+#final .teaser small{font:700 15px Oswald,sans-serif;text-transform:uppercase;color:#f3c64a}
+#final .teaser h3{font-size:clamp(26px,3vw,40px);margin:6px 0 14px}
+#final .teaser h3 span{color:#f3c64a}
+#final .teaser p{margin:0 0 12px;color:#e3ddd2}
+#final .teaser .hand{color:#f3c64a;font-size:26px}
+@media(max-width:760px){#final .teaser{grid-template-columns:1fr}}
+#final footer{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px solid #444;padding-top:18px}
+@media(max-width:760px){#final .grid{grid-template-columns:1fr;margin-top:-60px}}
+</style>
+<section id="final">
+  <div class="slot win" data-img="17" data-name="Окно: свиньи и люди"></div>
+  <div class="shade"></div>
+  <div class="grid">
+    <div>
+      <h2>Но это только<br><span class="tw" id="tw"></span></h2>
+      <p class="voice" style="margin-top:24px">Они смотрели в окно — со свиньи на человека, с человека на свинью — и уже не могли нас отличить. Признаюсь: я и сам уже не помню, кто из нас кто.</p>
+    </div>
+    <div class="next rv"><h3>Перед тем как уйти</h3><p>Минута на рассказ: ваша любимая фраза из «Скотного двора».</p><p><b>Следующая встреча — 26 декабря:</b> «Рождественская песнь в прозе».</p><p class="hand" style="font-size:30px;color:var(--ink);margin:0">а кто станет новым хозяином фермы?</p></div>
+    <div class="teaser rv">
+      <div class="slot warm" data-img="40" data-name="Анонс: Рождественская песнь"></div>
+      <div class="tx">
+        <small>Следующая встреча · 26 декабря</small>
+        <h3>Чарльз Диккенс<br><span>«Рождественская песнь в прозе»</span></h3>
+        <p>Лондон, канун Рождества. Эбинизер Скрудж — самый скупой человек в городе: праздник для него глупость, а доброта — убыток. Но этой ночью к нему является покойный компаньон Марли, закованный в цепь из денежных ящиков и замков, и предупреждает: придут ещё три духа.</p>
+        <p>За одну ночь Скрудж увидит своё прошлое, настоящее и будущее. Сможет ли он измениться — и можно ли вообще перевоспитать взрослого, который давно решил, что людям верить нельзя?</p>
+        <p class="hand">короткая — всего пять «строф», читается за пару вечеров</p>
+      </div>
+    </div>
+    <footer>Некоммерческий учебный проект книжного клуба по повести Джорджа Оруэлла «Скотный двор» (1945), перевод Л. Беспаловой.<button id="help" hidden style="display:none"></button><a class="sign" href="https://alinauxui.github.io" aria-label="Alina Rys — портфолио"><img src="img/logo.png" alt="ALINA RYS" width="1400" height="262"></a></footer>
+  </div>
+</section>
+
+<style>
+#imgHelp{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.7);display:none;place-items:center;padding:20px}
+#imgHelp.on{display:grid}
+.sign{display:block;width:104px;margin:18px 0 0;padding:7px 0;opacity:.75}.sign:hover{opacity:1}.sign img{display:block;width:100%;height:auto}
+#imgHelp div{background:var(--paper);color:var(--ink);max-width:600px;padding:30px 34px;box-shadow:8px 8px 0 var(--red)}
+#imgHelp h3{font-size:28px;margin-bottom:10px}
+</style>
+<div id="imgHelp" role="dialog" aria-label="Как заменить картинки"><div>
+  <h3>Как заменить картинки</h3>
+  <ul>
+    <li>Пустая рамка с номером: нажмите на неё и выберите файл — или наведите мышь и нажмите Ctrl+V (Cmd+V).</li>
+    <li>Готовую картинку можно заменить: наведите на неё — в углу появится «Заменить».</li>
+    <li>Ваши замены хранятся только в этом браузере. «Вернуть» возвращает встроенную картинку.</li>
+  </ul>
+  <button class="btn" id="helpClose">Понятно</button>
+</div></div>
+<input type="file" id="pick" accept="image/*" hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- картинки ---------- */
+const KEY='af-img-', DEF={};
+['01','02','03','04','05','06','07','08','09','10','11','12','13','14','17','18','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','40'].forEach(i=>DEF[i]='img/'+i+'.webp');
+const own=id=>{try{return localStorage.getItem(KEY+id)}catch(_){return null}};
+const get=id=>own(id)||DEF[id]||null;
+function draw(root=document){
+  for(const el of root.querySelectorAll('.slot[data-img]')){
+    const id=el.dataset.img, src=get(id); el.tabIndex=0;
+    el.innerHTML=src?`<img src="${src}" alt="${el.dataset.name}" loading="lazy"><div class="edit"><span data-act="pick">Заменить</span>${own(id)?`<span data-act="del">${DEF[id]?'Вернуть':'Убрать'}</span>`:''}</div>`
+      :`<div class="ph"><div><b>IMG-${id}</b>${el.dataset.name}<br><small>нажмите или Ctrl+V</small></div></div>`;
+  }
+}
+let target=null, hover=null;
+document.addEventListener('mouseover',e=>{hover=e.target.closest('.slot[data-img]')});
+document.addEventListener('click',e=>{
+  const sl=e.target.closest('.slot[data-img]'); if(!sl)return;
+  const act=e.target.dataset.act;
+  if(act==='del'){try{localStorage.removeItem(KEY+sl.dataset.img)}catch(_){} draw(); e.stopPropagation(); return}
+  if(act==='pick'||(!get(sl.dataset.img)&&!sl.closest('.k'))){target=sl.dataset.img;$('#pick').click();e.stopPropagation()}
+},true);
+$('#pick').onchange=e=>{const f=e.target.files[0]; if(f&&target) save(target,f); e.target.value=''};
+document.addEventListener('paste',e=>{return;
+  const sl=hover||document.activeElement?.closest?.('.slot[data-img]'); if(!sl)return;
+  const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));
+  if(it){e.preventDefault();save(sl.dataset.img,it.getAsFile())}
+});
+async function save(id,file){
+  try{const bmp=await createImageBitmap(file),k=Math.min(1,1300/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);localStorage.setItem(KEY+id,c.toDataURL('image/webp',.82));
+  }catch(_){$('#imgHelp').classList.add('on')}
+  draw();
+}
+$('#help').onclick=()=>$('#imgHelp').classList.add('on');
+$('#helpClose').onclick=()=>$('#imgHelp').classList.remove('on');
+
+/* ---------- лица ---------- */
+const FACES=[
+ ["02","Главарь","старый хряк","Подарил им мечту — и умер через три дня. Мёртвые герои удобнее живых: потом я выставил его череп у флагштока, чтобы все помнили, кому клянутся."],
+ ["03","Обвал","мой соперник","Говорил лучше меня и придумал мельницу. Мои псы гнали его до самой изгороди. Теперь он виноват во всём, что ломается на ферме."],
+ ["04","Боец","самый верный","Работал за троих и верил каждому моему слову. Когда он упал у мельницы, за ним приехал фургон."],
+ ["05","Джонс","бывший хозяин","Пил и забывал нас кормить. Его выгнали в первую же ночь. Теперь я сплю в его кровати."]];
+$('#faces').innerHTML=FACES.map(([id,n,w,t],i)=>`<button class="f rv" style="transition-delay:${i*.12}s"><div class="tri"></div><div class="slot cut" data-img="${id}" data-name="${n}"></div><svg class="x" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 14 L88 86" stroke="#b8302c" stroke-width="9" stroke-linecap="round"/><path d="M86 12 L14 88" stroke="#b8302c" stroke-width="9" stroke-linecap="round"/></svg><h3>${n}<small>${w}</small></h3><p><span class="q">что с ним стало?</span><span class="a">${t}</span></p></button>`).join('');
+$('#faces').addEventListener('click',e=>{const f=e.target.closest('.f'); if(f) f.classList.toggle('open')});
+
+/* ---------- досье ---------- */
+const DOS=[["Имя","Наполеон"],["Вид","беркширский хряк, единственный на ферме"],["Приметы","говорит мало, но всегда добивается своего"],["Охрана","девять псов"],["Голос","за него говорит Стукач"],["Живёт","в доме Джонса, спит в его кровати"],["Обедает","один, с лучшего сервиза Джонса"],["Почести","стихи, песни и мельница его имени"]];
+$('#dossier').innerHTML=DOS.map(([k,v],i)=>`<dt><i>0${i+1}</i>${k}:</dt><dd><button class="rd">${v}</button></dd>`).join('');
+$('#delo').addEventListener('click',e=>{const r=e.target.closest('.rd'); if(!r)return; r.classList.add('open');
+  if($$('#delo .rd').every(x=>x.classList.contains('open'))) $('#stamp').classList.add('seen')});
+
+/* ---------- плёнка: расставить по порядку ---------- */
+const FR=[["11","Восстание: Джонса выгоняют с фермы"],["12","Битва у коровника"],["13","Псы гонят Обвала с фермы"],["14","Буря валит мельницу"],["35","Бунт кур"],["17","Свиньи и люди за одним столом"]];
+const SH=[3,0,5,2,4,1]; let placed=[null,null,null,null,null,null], checked=false;
+function film(){
+  const left=SH.filter(k=>!placed.includes(k));
+  $('#pile').innerHTML=left.length?left.map(k=>`<button class="pc" data-k="${k}" aria-label="Поставить кадр: ${FR[k][1]}"><img src="${get(FR[k][0])||''}" alt=""><span>${FR[k][1]}</span></button>`).join(''):'<div class="empty">все кадры на плёнке — проверяем!</div>';
+  const nx=placed.indexOf(null);
+  $('#track').innerHTML=placed.map((k,i)=>k==null?`<div class="sl${i===nx?' next':''}"><i>${i+1}</i><div class="box">${i+1}</div><span>${i===nx?'сюда встанет следующий':''}</span></div>`
+    :`<button class="sl full${checked?(k===i?' ok':' bad'):''}" data-i="${i}" aria-label="Вернуть кадр ${i+1}"><i>${i+1}</i><div class="box"><img src="${get(FR[k][0])||''}" alt=""></div><span>${FR[k][1]}</span></button>`).join('');
+}
+$('#pile').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;const i=placed.indexOf(null);if(i<0)return;placed[i]=+b.dataset.k;checked=false;$('#ordMsg').textContent='';film()});
+$('#track').addEventListener('click',e=>{const b=e.target.closest('.sl.full');if(!b)return;placed[+b.dataset.i]=null;checked=false;$('#ordMsg').textContent='';film()});
+$('#ordCheck').onclick=()=>{const n=placed.filter(k=>k!=null).length;if(n<6){$('#ordMsg').textContent=`Сначала поставьте все кадры: на плёнке ${n} из 6.`;return}
+  checked=true;film();const ok=placed.filter((k,i)=>k===i).length;$('#ordMsg').textContent=ok===6?'Всё верно! Так и шла история фермы.':`На своих местах: ${ok} из 6. Красные — переставьте: нажмите на них, они вернутся наверх.`};
+$('#ordShow').onclick=()=>{placed=[0,1,2,3,4,5];checked=true;film();$('#ordMsg').textContent='Вот порядок книги: главы 2, 4, 5, 6, 7 и 10.'};
+$('#ordReset').onclick=()=>{placed=[null,null,null,null,null,null];checked=false;$('#ordMsg').textContent='';film()};
+film();
+
+/* ---------- вы сами ---------- */
+const RAISE=[
+ ["06","Стукач","мой голос","Он мог доказать, что чёрное — это белое. Цифры у него всегда росли, даже когда кормушки пустели. Животные не умели проверить — и верили.","Учителю: как научить детей проверять красивые цифры?"],
+ ["07","Овцы","мой хор","Стоило кому-нибудь начать спор, они блеяли свой лозунг по четверть часа. Спорить становилось невозможно.","Учителю: кто в классе заглушает несогласного — и что с этим делать?"],
+ ["04","Боец","моя сила","Он так и не одолел алфавит дальше первых букв, зато работал за троих и повторял, что я всегда прав. Самый сильный — и ни одного вопроса.","Учителю: что вы скажете ученику, который всегда согласен с учителем?"],
+ ["08","Вениамин","мой свидетель","Читал не хуже свиней. Всё видел — и молчал. Говорил только, что ослы живут долго.","Учителю: молчание — это нейтралитет или выбор?"],
+ ["18","Моисей","моё обещание","Ворон улетел вместе с Джонсами, а через несколько лет вернулся со своими сказками о горе, куда животные попадут после смерти. Я позволил ему остаться и даже выдавал ему пиво: обещание рая потом помогает терпеть голод сейчас.","Учителю: чем опасно обещание «потерпите, потом будет хорошо»?"]];
+let rIdx=0;
+$('#raiseTabs').innerHTML=RAISE.map((r,i)=>`<button role="tab" data-i="${i}">${r[1]}</button>`).join('');
+$('#stack').insertAdjacentHTML('afterbegin',RAISE.map((r,i)=>`<figure class="pol" data-i="${i}"><div class="slot" data-img="${r[0]}" data-name="${r[1]}"></div><figcaption>${r[2]}</figcaption></figure>`).reverse().join(''));
+function raise(i){rIdx=i;const [,,,t,q]=RAISE[i];
+  $$('#raiseTabs button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  $('#raiseText').textContent=t;$('#raiseQ').textContent=q;
+  $$('#stack .pol').forEach(p=>{const k=+p.dataset.i,d=(k-i+RAISE.length)%RAISE.length;
+    p.classList.toggle('away',k<i&&d>0&&false);p.style.zIndex=10-d;
+    p.style.transform=`rotate(${[4,-5,7,-3,2][d]}deg) translate(${d*10}px,${d*8}px)`;p.style.opacity=d>2?0:1});
+}
+$('#raiseTabs').onclick=e=>{const b=e.target.closest('button');if(b)raise(+b.dataset.i)};
+$('#stack').addEventListener('click',e=>{
+  if(e.target.dataset.act)return;
+  const top=$$('#stack .pol').find(p=>+p.dataset.i===rIdx); if(!top||!get(top.querySelector('.slot').dataset.img))return;
+  top.classList.add('away'); setTimeout(()=>{top.classList.remove('away');raise((rIdx+1)%RAISE.length)},RM?0:450);
+});
+
+/* ---------- псы ---------- */
+$('#talk .btn').onclick=()=>$('#talk').classList.add('open');
+
+/* ---------- правда или Стукач ---------- */
+const TF=[
+ ["В битве у коровника Обвал бросился в бой первым и был ранен дробью.",1,"Так и было. Позже Стукач будет уверять, что Обвал сражался на стороне Джонса."],
+ ["Обвал с самого начала был в сговоре с Джонсом.",0,"Это слова Стукача. Животные помнили битву иначе, но им «объяснили», что они помнят неправильно."],
+ ["Свиньям нужны тишина и кровати: на них держится вся умственная работа фермы.",0,"Так Стукач объяснил, почему свиньи переехали в дом и спят в кроватях."],
+ ["По цифрам выходило, что еды на ферме стало больше, чем при Джонсе.",0,"Цифры читал Стукач. Животные были голодны, но спорить с цифрами не умели."],
+ ["Каждое воскресенье над фермой поднимали зелёный флаг с копытом и рогом.",1,"Так и было с первых недель. Зелёный — поля Англии, копыто и рог — будущая Республика животных."],
+ ["Новую мельницу назвали в честь Наполеона.",1,"Так и было: Обвал её придумал, а назвали её именем Наполеона."]];
+$('#tf').innerHTML=TF.map(([s,t,x],i)=>`<div class="c rv" style="transition-delay:${(i%3)*.1}s"><div class="inr"><div class="side"><p>${s}</p><div class="bs"><button data-v="1">Правда</button><button data-v="0">Стукач</button></div></div><div class="side back"><span class="st ${t?'t':'f'}">${t?'Правда':'Стукач'}</span><p class="ex">${x}</p><span class="you"></span></div></div></div>`).join('');
+$('#tf').addEventListener('click',e=>{const b=e.target.closest('.bs button');if(!b)return;const c=b.closest('.c'),i=$$('#tf .c').indexOf(c);
+  c.querySelector('.you').textContent=(+b.dataset.v===TF[i][1])?'вы угадали!':'Стукач вас провёл…';c.classList.add('open')});
+
+/* ---------- кого имел в виду автор ---------- */
+const AL=[
+ ["05","Мистер Джонс","Николай II и старая власть","21","Хозяин, который довёл ферму до упадка и был свергнут за одну ночь, — как царская власть в 1917 году."],
+ ["02","Главарь","Маркс и Ленин","22","Подарил идею мира без хозяев и умер, не увидев её воплощения. Его череп потом выставили для почитания — как тело Ленина в Мавзолее."],
+ ["01","Наполеон","Сталин","23","Не спорил, а тихо копил власть. Изгнал соперника, переписал прошлое, окружил себя охраной, песнями и титулами."],
+ ["03","Обвал","Троцкий","24","Один из вождей революции и создатель Красной армии — как Обвал, который выиграл битву у коровника. После смерти Ленина проиграл Сталину борьбу за власть и в 1929 году был выслан из страны. Его объявили врагом и виновником всех бед, а его идею быстрой индустриализации Сталин взял себе — как Наполеон забрал мельницу. В 1940 году Троцкого убил агент НКВД, а его лицо стирали даже со старых фотографий."],
+ ["06","Стукач","Пропаганда, газета «Правда»","25","Объясняет, почему чёрное — это белое. По его цифрам еды всё больше, а кормушки пустеют."],
+ ["04","Боец","Рабочий класс, стахановцы","26","Работал за троих и верил каждому слову власти. Стахановцев ставили в пример за перевыполнение норм, а тех, кто надорвался, забывали."],
+ ["09","Псы","Тайная полиция, НКВД","27","Выросли втайне и служат одному. Не работают — охраняют власть и наказывают тех, на кого укажут."],
+ ["18","Моисей","Церковь","28","Сначала власти не до него, потом его возвращают: обещание рая после смерти помогает терпеть голод. В годы войны и советская власть вернула церкви часть свобод."],
+ ["07","Овцы","Толпа, которая повторяет лозунги","29","Не спорят и не думают — громко повторяют то, чему научили, и заглушают любого, кто начинает спорить."],
+ ["14","Мельница","Индустриализация и пятилетки","30","Великая стройка, ради которой голодали и надрывались. Лёгкой жизни, которую она обещала, так и не случилось."],
+ ["35","Бунт кур","Коллективизация и голод","31","Куры не хотели отдавать яйца — крестьяне не хотели отдавать зерно и скот в колхозы. Непокорных оставляли без еды."],
+ ["","«Признания» во дворе","Большой террор, процессы 1930-х","32","Животные признавались в том, чего не делали, и их казнили на месте — как на показательных процессах 1936–1938 годов."],
+ ["","Фредерик","Гитлер и Германия","33","Сделка, фальшивые деньги — и нападение. Как договор СССР с Германией в 1939 году и война, начавшаяся в 1941-м."],
+ ["17","Пилкингтон","Британия и Запад","34","Свиньи и люди за одним карточным столом, которые ссорятся из-за двух тузов. Финал часто сравнивают с Тегеранской конференцией 1943 года."]];
+$('#al').innerHTML=AL.map(([f,n,w,b,t],i)=>`<div class="k rv" style="transition-delay:${(i%4)*.08}s" tabindex="0" role="button" aria-label="${n}: перевернуть"><div class="inr">
+  <div class="side fr">${f?`<div class="slot ${['01','02','03','04','05','06','07','09','18'].includes(f)?'cut':''}" data-img="${f}" data-name="${n}"></div>`:`<div class="big">?</div>`}<div class="cap"><h3>${n}</h3><span class="hint">кто это на самом деле?</span></div></div>
+  <div class="side bk"><div class="slot" data-img="${b}" data-name="${w}"></div><div class="txt"><span class="who">Автор имел в виду</span><h3>${w}</h3><p>${t}</p></div></div>
+</div></div>`).join('');
+$('#al').addEventListener('click',e=>{if(e.target.dataset.act)return;const k=e.target.closest('.k');if(k)k.classList.toggle('open')});
+$('#al').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('k')){e.preventDefault();e.target.classList.toggle('open')}});
+$('#alAll').onclick=()=>$$('#al .k').forEach(k=>k.classList.add('open'));
+$('#alNone').onclick=()=>$$('#al .k').forEach(k=>k.classList.remove('open'));
+
+/* ---------- метки «сколько минут · что делаем» ---------- */
+const TAGS={plenka:'5 минут · расставляем кадры по порядку',psy:'2 минуты · поворотный момент',molchat:'5 минут · угадываем судьбы',delo:'5 минут · открываем досье',vyrastili:'7 минут · голосуем и спорим',pravda:'5 минут · правда или пропаганда',zapovedi:'5 минут · угадываем, что дописали',oruell:'5 минут · знакомимся с автором',kogo:'15 минут · угадываем и переворачиваем',zametki:'7 минут · а вы бы что сделали?',plastinka:'8 минут · крутим и отвечаем',vklass:'5 минут · каждая пишет одну идею',kahoot:'10 минут · играем на телефонах',final:'5 минут · любимая фраза'};
+for(const [id,t] of Object.entries(TAGS)){const sec=document.getElementById(id),h=sec&&sec.querySelector('h2');if(h)h.insertAdjacentHTML('beforebegin',`<p class="tag">${t}</p>`)}
+
+/* ---------- стена амбара ---------- */
+const L0=["Всякий, кто ходит на двух ногах, — враг.","Всякий, кто ходит на четырёх ногах или имеет крылья, — друг.","Животное не носит одежду.","Животное не спит в кровати.","Животное не пьёт спиртного.","Животное не убивает другое животное.","Все животные равны."];
+const ZQ=[[3,"с простынями","Заповедь 4: «Животное не спит в кровати…» — что дописали, когда свиньи переехали в дом Джонса?","«…с простынями». Стукач объяснил: кровать — это просто место для сна, а запрещены были простыни, человеческое изобретение."],
+ [5,"без причины","Заповедь 6: «Животное не убивает другое животное…» — что дописали после казней во дворе?","«…без причины». Животные помнили заповедь иначе, но на стене было написано именно так — значит, они ошиблись?"],
+ [4,"сверх меры","Заповедь 5: «Животное не пьёт спиртного…» — что дописали, когда свиньи нашли виски?","«…сверх меры». Ночью Стукача нашли под стеной со сломанной лестницей и банкой краски."]];
+const law=$('#law'),zopen=new Set();
+function drawLaw(){law.innerHTML=L0.map((t,i)=>{const z=ZQ.find(q=>q[0]===i);return `<li>${z&&zopen.has(i)?t.replace(/\.$/,'')+` <ins>${z[1]}</ins>.`:t}</li>`}).join('')}
+$('#zqs').innerHTML=ZQ.map(([i,,q,a])=>`<div class="zq" data-i="${i}"><small>Что дописали?</small><p>${q}</p><button>Показать</button><p class="a">${a}</p></div>`).join('')+`<div class="zq" id="zLast"><small>Финал</small><p>Однажды утром на стене осталась всего одна заповедь. Какая?</p><button>Показать</button><p class="a">Все остальные исчезли. Овцы тем временем выучили новый лозунг: «Четыре ноги хорошо, две — лучше». Поговорим: почему никто не возразил?</p></div>`;
+$('#zqs').addEventListener('click',e=>{const b=e.target.closest('.zq button');if(!b)return;const q=b.closest('.zq');q.classList.add('open');
+  if(q.id==='zLast'){$('#zapovedi').classList.add('done')}else{zopen.add(+q.dataset.i);drawLaw()}});
+drawLaw();
+
+/* ---------- словарик ---------- */
+const TERMS=[["Аллегория","Иносказание: за одним (ферма, свиньи, псы) скрыто другое (страна, власть, тайная полиция)."],["Сатира","Насмешка, которая обличает: смешно, пока не узнаёшь, над кем смеются."],["Пропаганда","Слова и цифры, которые убеждают не думать. В книге её голос — Стукач."],["Тоталитаризм","Власть, которая хочет управлять всем: трудом, памятью, словами и даже мыслями."]];
+$('#terms').innerHTML=TERMS.map(([t,d])=>`<button class="term"><i>что это?</i><b>${t}</b><p>${d}</p></button>`).join('');
+$('#terms').addEventListener('click',e=>{const b=e.target.closest('.term');if(b)b.classList.toggle('open')});
+
+/* ---------- возьму в класс ---------- */
+const VK='af-vklass';let V=[];try{V=JSON.parse(localStorage.getItem(VK)||'[]')}catch(_){}
+if(!V.length)V=[["",""],["",""],["",""],["",""],["",""]];
+const vsave=()=>{try{localStorage.setItem(VK,JSON.stringify(V))}catch(_){}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function vdraw(){$('#vrows').innerHTML=V.map(([n,t],i)=>`<div class="vr"><input id="vn${i}" data-i="${i}" data-k="0" placeholder="Имя" value="${esc(n)}" aria-label="Имя"><input id="vt${i}" data-i="${i}" data-k="1" placeholder="Что возьму в класс" value="${esc(t)}" aria-label="Идея"><button data-del="${i}" aria-label="Удалить строчку">✕</button></div>`).join('')}
+$('#vrows').addEventListener('input',e=>{const x=e.target;if(x.dataset.i==null)return;V[+x.dataset.i][+x.dataset.k]=x.value;vsave()});
+$('#vrows').addEventListener('click',e=>{const d=e.target.dataset.del;if(d==null)return;V.splice(+d,1);if(!V.length)V.push(["",""]);vsave();vdraw()});
+$('#vAdd').onclick=()=>{V.push(["",""]);vsave();vdraw()};
+$('#vCopy').onclick=async()=>{const txt='«Скотный двор» — возьму в класс:\n'+V.filter(r=>r[1].trim()).map(([n,t])=>`— ${n.trim()?n.trim()+': ':''}${t.trim()}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('#vMsg').textContent='Скопировано — вставьте в чат клуба.'}catch(_){$('#vMsg').textContent='Не получилось скопировать: выделите строчки вручную.'}};
+vdraw();
+
+/* ---------- таймер ---------- */
+let tEnd=0,tInt=null;
+function tick(){const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$('#tT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+  if(!left){clearInterval(tInt);tInt=null;$('#tmr').classList.add('end');$('#tT').textContent='время!';setTimeout(()=>$('#tmr').classList.remove('end','run'),4000)}}
+$('#tmr').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;tEnd=Date.now()+m*60000;$('#tmr').classList.remove('end');$('#tmr').classList.add('run');clearInterval(tInt);tInt=setInterval(tick,250);tick()});
+$('#tStop').onclick=()=>{clearInterval(tInt);tInt=null;$('#tmr').classList.remove('run','end')};
+
+/* ---------- пластинка ---------- */
+const WQ=["Назовите момент, когда ферма перестала быть общей.","Кто на ферме мог остановить Наполеона — и когда это было ещё возможно?","Почему животные верили Стукачу, даже когда помнили иначе?","Кашка чувствовала, что что-то не так, но не могла объяснить. Что ей мешало?","Свиньи первыми научились читать. Что из этого вышло?","На кого из героев книги похожи вы?","Что в школе может стать «стеной с заповедями», которую тихо переписывают?","Можно ли было избежать такого финала? Что для этого нужно было сделать?"];
+let left=WQ.map((_,i)=>i),turns=0;
+const wl=()=>$('#wleft').textContent=`осталось вопросов: ${left.length}`;wl();
+function spin(){if(!left.length)left=WQ.map((_,i)=>i);
+  const k=left.splice(Math.floor(Math.random()*left.length),1)[0];
+  turns+=1080+Math.floor(Math.random()*360);$('#vinyl').style.transform=`rotate(${turns}deg)`;
+  $('#wq').textContent='…';setTimeout(()=>{$('#wq').textContent=WQ[k];wl()},RM?0:1700)}
+$('#spin').onclick=spin;$('#vinyl').onclick=spin;
+
+/* ---------- заметки ---------- */
+const NOTES=[
+ ["Кашка","Вы — Кашка. Вы точно помните, что в заповеди не было слов «без причины». Ваш ход?","В книге Кашка попросила прочитать ей заповедь, услышала новые слова — и решила, что сама всё перепутала."],
+ ["Вениамин","Вы — Вениамин. Ночью вы видите Стукача под стеной амбара — с лестницей, кистью и краской. Ваш ход?","В книге Вениамин понимающе кивнул — и ничего не сказал."],
+ ["Боец","Вы — Боец. Вам говорят, что Обвал был предателем. А вы помните его в битве у коровника. Ваш ход?","В книге Боец сначала возразил. Но ему сказали, что так утверждает сам Наполеон, — и он согласился."]];
+$('#notes').innerHTML=NOTES.map(([n,t,a],i)=>`<div class="n" style="transition-delay:${i*.6}s"><b>${n}:</b> ${t}<button>как было в книге</button><div class="a">${a}</div></div>`).join('');
+$('#notes').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')e.target.closest('.n').classList.add('open')});
+
+/* ---------- финал: печатная машинка ---------- */
+let typed=false;
+function type(){if(typed)return;typed=true;const s='начало…',el=$('#tw');let i=0;
+  if(RM){el.textContent=s;return}const t=setInterval(()=>{el.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(t)},140)}
+
+/* ---------- появление при прокрутке ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');
+  if(e.target.id==='tw')type(); if(e.target.id==='notes')$$('#notes .n').forEach(n=>n.classList.add('seen')); io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv,#notes,#tw').forEach(el=>io.observe(el));
+
+/* ---------- параллакс и выезды ---------- */
+const par=$$('[data-par]'), parx=$$('[data-parx]'), vy=$('#vyrastili'), psy=$('#psy');
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{ticking=false;if(RM)return;const vh=innerHeight;
+    for(const el of par){const r=el.getBoundingClientRect(),p=(r.top+r.height/2-vh/2)/vh;
+      el.style.translate=`0 ${(-p*+el.dataset.par).toFixed(1)}px`;
+      if(el.dataset.rot)el.style.rotate=`${(+el.dataset.rot+p*6).toFixed(2)}deg`}
+    for(const el of parx){const r=el.getBoundingClientRect(),p=(r.top+r.height/2-vh/2)/vh;el.style.translate=`${(p*+el.dataset.parx).toFixed(1)}px 0`}
+    const prog=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)))};
+    $('#tmr').classList.toggle('hide',scrollY<vh*.7&&!$('#tmr').classList.contains('run'));
+    vy.style.setProperty('--v',prog(vy).toFixed(3));
+    $('#dogs').style.setProperty('--v',Math.min(1,prog(psy)*1.4).toFixed(3));
+    const secs=['plan','p1','p2','p3','p4','final'];let on='';
+    for(const id of secs){const s=document.getElementById(id);if(s.getBoundingClientRect().top<vh*.4)on=id}
+    $$('nav.top a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on));
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+/* ---------- меню, наверх ---------- */
+$('#burger').onclick=()=>{const n=$('#nav');n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',n.classList.contains('open'))};
+$$('nav.top a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
+$('#rec').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+
+/* ---------- старт ---------- */
+draw(); raise(0); onScroll();
+let p=10;const lt=setInterval(()=>{p=Math.min(100,p+15);$('#pct').textContent=p+'%';
+  if(p>=100){clearInterval(lt);setTimeout(()=>{$('#load').classList.add('off');$('#top').classList.add('seen')},250)}},RM?10:150);
+}
+</script>
+</body>
+</html>
