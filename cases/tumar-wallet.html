@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Tumar Wallet — кейс · Алина Рысмендиева</title>
-<meta name="description" content="Кейс Tumar Wallet: исследование, решения и результат. Алина Рысмендиева — продуктовый дизайнер (UX/UI).">
+<meta name="description" content="Кейс Tumar Wallet: концепт криптокошелька для iOS — опрос, аудит, юзабилити-тесты и 6 версий экранов. Алина Рысмендиева — продуктовый дизайнер (UX/UI).">
 <meta property="og:title" content="Tumar Wallet — кейс Алины Рысмендиевой">
 <meta property="og:image" content="https://alinauxui.github.io/cases/tumar-wallet.webp">
 <meta name="theme-color" content="#F1ECE4">
@@ -37,13 +37,13 @@
       <div>
         <p class="case__meta label"><span>2026</span><span>Мобильное приложение · iOS</span><span>Финтех</span><span class="tag">Концепт</span></p>
         <h1 class="c-title display"><span>Tumar Wallet</span></h1>
-        <p class="case__role"><b>Роль.</b> Одна, целиком: опрос, интервью, прототип, юзабилити-тесты и UI криптокошелька. Тестовое задание.</p>
-        <p class="case__res"><b>Результат.</b> 5 версий прототипа, оценка удобства 4,7 из 5. Тесты нашли, что править дальше: 67% заданий без ошибок при цели 80%.</p>
+        <p class="case__role"><b>Роль.</b> Одна, целиком: опрос, аудит по Нильсену, юзабилити-тесты, UX, UI и прототип криптокошелька. Тестовое задание, 2 дня.</p>
+        <p class="case__res"><b>Результат.</b> Тест нашёл главную ошибку: 2 из 6 ошиблись в сумме перевода. В v4 появился экран «Проверьте перевод» — у 2 новых участников ошибок в сумме 0. Выборка маленькая: это сигнал, а не статистика.</p>
         <ul class="stats">
-            <li><b>18</b> ответов в опросе</li>
-            <li><b>7</b> участников юзабилити-тестов</li>
-            <li><b>4,7</b> из 5 — оценка удобства</li>
-            <li><b>5</b> версий прототипа</li>
+            <li><b>24</b> ответа в опросе</li>
+            <li><b>8</b> участников юзабилити-тестов</li>
+            <li><b>2 → 0</b> ошибки в сумме перевода: v3 → v4</li>
+            <li><b>6</b> версий экранов</li>
           </ul>
       </div>
       <figure class="c-cover"><img src="tumar-wallet.webp" alt="Обложка кейса Tumar Wallet" width="1400" height="1095" fetchpriority="high"></figure>
@@ -55,29 +55,55 @@
   <div class="wrap">
     <header class="sec-head"><div><p class="label">Коротко</p><h2 class="sec-head__t display" id="sum-t">О проекте</h2></div><p class="sec-head__note">Контекст, исследование, решения и результат.</p></header>
     <div class="pane">
-      
       <div class="pane__grid">
-        <div class="step"><p class="step__k label"><em>01</em>Контекст и роль</p><p>Мобильное приложение криптокошелька для iOS — тестовое задание на позицию UX/UI-дизайнера, 2026. Это концепт: продукт не запускался. Я делала всё одна: опрос, интервью, прототип, тесты и интерфейс.</p></div>
-        <div class="step"><p class="step__k label"><em>02</em>Проблема</p><p>Привычные приложения — Bybit и Binance — люди описывают как перегруженные: «слишком замудрено». Задача — простой кошелёк, где базовые действия (перевод, баланс, курс монеты) делаются без лишних шагов и ошибок.</p></div>
-        <div class="step"><p class="step__k label"><em>03</em>Исследование</p><ul class="step__list"><li>Онлайн-опрос: 18 ответов о том, зачем открывают кошелёк и что хотят видеть первым</li><li>Интервью о привычных приложениях (Bybit, Binance, Trust Wallet)</li><li>Юзабилити-тест кликабельного прототипа: 6 участников в версии 3 и 1 — в версии 4, задания с записью экрана и «думай вслух»</li></ul></div>
+        <div class="step"><p class="step__k label"><em>01</em>Контекст и роль</p><p>Криптокошелёк для iOS — тестовое задание на позицию UX/UI-дизайнера, 2026, сделано за 2 дня. Это концепт с вымышленными данными: продукт не запускался. Всё сделала сама: исследование, UX, UI и прототип.</p></div>
+        <div class="step"><p class="step__k label"><em>02</em>Проблема</p><p>Криптоприложения похожи на биржи: экраны перегружены, кругом жаргон. Чаще всего в опросе жаловались на перегруженность — 6 из 11 открытых ответов. А новички боятся одного: ошибиться в переводе, когда деньги уже не вернуть.</p></div>
+        <div class="step"><p class="step__k label"><em>03</em>Исследование</p><ul class="step__list"><li>Опрос: 24 ответа (качественные выводы — по первым 19)</li><li>Отзывы о Bybit, Binance и Trust Wallet: что пишут про переводы и главный экран</li><li>Аудит приложений по 10 эвристикам Нильсена</li><li>Юзабилити-тест v3 — 6 участников, проверка v4 — 2 новых: всего 8 человек, 9 сессий</li></ul></div>
       </div>
-      <div class="insight"><p class="step__k label"><em>04</em>Инсайт</p><p class="insight__t">Кошелёк открывают ради переводов и баланса, а не ради графиков. И самые опасные ошибки случаются на подтверждении перевода: люди не сверяют сумму, даже когда экран её показывает.</p></div>
+      <div class="insight"><p class="step__k label"><em>04</em>Инсайт</p><p class="insight__t">Выводов шесть, а главная проблема одна — ошибка в сумме перевода. Она стоит денег, которые не вернуть, и её видно в тесте: люди отправили 51 и 979 вместо 50 USDT. Прототип засчитал это как успех — ошибку я увидела, только пересмотрев видео.</p></div>
       <p class="step__k label"><em>05</em>Решения</p>
       <ol class="decisions">
-          <li><h4>Баланс и переводы наверху</h4><p>Общий баланс — первым на главной, сразу под ним «Отправить» и «Получить».</p><p><span class="why">Почему:</span> переводы — главная причина открыть кошелёк (11 из 18), баланс первым хотят видеть 14 из 18. В тесте 6 из 6 сразу нашли и то и другое.</p></li>
-          <li><h4>Перевод, который легко проверить</h4><p>Подсвечены первые и последние 4 символа адреса; на подтверждении сумма крупно и остаток после перевода.</p><p><span class="why">Почему:</span> адрес длинный, его сверяют по краям, а 2 из 6 в тесте отправили не ту сумму — подтверждение их не остановило.</p></li>
-          <li><h4>Метка проверенного токена</h4><p>У проверенных монет — галочка; перед непроверенной — шторка с причиной риска.</p><p><span class="why">Почему:</span> на непроверенный токен с ростом +38% 3 из 6 не купили бы, а остальных предупреждение не остановило; просили объяснить, почему токен рискованный.</p></li>
+          <li><h4>Экран «Проверьте перевод»</h4><p>В v4 перевод проверяется отдельным шагом: сумма крупно и красным, доля от баланса и вопрос «Задумали перевести 979 USDT?».</p><p><span class="why">Почему:</span> в тесте v3 двое из 6 ошиблись в сумме. В v4 оба новых участника отправили ровно 50.</p></li>
+          <li><h4>Адрес целиком и выбор сети</h4><p>В v3 адрес показан полностью, начало и конец выделены, добавлены выбор сети и недавний получатель. В v5 — QR-скан.</p><p><span class="why">Почему:</span> в v1 адрес был обрезан, конец не сверить, а сеть выбрать было нельзя — это нашёл аудит по Нильсену. Двое участников просили QR-скан.</p></li>
+          <li><h4>Главное действие — «Отправить»</h4><p>В v6 заливка только у «Отправить», а «Скрыть» стало маленькой иконкой рядом с балансом.</p><p><span class="why">Почему:</span> «Скрыть» было самой яркой кнопкой, хотя в кошельке чаще нужно отправить или получить. Это гипотеза: v6 на людях ещё не проверена.</p></li>
       </ol>
       <div class="pane__grid">
-        <div class="step"><p class="step__k label"><em>06</em>Что сделала</p><p>Опрос, интервью, 5 версий кликабельного прототипа и юзабилити-тесты с 7 участниками; по итогам каждого раунда — правки.</p></div>
-        <div class="step"><p class="step__k label"><em>07</em>Что изменилось</p><p>Средняя оценка удобства — 4,7 из 5, но без подсказок и ошибок выполнено 36 из 54 заданий (67%) — ниже цели 80%. После правок в версии 4 уведомления и поиск растущей монеты нашлись сами. Скрыть баланс так и не смогли 5 из 7 — для этого сделала новое решение: нажатие на саму сумму.</p></div>
-        <div class="step"><p class="step__k label"><em>08</em>Что дальше</p><p>Проверить версию 5 на 2–4 новых участниках: скрытие баланса и сверку суммы перевода. В бэклоге — «Купить / Продать», обмен и живой график: о них просили сами участники.</p></div>
+        <div class="step"><p class="step__k label"><em>06</em>Что сделала</p><p>6 версий экранов (v1–v6), кликабельный прототип в Figma (v1–v5) и 3 HTML-теста. 16 компонентов, 27 иконок, 14 цветовых переменных, 10 текстовых стилей, Auto Layout везде.</p></div>
+        <div class="step"><p class="step__k label"><em>07</em>Что изменилось</p><p>Ошибка в сумме: 2 из 6 в v3 → 0 из 2 в v4. В v4 оба новых участника выполнили 8 из 8 заданий сами, скрыть баланс смогли 2 из 2 (в v3 — 2 из 6). Оценка удобства: 4,7 из 5 в v3, в v4 — 5 и 3. Это всего два человека: сигнал хороший, но выводы осторожные.</p></div>
+        <div class="step"><p class="step__k label"><em>08</em>Что дальше</p><p>Проверить v5–v6 на новых людях: незнакомые участники через опрос, созвоны с модератором, больше новичков в крипте. Критерий успеха — 0 ошибок в сумме у 5 новых участников.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 
+
+<section class="panel c-full" aria-labelledby="full-t">
+  <div class="wrap">
+    <header class="sec-head"><div><p class="label">Кейс целиком</p><h2 class="sec-head__t display" id="full-t">Экраны и процесс</h2></div><p class="sec-head__note">Полная презентация кейса.</p></header>
+  </div>
+  <nav class="snav" aria-label="Слайды кейса"><span class="snav__n" aria-live="polite"><b>01</b>&thinsp;/&thinsp;18</span><div class="snav__list"><a href="#slide-1">Обложка</a><a href="#slide-2">Коротко</a><a href="#slide-3">Исследование</a><a href="#slide-4">Проблема</a><a href="#slide-5">Путь пользователя</a><a href="#slide-6">Требования</a><a href="#slide-7">План работы</a><a href="#slide-8">Главный и Bitcoin</a><a href="#slide-9">Рынки и настройки</a><a href="#slide-10">Баланс скрыт и сортировка</a><a href="#slide-11">Состояния</a><a href="#slide-12">Юзабилити-тест v3</a><a href="#slide-13">Ключевые версии</a><a href="#slide-14">До и после</a><a href="#slide-15">Следующая итерация</a><a href="#slide-16">Проверка v4</a><a href="#slide-17">Ограничения</a><a href="#slide-18">Спасибо</a></div><button class="snav__b" type="button" data-step="-1" aria-label="Предыдущий слайд">↑</button><button class="snav__b" type="button" data-step="1" aria-label="Следующий слайд">↓</button></nav>
+  <div class="boards is-open">
+      <figure class="board rv" id="slide-1" data-core data-t="Обложка"><figcaption class="sr">Слайд 1. Обложка</figcaption><img src="tumar-wallet/01-s.webp" srcset="tumar-wallet/01-s.webp 1400w, tumar-wallet/01.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 1 кейса Tumar Wallet: «Обложка»" width="1400" height="1786" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-2" data-core data-t="Коротко"><figcaption class="sr">Слайд 2. Коротко</figcaption><img src="tumar-wallet/02-s.webp" srcset="tumar-wallet/02-s.webp 1400w, tumar-wallet/02.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 2 кейса Tumar Wallet: «Коротко»" width="1400" height="1143" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-3" data-core data-t="Исследование"><figcaption class="sr">Слайд 3. Исследование</figcaption><img src="tumar-wallet/03-s.webp" srcset="tumar-wallet/03-s.webp 1400w, tumar-wallet/03.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 3 кейса Tumar Wallet: «Исследование»" width="1400" height="1202" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-4" data-core data-t="Проблема"><figcaption class="sr">Слайд 4. Проблема</figcaption><img src="tumar-wallet/04-s.webp" srcset="tumar-wallet/04-s.webp 1400w, tumar-wallet/04.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 4 кейса Tumar Wallet: «Проблема»" width="1400" height="1544" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-5" data-core data-t="Путь пользователя"><figcaption class="sr">Слайд 5. Путь пользователя</figcaption><img src="tumar-wallet/05-s.webp" srcset="tumar-wallet/05-s.webp 1400w, tumar-wallet/05.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 5 кейса Tumar Wallet: «Путь пользователя»" width="1400" height="1590" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-6" data-core data-t="Требования"><figcaption class="sr">Слайд 6. Требования</figcaption><img src="tumar-wallet/06-s.webp" srcset="tumar-wallet/06-s.webp 1400w, tumar-wallet/06.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 6 кейса Tumar Wallet: «Требования»" width="1400" height="1396" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-7" data-core data-t="План работы"><figcaption class="sr">Слайд 7. План работы</figcaption><img src="tumar-wallet/07-s.webp" srcset="tumar-wallet/07-s.webp 1400w, tumar-wallet/07.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 7 кейса Tumar Wallet: «План работы»" width="1400" height="812" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-8" data-core data-t="Главный и Bitcoin"><figcaption class="sr">Слайд 8. Главный и Bitcoin</figcaption><img src="tumar-wallet/08-s.webp" srcset="tumar-wallet/08-s.webp 1400w, tumar-wallet/08.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 8 кейса Tumar Wallet: «Главный и Bitcoin»" width="1400" height="1494" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-9" data-core data-t="Рынки и настройки"><figcaption class="sr">Слайд 9. Рынки и настройки</figcaption><img src="tumar-wallet/09-s.webp" srcset="tumar-wallet/09-s.webp 1400w, tumar-wallet/09.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 9 кейса Tumar Wallet: «Рынки и настройки»" width="1400" height="1493" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-10" data-core data-t="Баланс скрыт и сортировка"><figcaption class="sr">Слайд 10. Баланс скрыт и сортировка</figcaption><img src="tumar-wallet/10-s.webp" srcset="tumar-wallet/10-s.webp 1400w, tumar-wallet/10.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 10 кейса Tumar Wallet: «Баланс скрыт и сортировка»" width="1400" height="1575" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-11" data-core data-t="Состояния"><figcaption class="sr">Слайд 11. Состояния</figcaption><img src="tumar-wallet/11-s.webp" srcset="tumar-wallet/11-s.webp 1400w, tumar-wallet/11.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 11 кейса Tumar Wallet: «Состояния»" width="1400" height="1072" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-12" data-core data-t="Юзабилити-тест v3"><figcaption class="sr">Слайд 12. Юзабилити-тест v3</figcaption><img src="tumar-wallet/12-s.webp" srcset="tumar-wallet/12-s.webp 1400w, tumar-wallet/12.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 12 кейса Tumar Wallet: «Юзабилити-тест v3»" width="1400" height="1510" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-13" data-core data-t="Ключевые версии"><figcaption class="sr">Слайд 13. Ключевые версии</figcaption><img src="tumar-wallet/13-s.webp" srcset="tumar-wallet/13-s.webp 1400w, tumar-wallet/13.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 13 кейса Tumar Wallet: «Ключевые версии»" width="1400" height="1186" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-14" data-core data-t="До и после"><figcaption class="sr">Слайд 14. До и после</figcaption><img src="tumar-wallet/14-s.webp" srcset="tumar-wallet/14-s.webp 1400w, tumar-wallet/14.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 14 кейса Tumar Wallet: «До и после»" width="1400" height="1556" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-15" data-core data-t="Следующая итерация"><figcaption class="sr">Слайд 15. Следующая итерация</figcaption><img src="tumar-wallet/15-s.webp" srcset="tumar-wallet/15-s.webp 1400w, tumar-wallet/15.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 15 кейса Tumar Wallet: «Следующая итерация»" width="1400" height="1500" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-16" data-core data-t="Проверка v4"><figcaption class="sr">Слайд 16. Проверка v4</figcaption><img src="tumar-wallet/16-s.webp" srcset="tumar-wallet/16-s.webp 1400w, tumar-wallet/16.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 16 кейса Tumar Wallet: «Проверка v4»" width="1400" height="1971" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-17" data-core data-t="Ограничения"><figcaption class="sr">Слайд 17. Ограничения</figcaption><img src="tumar-wallet/17-s.webp" srcset="tumar-wallet/17-s.webp 1400w, tumar-wallet/17.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 17 кейса Tumar Wallet: «Ограничения»" width="1400" height="1407" loading="lazy" decoding="async"></figure>
+      <figure class="board rv" id="slide-18" data-core data-t="Спасибо"><figcaption class="sr">Слайд 18. Спасибо</figcaption><img src="tumar-wallet/18-s.webp" srcset="tumar-wallet/18-s.webp 1400w, tumar-wallet/18.webp 2800w" sizes="(max-width: 1440px) 100vw, 1400px" alt="Слайд 18 кейса Tumar Wallet: «Спасибо»" width="1400" height="821" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
 
 <section class="panel c-next" aria-label="Следующий кейс">
   <div class="wrap">
@@ -110,6 +136,75 @@
     }), { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
     reveal.forEach((el) => io.observe(el));
   } else reveal.forEach((el) => el.classList.add('in'));
+
+  const snav = document.querySelector('.snav');
+  if (snav) {
+    const boards = document.querySelector('.boards');
+    const more = document.querySelector('.boards-more button');
+    const allS = [...document.querySelectorAll('.board[id^="slide-"]')];
+    const allC = [...snav.querySelectorAll('.snav__list a')];
+    const list = snav.querySelector('.snav__list');
+    const numEl = snav.querySelector('.snav__n');
+    let slides = [], chips = [], cur = -1;
+    const pad = (n) => String(n).padStart(2, '0');
+    const set = (i) => {
+      if (i === cur || !chips[i]) return;
+      chips.forEach((c) => c.removeAttribute('aria-current'));
+      cur = i; chips[i].setAttribute('aria-current', 'true');
+      numEl.innerHTML = '<b>' + pad(i + 1) + '</b>&thinsp;/&thinsp;' + pad(slides.length);
+      list.scrollTo({ left: chips[i].offsetLeft - list.clientWidth / 2 + chips[i].offsetWidth / 2, behavior: 'smooth' });
+    };
+    const pick = () => {
+      const y = innerHeight * 0.4; let i = 0;
+      slides.forEach((s, k) => { if (s.getBoundingClientRect().top <= y) i = k; });
+      set(i);
+    };
+    const vis = () => {
+      const open = boards.classList.contains('is-open');
+      allC.forEach((c, k) => { c.hidden = !(open || allS[k].hasAttribute('data-core')); });
+      slides = allS.filter((s) => open || s.hasAttribute('data-core'));
+      chips = allC.filter((c) => !c.hidden);
+      cur = -1; pick();
+    };
+    const toggle = (open) => {
+      boards.classList.toggle('is-open', open);
+      if (more) more.setAttribute('aria-expanded', open);
+      if (more) more.firstChild.textContent = open ? 'Свернуть до главных слайдов ' : 'Показать весь процесс ';
+      vis();
+    };
+    if (more) more.addEventListener('click', () => {
+      const open = !boards.classList.contains('is-open');
+      toggle(open);
+      if (!open) boards.scrollIntoView({ block: 'start' });
+    });
+    addEventListener('scroll', pick, { passive: true });
+    const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].classList.add('in'); slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    snav.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => go(cur + +b.dataset.step)));
+    allC.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); go(slides.indexOf(allS[k])); history.replaceState(null, '', '#' + allS[k].id); }));
+    const h = location.hash && document.querySelector(location.hash);
+    if (h && h.classList.contains('board') && !h.hasAttribute('data-core')) { toggle(true); requestAnimationFrame(() => h.scrollIntoView()); } else vis();
+
+    /* слайд на весь экран (телефон) */
+    const lb = document.createElement('div');
+    lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.hidden = true;
+    lb.innerHTML = '<div class="lb__bar"><span class="lb__t"></span><button type="button" class="lb__z" aria-pressed="false">Увеличить +</button><button type="button" class="lb__x" aria-label="Закрыть">✕</button></div><div class="lb__s"><div class="lb__in"></div></div>';
+    document.body.appendChild(lb);
+    const inner = lb.querySelector('.lb__in'), zb = lb.querySelector('.lb__z');
+    const close = () => { lb.hidden = true; inner.innerHTML = ''; document.documentElement.classList.remove('lb-open'); };
+    const big = (img) => { const ss = img.getAttribute('srcset'); if (!ss) return img.currentSrc || img.src; const c = ss.split(',').map((x) => x.trim().split(/\s+/)); c.sort((a, b) => parseInt(b[1]) - parseInt(a[1])); return c[0][0]; };
+    allS.forEach((s) => s.addEventListener('click', (e) => {
+      if (!matchMedia('(max-width: 820px)').matches || !e.target.closest('img')) return;
+      inner.innerHTML = '';
+      s.querySelectorAll('img').forEach((im) => { const c = document.createElement('img'); c.src = big(im); c.alt = im.alt; inner.appendChild(c); });
+      lb.querySelector('.lb__t').textContent = s.dataset.t;
+      lb.classList.remove('is-zoom'); zb.setAttribute('aria-pressed', 'false'); zb.textContent = 'Увеличить +';
+      lb.hidden = false; lb.querySelector('.lb__s').scrollTo(0, 0); document.documentElement.classList.add('lb-open');
+    }));
+    zb.addEventListener('click', () => { const z = lb.classList.toggle('is-zoom'); zb.setAttribute('aria-pressed', z); zb.textContent = z ? 'Уменьшить −' : 'Увеличить +'; });
+    lb.querySelector('.lb__x').addEventListener('click', close);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) close(); });
+  }
+
 })();
 </script>
 </body>
