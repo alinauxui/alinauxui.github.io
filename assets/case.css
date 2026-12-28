@@ -461,3 +461,21 @@ ul,ol{padding:0;list-style:none}
 .about__rec q{display:block;font:italic 500 clamp(20px,1.8vw,26px)/1.35 var(--italic);color:var(--wine);quotes:"«" "»"}
 .about__rec p{margin-top:10px;font-size:16px}
 .about__rec a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+/* главные слайды + «Показать весь процесс» */
+.boards:not(.is-open) .board:not([data-core]){display:none}
+.boards-more{display:flex;justify-content:center;margin:clamp(24px,4vw,48px) auto 0}
+.boards-more .btn span{transform:none}
+.snav__list a[hidden]{display:none}
+.board img{cursor:zoom-in}
+@media (min-width:821px){.board img{cursor:default}}
+/* слайд на весь экран (телефон) */
+.lb{position:fixed;inset:0;z-index:200;background:#151012;display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lb__bar{display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--cream);border-bottom:1px solid rgba(241,236,228,.15)}
+.lb__t{flex:1;font:500 13px/1.2 var(--sans);letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb__z,.lb__x{flex:none;min-height:40px;padding:0 14px;border:1px solid rgba(241,236,228,.35);border-radius:999px;background:transparent;color:var(--cream);font:500 13px/1 var(--sans);cursor:pointer}
+.lb__x{width:40px;padding:0;font-size:16px}
+.lb__s{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.lb__in img{display:block;width:100%;height:auto}
+.lb.is-zoom .lb__in{width:250%}
+html.lb-open,html.lb-open body{overflow:hidden}
