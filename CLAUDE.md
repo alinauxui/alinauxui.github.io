@@ -41,7 +41,7 @@
 
 ## Контакты
 Статьи: vc.ru https://vc.ru/id6223504 — строка «Статьи на vc.ru» в «На связи» и в подвале главной (с Behance и Telegram). Medium — ссылки нет.
-Почта alinauxui97@gmail.com · Telegram @alinarysuxui · Behance behance.net/rys2 · LinkedIn https://www.linkedin.com/in/alinarysmendieva/ (адрес из экспорта профиля LinkedIn 2026-12-28; /in/alina-rysmendieva/ и /in/a…-003b89443/ — неверные). CV: с 2026-12-28 кнопки «Скачать CV» (шапка, hero, «На связи», меню) ведут на `assets/Alina-Rysmendieva-CV.pdf` — PDF-экспорт Claude Doc CV (2 страницы); при правке CV заново выгрузить PDF и заменить файл. Раньше вели на Google Doc Алины. Блок «На связи»: статус «Открыта к работе», яркая кнопка «Написать в Telegram» (роза, пульсирует), «Скачать CV».
+Почта alinauxui97@gmail.com · Telegram @alinarysuxui · Behance behance.net/rys2 · LinkedIn https://www.linkedin.com/in/alina-rysmendieva/ (так решила Алина 2026-12-28, 23:52; рекомендация — …/details/recommendations/; в экспорте профиля был адрес /in/alinarysmendieva). CV: с 2026-12-28 кнопки «Скачать CV» (шапка, hero, «На связи», меню) ведут на `assets/Alina-Rysmendieva-CV.pdf` — PDF-экспорт Claude Doc CV (2 страницы); при правке CV заново выгрузить PDF и заменить файл. Раньше вели на Google Doc Алины. Блок «На связи»: статус «Открыта к работе», яркая кнопка «Написать в Telegram» (роза, пульсирует), «Скачать CV».
 
 ## Стиль
 - Палитра: крем #F1ECE4, бордо #5A1717, чернила #151012, песок #BCA385, роза #D8B9AE. Заголовки — Oranienbaum заглавными, акценты — Cormorant italic и рукописный Great Vibes.
