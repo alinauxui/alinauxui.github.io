@@ -1,51 +1,619 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WeDevX — кликабельный прототип · Алина Рысмендиева</title>
-<meta name="description" content="Кликабельный прототип платформы менторства WeDevX: 9 экранов одного пути — от поиска ментора до вакансии.">
+<title>WeDevX — живой прототип · Алина Рысмендиева</title>
+<meta name="description" content="Живой прототип платформы менторства WeDevX: поиск ментора, бронь в своём поясе, оплата $ или SkillPoints, мои сессии, баллы, рейтинг и вакансии.">
 <link rel="icon" href="../assets/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#F1ECE4;--wine:#5A1717;--ink:#151012;--sand:#BCA385;--rose:#D8B9AE}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;max-width:1440px;margin:0 auto;padding:20px clamp(16px,4vw,48px)}
+/* ---------- обёртка портфолио ---------- */
+:root{--cream:#F1ECE4;--wine:#5A1717;--ink0:#151012;
+/* дизайн-система WeDevX */
+--p:#4C43CD;--pd:#3B32B8;--pl:#E7E4FF;--lav:#ECEAFF;--sky:#D5F0EE;--gold:#F59E0B;--green:#10B981;--gtx:#0E6B45;--ink:#111827;--mut:#5B6170;--line:#E6E3F5;--bg:#F7F7FB;--red:#D93838}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink0);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;max-width:1440px;margin:0 auto;padding:18px clamp(14px,4vw,48px) 6px}
 .top a{color:var(--wine);font-weight:600;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
-h1{margin:0;font:600 clamp(22px,3vw,34px)/1.15 Georgia,serif;color:var(--wine)}
-.lead{max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 14px;color:#4a3a3a}
-.steps{display:flex;gap:6px;overflow-x:auto;max-width:1440px;margin:0 auto;padding:6px clamp(16px,4vw,48px) 12px;scrollbar-width:thin}
-.steps button{flex:none;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(90,23,23,.25);background:#fff;color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
+.top h1{margin:0;font:600 clamp(20px,2.6vw,30px)/1.15 Georgia,serif;color:var(--wine)}
+.guide{position:sticky;top:0;z-index:30;background:var(--cream);border-bottom:1px solid rgba(90,23,23,.12)}
+.guide__in{max-width:1440px;margin:0 auto;padding:8px clamp(14px,4vw,48px) 10px}
+.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.steps button{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(90,23,23,.25);background:#fff;color:var(--ink0);font-weight:600;font-size:14px}
 .steps button[aria-current=true]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
-.bar{position:sticky;top:0;z-index:5;background:var(--cream);padding-top:10px!important;display:flex;align-items:center;gap:12px;max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 10px;font-size:16px}
-.bar b{color:var(--wine)}.bar span{margin-left:auto;color:#6b5a5a;font-size:14px}
-.bar button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--wine);background:transparent;color:var(--wine);font:600 14px inherit;cursor:pointer}
-.vp{max-width:1440px;margin:0 auto 40px;padding:0 clamp(8px,4vw,48px)}
-.frame{position:relative;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(21,16,18,.18);overflow:hidden}
-.frame img{display:block;width:100%;height:auto}
-.hot{position:absolute;background:transparent;border:0;border-radius:10px;cursor:pointer;padding:0}
-.hot:hover,.hot:focus-visible{outline:3px solid var(--wine);background:rgba(216,185,174,.25)}
-.flash .hot{animation:fl .9s ease-out}@keyframes fl{0%{background:rgba(90,23,23,.28)}100%{background:transparent}}
-.note{max-width:1440px;margin:-24px auto 40px;padding:0 clamp(16px,4vw,48px);font-size:14px;color:#6b5a5a}
-@media (prefers-reduced-motion:reduce){.flash .hot{animation:none}}
+.hintrow{display:flex;align-items:center;gap:12px;font-size:15px;min-height:40px}
+.hintrow b{color:var(--wine)}
+.hintrow .cnt{margin-left:auto;color:#6b5a5a;font-size:14px;white-space:nowrap}
+.hintrow button{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--wine);background:transparent;color:var(--wine);font-weight:600;font-size:14px;white-space:nowrap}
+.vp{max-width:1440px;margin:16px auto 24px;padding:0 clamp(6px,3vw,48px)}
+.note{max-width:1440px;margin:0 auto 48px;padding:0 clamp(14px,4vw,48px);font-size:14px;color:#6b5a5a}
+.note a{color:var(--wine)}
+
+/* ---------- окно браузера ---------- */
+.win{background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(21,16,18,.18);overflow:hidden;color:var(--ink)}
+.chrome{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:#F1F1F5;border-bottom:1px solid #E4E4EC}
+.chrome i{width:12px;height:12px;border-radius:50%;display:block}
+.chrome .url{margin:0 auto;display:flex;align-items:center;gap:6px;height:26px;padding:0 14px;min-width:200px;border-radius:8px;background:#fff;font-size:13px;color:#7a7f8c}
+.chrome .url::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* ---------- шапка WeDevX ---------- */
+.hd{display:flex;align-items:center;gap:22px;height:68px;padding:0 28px;border-bottom:1px solid var(--line);background:#fff}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.02em;background:none;border:0;padding:0;color:var(--ink)}
+.logo span{color:var(--p)}
+.nav{display:flex;gap:20px;font-size:15px}
+.nav button{background:none;border:0;padding:6px 0;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:6px}
+.nav button[aria-current=true]{color:var(--p)}
+.new{font-size:10px;font-weight:700;color:#fff;background:var(--p);border-radius:999px;padding:2px 6px;letter-spacing:.02em}
+.hd__r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.sp{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:0;background:var(--lav);color:var(--p);font-weight:600;font-size:14px}
+.sp .st{color:var(--gold)}
+.sp.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.12);background:#D4F56E}}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.me{font-weight:500;font-size:15px}
+.app{min-height:640px;background:var(--bg)}
+
+/* ---------- общие элементы ---------- */
+.pad{padding:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid var(--p);background:var(--p);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--pd);border-color:var(--pd)}
+.btn--2{background:#fff;color:var(--p)}
+.btn--2:hover{background:var(--lav);border-color:var(--p)}
+.btn--3{background:var(--lav);border-color:var(--lav);color:var(--p)}
+.btn--3:hover{background:var(--pl);border-color:var(--pl)}
+.btn--red{background:#fff;color:var(--red);border-color:#F0C4C4}
+.btn--red:hover{background:#FFF3F3;border-color:var(--red)}
+.btn[disabled],.btn[aria-disabled=true]{background:#E5E6EC;border-color:#E5E6EC;color:#8D92A0;cursor:not-allowed}
+.btn--sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn--w{width:100%}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px}
+.k{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+.h2{margin:0;font-size:28px;line-height:1.2;letter-spacing:-.01em;font-weight:700}
+.h3{margin:0;font-size:20px;line-height:1.3;font-weight:600}
+.mut{color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.b-ok{background:#E3F7EE;color:var(--gtx)}.b-wait{background:#FEF3C7;color:#7A4B00}.b-off{background:#EEEFF3;color:#5B6170}.b-p{background:var(--lav);color:var(--p)}
+.star{color:var(--gold)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:12px 0;font-weight:500;font-size:15px;color:var(--mut);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--p);font-weight:600}
+.sel{height:44px;padding:0 38px 0 14px;border:1px solid var(--line);border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23111827' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;font-size:15px}
+.field{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.field:focus{outline:2px solid var(--p);border-color:var(--p)}
+.lbl{display:block;margin:20px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.warn{display:flex;gap:10px;padding:14px 16px;border-radius:12px;background:#FEF3C7;color:#5C3A00;font-size:14px}
+.err{display:flex;gap:10px;padding:14px 16px;border-radius:12px;background:#FDECEC;color:#8A1F1F;font-size:14px}
+.okbox{display:flex;gap:10px;padding:14px 16px;border-radius:12px;background:#E3F7EE;color:#0B4F33;font-size:14px}
+
+/* ---------- 01 поиск ---------- */
+.hero{background:var(--sky);padding:48px 28px 56px;text-align:center}
+.hero .tabs{justify-content:center;border:0;margin-bottom:28px}
+.hero p.sub{max-width:560px;margin:14px auto 0;color:#3E4655;font-size:17px}
+.search{display:flex;gap:8px;max-width:700px;margin:30px auto 0;padding:8px;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(40,40,90,.08)}
+.search input{flex:1;min-width:0;border:0;padding:0 12px;font-size:16px;background:transparent}
+.search input:focus{outline:none}
+.search .ic{display:grid;place-items:center;padding-left:8px;color:var(--mut)}
+.ex{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;font-size:14px;color:#3E4655}
+.ex button{border:1px dashed #9FB9B6;background:rgba(255,255,255,.6);border-radius:999px;padding:6px 12px;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.trust{margin-top:22px;font-size:15px;color:#3E4655}
+.trust b{color:var(--ink)}
+
+/* ---------- 02 список ---------- */
+.lhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.active{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.active button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--pl);background:var(--lav);color:var(--p);font-size:14px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.mc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 22px 20px}
+.mc.best{border:2px solid var(--p);background:#FBFAFF}
+.mc .tagbest{position:absolute;left:14px;top:14px;background:var(--p);color:#fff;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:600}
+.ph{width:96px;height:96px;border-radius:50%;object-fit:cover;border:6px solid var(--lav);background:#eee}
+.ph--lg{width:112px;height:112px;border-width:0}
+.mc h3{margin:12px 0 2px;font-size:20px;display:flex;align-items:center;gap:8px}
+.mc .bio{margin:10px 0 0;color:var(--mut);font-size:15px;min-height:66px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.price{width:100%;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;font-size:18px;font-weight:600}
+.price .spv{color:var(--p)}
+.mc .btn{width:100%;margin-top:14px}
+.slot{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:999px;background:#E3F7EE;color:var(--gtx);font-size:14px;font-weight:600}
+.empty{padding:60px 20px;text-align:center}
+.empty .ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--lav);display:grid;place-items:center;color:var(--p)}
+.skel{height:390px;border-radius:16px;background:linear-gradient(90deg,#EEEFF5 25%,#F7F7FB 50%,#EEEFF5 75%);background-size:300% 100%;animation:sk 1.2s infinite linear}
+@keyframes sk{to{background-position:-150% 0}}
+
+/* ---------- 03 профиль и бронь ---------- */
+.pb{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.prof{display:flex;gap:20px;align-items:flex-start}
+.soc{display:flex;gap:8px;margin-top:12px}
+.soc span{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:#3E4655;background:#fff}
+.sec{margin-top:24px}
+.exp{list-style:none;margin:8px 0 0;padding:0}
+.exp li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.exp li b{font-weight:600}
+.exp li span.r{color:var(--p)}
+.rev{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.book{padding:24px;position:sticky;top:12px}
+.book h3{text-align:center;color:var(--p)}
+.book .stepn{text-align:center;color:var(--mut);font-size:14px;margin:4px 0 0}
+.dates{display:flex;gap:8px;align-items:stretch}
+.dates button{flex:1;min-width:0;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:13px;line-height:1.3}
+.dates button b{display:block;font-size:16px}
+.dates button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.dates .more{flex:none;width:36px;border:0;background:none;color:var(--mut);font-size:20px}
+.tz{font-size:14px;color:var(--mut);margin:0 0 10px}
+.tz button{border:0;background:none;color:var(--p);font-weight:600;padding:0;text-decoration:underline}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slots button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:500}
+.slots button:hover{border-color:var(--p);background:var(--lav)}
+.slots button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.slots button:disabled{background:#F3F3F6;color:#A3A7B3;text-decoration:line-through;cursor:not-allowed;border-color:#EEE}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#F1F1F6}
+.pay button{min-height:42px;border:0;border-radius:9px;background:none;font-weight:600}
+.pay button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(30,30,70,.1)}
+.pay button:disabled{color:#A3A7B3;cursor:not-allowed}
+.small{font-size:14px;color:var(--mut);margin:10px 0 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px}
+.total b{font-size:22px}
+.total small{display:block;text-align:right;color:var(--mut);font-size:13px}
+
+/* ---------- 04 подготовка ---------- */
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.goals{display:flex;flex-wrap:wrap;gap:8px}
+.goals button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:500}
+.goals button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.cntr{text-align:right;font-size:13px;color:var(--mut);margin-top:6px}
+.drop{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px dashed #CFCBEF;border-radius:12px;color:var(--p);font-weight:600;background:#fff;width:100%}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:16px 0;font-size:15px}
+.sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:600}
+
+/* ---------- 05 готово ---------- */
+.done{max-width:560px;margin:40px auto;padding:36px;text-align:center}
+.done .ok{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#E3F7EE;color:var(--gtx);display:grid;place-items:center;font-size:30px}
+.minis{display:flex;gap:14px;align-items:center;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;margin:20px 0}
+.minis img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+
+/* ---------- кабинет ---------- */
+.dash{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+.side{padding:16px}
+.side h4{margin:0;font-size:16px}.side p{margin:2px 0 14px;font-size:13px;color:var(--mut)}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;text-align:left}
+.side nav button[aria-current=true]{background:var(--lav);color:var(--p);font-weight:600}
+.grow{margin-top:14px;padding:14px;border-radius:12px;background:var(--lav);font-size:13px;border:0;text-align:left;width:100%}
+.grow b{display:block;font-size:14px;margin-bottom:2px}
+.sess{padding:22px;border:2px solid var(--p)}
+.sess__top{display:flex;gap:14px;align-items:center}
+.sess__top img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.sess__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.sess__grid div{padding:12px;border-radius:12px;background:var(--bg);font-size:14px}
+.sess__grid b{display:block;font-size:15px}
+.q{padding:14px;border-radius:12px;background:var(--lav);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.row img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.row .grow1{flex:1;min-width:0}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.confirm{margin-top:14px;padding:16px;border-radius:12px;background:#FFF5F5;border:1px solid #F3CFCF}
+
+/* ---------- баллы ---------- */
+.bal{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;padding:26px;border-radius:18px;background:linear-gradient(120deg,var(--sky),var(--lav))}
+.bal .num{font-size:52px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.bal .num small{font-size:18px;color:var(--mut);font-weight:600}
+.prog{padding:18px;border-radius:14px;background:#fff}
+.bar{height:10px;border-radius:6px;background:#EEEDF8;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--p);border-radius:6px;transition:width .5s}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:12px 10px;border-bottom:1px solid var(--line);font-weight:700}
+.tbl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-weight:600;white-space:nowrap}
+.plus{color:var(--gtx)}.minus{color:var(--ink)}.strike{text-decoration:line-through;color:#9AA0AC}
+.tbl small{display:block;color:var(--mut);font-size:13px}
+
+/* ---------- заработать ---------- */
+.earnhero{text-align:center;padding:40px 28px 30px;background:var(--lav)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.way{padding:20px}
+.way .ic{width:40px;height:40px;border-radius:10px;background:var(--lav);display:grid;place-items:center;color:var(--p);margin-bottom:12px}
+.way b{display:block}.way .v{font-size:22px;font-weight:700;color:var(--p);margin:4px 0}
+.invite{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;margin-top:24px;padding:26px;border-radius:18px;background:linear-gradient(110deg,var(--p),#6A5CF0);color:#fff}
+.invite .lnk{display:flex;gap:8px}
+.invite input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:0;padding:0 14px;font-size:15px;color:var(--ink)}
+.invite .btn{background:#fff;color:var(--p);border-color:#fff}
+.share{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.share button{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.lb{max-width:560px;margin:30px auto 0;padding:10px}
+.lbr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;margin:4px 0;background:var(--bg)}
+.lbr .pos{width:24px;font-weight:600;color:var(--mut)}
+.lbr .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.lbr .nm{flex:1}
+.lbr .pts{font-size:14px;font-weight:600;color:var(--p);background:#fff;border-radius:8px;padding:3px 8px}
+.lbr.you{background:var(--p);color:#fff}.lbr.you .pos{color:#fff}
+.lbr.g1{background:#FEF3C7}.lbr.g2{background:#EEEFF3}.lbr.g3{background:#FDE4D6}
+
+/* ---------- вакансии ---------- */
+.jhead{padding:24px;border-radius:18px;background:linear-gradient(110deg,var(--lav),var(--sky))}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fchips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:500}
+.fchips button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.job{padding:20px;display:flex;flex-direction:column}
+.job.rec{border:2px solid var(--p)}
+.job .rect{margin:-20px -20px 14px;padding:8px;text-align:center;background:var(--lav);color:var(--p);font-size:12px;font-weight:700;letter-spacing:.06em;border-radius:14px 14px 0 0}
+.jtop{display:flex;justify-content:space-between;align-items:flex-start}
+.lg{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.bm{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--mut)}
+.bm[aria-pressed=true]{color:var(--p);background:var(--lav);border-color:var(--pl)}
+.job h3{margin:14px 0 2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.m-loc{background:#fff}.m-rem{background:#E3F7EE;border-color:#E3F7EE;color:var(--gtx)}.m-sal{background:#FEF3C7;border-color:#FEF3C7;color:#7A4B00;font-weight:600}
+.who{display:flex;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.who img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.job .btn{margin-top:auto}
+.job .sp1{flex:1;min-height:14px}
+
+/* ---------- тост и модалка ---------- */
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,30px);opacity:0;padding:14px 20px;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;max-width:min(92vw,520px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(17,24,39,.45);padding:16px}
+.modal[hidden]{display:none}
+.modal__b{width:min(440px,100%);padding:26px;border-radius:18px;background:#fff;color:var(--ink)}
+.stars{display:flex;gap:6px;margin:14px 0}
+.stars button{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:22px;color:#C9CBD3}
+.stars button[aria-pressed=true]{color:var(--gold);border-color:#F6D58A;background:#FFFBEB}
+
+/* ---------- адаптив ---------- */
+@media (max-width:1100px){.nav{display:none}.grid3{grid-template-columns:1fr 1fr}.ways{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+ .pb,.two,.dash,.bal,.invite{grid-template-columns:1fr}
+ .book{position:static}
+ .side nav{flex-direction:row;overflow-x:auto}.side nav button{flex:none}
+ .side h4,.side p,.grow{display:none}
+ .grid2{grid-template-columns:1fr}
+ .sess__grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+ .hd{padding:0 14px;gap:10px}.me{display:none}
+ .pad{padding:16px}.hero{padding:32px 16px 40px}
+ .grid3,.ways{grid-template-columns:1fr}
+ .search{flex-wrap:wrap}.search .btn{width:100%}
+ .prof{flex-direction:column}
+ .chrome .url{min-width:0}
+ .hintrow{flex-wrap:wrap;gap:6px 12px}
+ .tbl th:nth-child(2),.tbl td:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="top"><a href="wedevx.html#slide-33">← Кейс WeDevX</a><h1>WeDevX · кликабельный прототип</h1><a href="../index.html">Все кейсы</a></header>
-<p class="lead">Финальная версия, собранная по правкам раундов 2–3. Нажимайте на экран — подсказка сверху говорит, куда. Отдельным тестом эта версия не проверялась.</p>
-<nav class="steps" aria-label="Экраны прототипа"></nav>
-<div class="bar"><b id="hint"></b><span id="cnt"></span><button type="button" id="rs">↺ Сначала</button></div>
-<main class="vp"><div class="frame" id="fr"><img id="im" alt=""></div></main>
-<p class="note">Имена и компании менторов — демо-наполнение. Промежуточная версия DevX, на которой шёл раунд 1, — <a href="https://www.figma.com/proto/tLtk6h2CO3NkWDIFzSPlNs/DEVX--portfolio?page-id=34%3A2216&amp;node-id=35-3229&amp;starting-point-node-id=35%3A3229&amp;scaling=min-zoom&amp;content-scaling=fixed" target="_blank" rel="noopener">в Figma ↗</a></p>
+<header class="top"><a href="wedevx.html#slide-33">← Кейс WeDevX</a><h1>WeDevX · живой прототип</h1><a href="../index.html#projects">Все кейсы</a></header>
+<div class="guide"><div class="guide__in">
+ <nav class="steps" aria-label="Шаги сценария"></nav>
+ <div class="hintrow"><b id="hint"></b><span class="cnt" id="cnt"></span><button type="button" id="reset">↺ Сначала</button></div>
+</div></div>
+<main class="vp">
+ <div class="win">
+  <div class="chrome" aria-hidden="true"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url" id="url">wedevx.co</div></div>
+  <header class="hd">
+   <button class="logo" type="button" data-go="discover" aria-label="WeDevX — главная">WeDev<span>X</span></button>
+   <nav class="nav" aria-label="Меню WeDevX">
+    <button type="button" data-soon>Courses</button>
+    <button type="button" data-go="discover" id="navMentor">Mentor on Demand <span class="new">NEW</span></button>
+    <button type="button" data-soon>Community</button>
+    <button type="button" data-soon>Join Us!</button>
+    <button type="button" data-soon>Talents <span class="new">NEW</span></button>
+    <button type="button" data-soon>Pricing</button>
+   </nav>
+   <div class="hd__r">
+    <button class="sp" type="button" id="spPill" data-go="points"><span class="st">★</span><span id="spVal">830</span> SkillPoints</button>
+    <span class="ava" aria-hidden="true">AR</span><span class="me">Alina R.</span>
+   </div>
+  </header>
+  <div class="app" id="app" tabindex="-1"></div>
+ </div>
+</main>
+<p class="note">Живой прототип финальной версии WeDevX, собранный по правкам раундов 2–3; отдельным тестом он не проверялся. Имена, компании, цены и вакансии — демо-наполнение. Работают поиск и фильтры, бронь с выбором слота в вашем поясе, оплата $ или SkillPoints, перенос и отмена, отзыв за +50 SP, приглашение друга и отклик на вакансию; данные живут только до перезагрузки. Промежуточная версия DevX, на которой шёл раунд 1, — <a href="https://www.figma.com/proto/tLtk6h2CO3NkWDIFzSPlNs/DEVX--portfolio?page-id=34%3A2216&amp;node-id=35-3229&amp;starting-point-node-id=35%3A3229&amp;scaling=min-zoom&amp;content-scaling=fixed" target="_blank" rel="noopener">в Figma ↗</a></p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden><div class="modal__b" role="dialog" aria-modal="true" aria-labelledby="mt"></div></div>
+
 <script>
-const S={"discovery": {"img": "wedevx-proto/discovery.webp", "w": 2256, "h": 1408, "hint": "Нажмите Search", "hs": [{"l": 69.504, "t": 61.79, "w": 12.057, "h": 7.955, "to": "mentor_results", "label": "Search"}, {"l": 2.571, "t": 6.747, "w": 8.803, "h": 4.83, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 7.386, "w": 15.615, "h": 3.551, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 6.25, "w": 13.393, "h": 5.824, "to": "skillpoints", "label": "SkillPoints balance"}]}, "mentor_results": {"img": "wedevx-proto/mentor_results.webp", "w": 2256, "h": 2698, "hint": "Нажмите Book session у Daniel Moore", "hs": [{"l": 4.787, "t": 45.589, "w": 26.241, "h": 4.151, "to": "profile_booking", "label": "Book session with Daniel Moore"}, {"l": 2.571, "t": 3.521, "w": 8.803, "h": 2.52, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 3.855, "w": 15.615, "h": 1.853, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 3.262, "w": 13.393, "h": 3.039, "to": "skillpoints", "label": "SkillPoints balance"}]}, "profile_booking": {"img": "wedevx-proto/profile_booking.webp", "w": 2256, "h": 1838, "hint": "Слот 20:30 выбран — нажмите Continue", "hs": [{"l": 56.383, "t": 87.16, "w": 38.83, "h": 6.094, "to": "booking_step2", "label": "Continue to step 2"}, {"l": 2.571, "t": 5.169, "w": 8.803, "h": 3.7, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 5.658, "w": 15.615, "h": 2.72, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 4.788, "w": 13.393, "h": 4.461, "to": "skillpoints", "label": "SkillPoints balance"}]}, "booking_step2": {"img": "wedevx-proto/booking_step2.webp", "w": 2256, "h": 1650, "hint": "Нажмите Confirm and pay $120", "hs": [{"l": 59.929, "t": 74.303, "w": 35.284, "h": 6.788, "to": "state_confirmed", "label": "Confirm and pay"}, {"l": 59.929, "t": 81.091, "w": 35.284, "h": 6.788, "to": "profile_booking", "label": "Back to time"}, {"l": 2.571, "t": 5.758, "w": 8.803, "h": 4.121, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 6.303, "w": 15.615, "h": 3.03, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 5.333, "w": 13.393, "h": 4.97, "to": "skillpoints", "label": "SkillPoints balance"}]}, "state_confirmed": {"img": "wedevx-proto/state_confirmed.webp", "w": 2256, "h": 1436, "hint": "Нажмите Add to calendar", "hs": [{"l": 28.457, "t": 69.916, "w": 21.188, "h": 7.799, "to": "my_sessions", "label": "Add to calendar"}, {"l": 50.355, "t": 69.916, "w": 21.188, "h": 7.799, "to": "my_sessions", "label": "Reschedule"}, {"l": 2.571, "t": 6.616, "w": 8.803, "h": 4.735, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 7.242, "w": 15.615, "h": 3.482, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 6.128, "w": 13.393, "h": 5.71, "to": "skillpoints", "label": "SkillPoints balance"}]}, "my_sessions": {"img": "wedevx-proto/my_sessions.webp", "w": 2256, "h": 1954, "hint": "Откройте SkillPoints или Job Portal в меню слева", "hs": [{"l": 2.571, "t": 4.862, "w": 8.803, "h": 3.48, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 5.322, "w": 15.615, "h": 2.559, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 4.504, "w": 13.393, "h": 4.197, "to": "skillpoints", "label": "SkillPoints balance"}, {"l": 4.078, "t": 26.1, "w": 18.972, "h": 5.732, "to": "my_sessions", "label": "My sessions"}, {"l": 4.078, "t": 31.013, "w": 18.972, "h": 5.732, "to": "skillpoints", "label": "SkillPoints"}, {"l": 4.078, "t": 35.926, "w": 18.972, "h": 5.732, "to": "job_portal", "label": "Job Portal"}]}, "skillpoints": {"img": "wedevx-proto/skillpoints.webp", "w": 2256, "h": 2424, "hint": "Нажмите How to earn more →", "hs": [{"l": 80.656, "t": 41.254, "w": 14.557, "h": 2.31, "to": "earn_invite", "label": "How to earn more"}, {"l": 2.571, "t": 3.919, "w": 8.803, "h": 2.805, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 4.29, "w": 15.615, "h": 2.063, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 3.63, "w": 13.393, "h": 3.383, "to": "skillpoints", "label": "SkillPoints balance"}, {"l": 4.078, "t": 21.04, "w": 18.972, "h": 4.62, "to": "my_sessions", "label": "My sessions"}, {"l": 4.078, "t": 25.0, "w": 18.972, "h": 4.62, "to": "skillpoints", "label": "SkillPoints"}, {"l": 4.078, "t": 28.96, "w": 18.972, "h": 4.62, "to": "job_portal", "label": "Job Portal"}]}, "earn_invite": {"img": "wedevx-proto/earn_invite.webp", "w": 2256, "h": 3438, "hint": "Внизу — Start learning to climb", "hs": [{"l": 37.234, "t": 94.124, "w": 25.532, "h": 3.258, "to": "leaderboard", "label": "Start learning to climb"}, {"l": 2.571, "t": 2.763, "w": 8.803, "h": 1.978, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 3.025, "w": 15.615, "h": 1.454, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 2.56, "w": 13.393, "h": 2.385, "to": "skillpoints", "label": "SkillPoints balance"}]}, "leaderboard": {"img": "wedevx-proto/leaderboard.webp", "w": 2256, "h": 2102, "hint": "Нажмите Earn SkillPoints", "hs": [{"l": 2.571, "t": 73.882, "w": 21.986, "h": 5.328, "to": "earn_invite", "label": "Earn SkillPoints"}, {"l": 2.571, "t": 4.52, "w": 8.803, "h": 3.235, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 4.948, "w": 15.615, "h": 2.379, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 4.186, "w": 13.393, "h": 3.901, "to": "skillpoints", "label": "SkillPoints balance"}]}, "job_portal": {"img": "wedevx-proto/job_portal.webp", "w": 2256, "h": 3502, "hint": "Меню слева: My sessions или SkillPoints", "hs": [{"l": 2.571, "t": 2.713, "w": 8.803, "h": 1.942, "to": "discovery", "label": "WeDevX home"}, {"l": 21.292, "t": 2.97, "w": 15.615, "h": 1.428, "to": "discovery", "label": "Mentor on Demand"}, {"l": 72.475, "t": 2.513, "w": 13.393, "h": 2.342, "to": "skillpoints", "label": "SkillPoints balance"}, {"l": 4.078, "t": 14.563, "w": 18.972, "h": 3.198, "to": "my_sessions", "label": "My sessions"}, {"l": 4.078, "t": 17.304, "w": 18.972, "h": 3.198, "to": "skillpoints", "label": "SkillPoints"}, {"l": 4.078, "t": 20.046, "w": 18.972, "h": 3.198, "to": "job_portal", "label": "Job Portal"}]}},ST=[["discovery", "01 Поиск"], ["mentor_results", "02 Менторы"], ["profile_booking", "03 Бронь"], ["booking_step2", "04 Подготовка"], ["state_confirmed", "05 Готово"], ["my_sessions", "06 Мои сессии"], ["skillpoints", "07 Баллы"], ["earn_invite", "08 Заработать"], ["job_portal", "09 Вакансии"]];
-const nav=document.querySelector('.steps'),fr=document.getElementById('fr'),im=document.getElementById('im');
-ST.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.k=k;b.onclick=()=>go(k);nav.appendChild(b)});
-for(const k in S){const i=new Image();i.src=S[k].img}
-function go(k){const s=S[k];im.src=s.img;im.width=s.w;im.height=s.h;im.alt='Экран WeDevX: '+k.replace('_',' ');
- fr.querySelectorAll('.hot').forEach(e=>e.remove());
- s.hs.forEach(h=>{const b=document.createElement('button');b.className='hot';b.type='button';b.setAttribute('aria-label',h.label);
-  b.style.cssText=`left:${h.l}%;top:${h.t}%;width:${h.w}%;height:${h.h}%`;b.onclick=()=>go(h.to);fr.appendChild(b)});
- document.getElementById('hint').textContent=s.hint;
- const idx=k==='leaderboard'?8:ST.findIndex(p=>p[0]===k)+1;document.getElementById('cnt').textContent='Экран '+idx+' из '+ST.length;
- nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k||(k==='leaderboard'&&b.dataset.k==='earn_invite')));
- const cur=nav.querySelector('[aria-current=true]');cur&&nav.scrollTo({left:cur.offsetLeft-20,behavior:'smooth'});
- if(go.ready){const bar=document.querySelector('.bar');const y=fr.getBoundingClientRect().top+scrollY-bar.offsetHeight-8;if(scrollY>y+4)scrollTo({top:y,behavior:'smooth'})}go.ready=1;}
-fr.addEventListener('click',e=>{if(!e.target.classList.contains('hot')){fr.classList.remove('flash');void fr.offsetWidth;fr.classList.add('flash')}});
-document.getElementById('rs').onclick=()=>go('discovery');
-go('discovery');
-</script></body></html>
+/* ===== данные (демо) ===== */
+const IMG='wedevx-live/';
+const M={
+ daniel:{n:'Daniel Moore',r:4.8,rc:126,bio:'Ex-Google PM. Helps you pass product interviews and land your first role.',tags:['Product management','Discovery','Interview prep'],sp:8000,usd:120,next:'Thu, 20:30',today:false,spec:'Product',lvl:'Junior',co:'Google',tz:'New York',gmt:-4,langs:['English','French'],exp:[['Google','Product Manager · former','2 years'],['WeDevX School','Mentor · Product management','1 year']]},
+ jenna:{n:'Jenna Botha',r:4.5,rc:84,bio:'Transition into Product Management and land your first job faster.',tags:['Career as PM','Product Management','PM transition','CV review','Jira'],sp:7300,usd:80,next:'Today, 18:00',today:true,spec:'Product',lvl:'Career switch',co:'Shopify',tz:'London',gmt:1,langs:['English'],exp:[['Shopify','Senior Product Manager','4 years'],['WeDevX School','Mentor · Career as PM','1 year']]},
+ sophie:{n:'Sophie Lin',r:4.9,rc:92,bio:'Senior UX Researcher. Portfolio review and research methods coaching.',tags:['UX Research','Portfolio review','Career Growth'],sp:6900,usd:75,next:'Tomorrow, 09:00',today:false,spec:'Research',lvl:'Junior',co:'Figma',tz:'London',gmt:1,langs:['English','Mandarin'],exp:[['Figma','Senior UX Researcher','3 years'],['WeDevX School','Mentor · UX Research','1 year']]},
+ olivia:{n:'Olivia Grant',r:4.7,rc:71,bio:'Design lead at Airbnb. From IC to design management transitions.',tags:['Design Management','1:1 coaching','Leadership'],sp:8500,usd:130,next:'Today, 22:00',today:true,spec:'Design',lvl:'Middle+',co:'Airbnb',tz:'San Francisco',gmt:-7,langs:['English'],exp:[['Airbnb','Design Lead','5 years'],['WeDevX School','Mentor · Design management','1 year']]},
+ amit:{n:'Amit Kumar',r:4.6,rc:58,bio:'Staff engineer at Stripe. System design & FAANG interview prep.',tags:['System Design','Engineering','FAANG'],sp:9200,usd:140,next:'Tomorrow, 17:00',today:false,spec:'Engineering',lvl:'Middle+',co:'Stripe',tz:'San Francisco',gmt:-7,langs:['English','Hindi'],exp:[['Stripe','Staff Engineer','6 years'],['WeDevX School','Mentor · System design','1 year']]},
+ emma:{n:'Emma Clarke',r:5.0,rc:64,bio:'Founding designer at Notion. 0→1 product design and craft reviews.',tags:['Product Design','Craft','0→1 Products'],sp:8100,usd:125,next:'Today, 19:30',today:true,spec:'Design',lvl:'Junior',co:'Notion',tz:'New York',gmt:-4,langs:['English'],exp:[['Notion','Founding Designer','5 years'],['WeDevX School','Mentor · Product design','1 year']]}
+};
+const ORDER=['daniel','jenna','sophie','olivia','amit','emma'];
+const DAYS=[{k:'wed',w:'Wed',d:24,n:3},{k:'thu',w:'Thu',d:25,n:4},{k:'fri',w:'Fri',d:26,n:2},{k:'sat',w:'Sat',d:27,n:4}];
+const SLOTS={wed:['17:00','18:00','21:30'],thu:['18:30','19:30','20:30','21:30'],fri:['18:30','20:00'],sat:['10:00','11:30','14:00','15:30']};
+const TAKEN={fri:'18:30'};  // слот «только что заняли» — состояние ошибки
+const DOW={Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday'};
+const JOBS=[
+ {t:'Associate Product Manager',co:'Stripe',lg:'S',c:'#635BFF',loc:'San Francisco, CA',f:'Remote',sal:'$95k–$120k',cat:'Product',m:'amit',rec:true},
+ {t:'Junior Product Designer',co:'Notion',lg:'N',c:'#111',loc:'New York, NY',f:'Hybrid',sal:'$85k–$105k',cat:'Design',m:'emma'},
+ {t:'Product Design Intern',co:'Airbnb',lg:'A',c:'#E0565B',loc:'San Francisco, CA',f:'Remote',sal:'$45k–$60k',cat:'Design',m:'olivia'},
+ {t:'Junior UX Researcher',co:'Figma',lg:'F',c:'#8B5CF6',loc:'London, UK',f:'Remote',sal:'$80k–$100k',cat:'Design',m:'sophie'},
+ {t:'Junior Frontend Engineer',co:'Vercel',lg:'V',c:'#111',loc:'Worldwide',f:'Remote',sal:'$90k–$115k',cat:'Engineering',m:null},
+ {t:'Junior Data Analyst',co:'Spotify',lg:'S',c:'#1DB954',loc:'Stockholm, SE',f:'Hybrid',sal:'$60k–$75k',cat:'Data',m:null}
+];
+const LB=[['Mavis Barry',980,'#D9962B'],['Elvin Bond',910,'#7B8191'],['Emma Berger',860,'#D9733F'],['Adam Mccall',720,'#2F8F6B'],['Neha Mayumi',650,'#9B5CD6'],['Aryan Roy',580,'#D04F6E'],['Jessamine Mumtaz',510,'#3E7BD8'],['Boston Thomas',430,'#2F8F6B'],['Rose Hines',360,'#D04F6E'],['Huzaifa Anas',280,'#3E7BD8']];
+const STEPS=[['discover','01 Поиск'],['mentors','02 Менторы'],['book','03 Бронь'],['prep','04 Подготовка'],['done','05 Готово'],['sessions','06 Мои сессии'],['points','07 Баллы'],['earn','08 Заработать'],['jobs','09 Вакансии']];
+const HINT={discover:'Введите запрос или нажмите Search',mentors:'Сравните менторов и нажмите Book session',book:'Выберите дату, слот и способ оплаты',prep:'Расскажите ментору о цели и подтвердите бронь',done:'Бронь готова — откройте Мои сессии',sessions:'Перенесите, отмените или оставьте отзыв за +50 SP',points:'Баланс и история — нажмите How to earn more',earn:'Скопируйте ссылку-приглашение и посмотрите рейтинг',jobs:'Отфильтруйте вакансии и откликнитесь'};
+
+/* ===== состояние ===== */
+let S;
+function fresh(){return{route:'discover',q:'',f:{spec:'',lvl:'',price:'',avail:''},tab:'top',sort:'best',loading:false,
+ m:'daniel',day:'thu',slot:'',pay:'usd',taken:{},err:'',ptab:'overview',goal:'Mock interview',topic:'',question:'',file:'',
+ bal:830,week:150,sessTab:'upcoming',cancelAsk:null,reviewed:false,invited:false,
+ up:[],past:[{id:'p1',m:'daniel',t:'Product strategy',d:'18 May 2023',rev:false},{id:'p2',m:'emma',t:'Product design review',d:'13 May 2023',rev:true},{id:'p3',m:'sophie',t:'Portfolio review',d:'11 May 2023',rev:true}],
+ canc:[{id:'c1',m:'amit',t:'System design',d:'3 May 2023',note:'9,200 SP returned to balance'}],
+ tx:[{a:'Friend referral',s:'Maya is finishing onboarding',d:'19 May, 16:08',v:300,st:'wait'},{a:'Mentorship session completed',s:'Product strategy with Daniel Moore',d:'18 May, 18:46',v:100,st:'ok'},{a:'Review written',s:'Feedback for Emma Clarke',d:'14 May, 09:22',v:50,st:'ok'},{a:'Session booked',s:'Portfolio review with Sophie Lin',d:'10 May, 11:40',v:-6900,st:'ok'},{a:'Course lesson completed',s:'Product discovery · lesson 4',d:'7 May, 20:15',v:100,st:'ok'},{a:'Session booking cancelled',s:'System design with Amit Kumar',d:'3 May, 14:02',v:-9200,st:'off'},{a:'7-day learning streak',s:'A full week of learning',d:'28 Apr, 08:00',v:75,st:'ok'}],
+ jcat:'All',jq:'',saved:{},applied:{}}}
+S=fresh();
+
+/* ===== утилиты ===== */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const img=k=>`<img class="ph" src="${IMG}${k}.webp" alt="" width="96" height="96">`;
+const svg={search:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+ book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>',
+ star:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+ user:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>',
+ fire:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-3 2-4 2-7 2 1 3 2 3 4"/></svg>',
+ check:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',
+ target:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>',
+ bm:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+ bmf:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+ grid:'▦',cal:'🗓',set:'⚙',job:'💼',sp:'★'};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function setBal(v){S.bal+=v;$('#spVal').textContent=fmt(S.bal);const p=$('#spPill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}
+function mentorTime(m,day,slot){ // время у ментора
+ let [h,mi]=slot.split(':').map(Number);let H=h+(m.gmt-6),d=day.d,w=DAYS.findIndex(x=>x.k===day.k);
+ const wd=['Wed','Thu','Fri','Sat','Sun','Mon','Tue'];let wi=w;
+ if(H<0){H+=24;d-=1;wi=(w+6)%7}if(H>=24){H-=24;d+=1;wi=(w+1)%7}
+ return {t:String(H).padStart(2,'0')+':'+String(mi).padStart(2,'0'),dif:wi!==w,label:(wi!==w?wd[wi]+', '+d+' May ':'')};
+}
+function endOf(slot){let [h,m]=slot.split(':').map(Number);m+=30;if(m>=60){h++;m-=60}return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+const gmt=g=>'GMT'+(g>=0?'+':'−')+Math.abs(g);
+
+/* ===== роутер ===== */
+function go(r,opt={}){Object.assign(S,opt);S.route=r;render();
+ const top=$('.win').getBoundingClientRect().top+scrollY-$('.guide').offsetHeight-6;if(scrollY>top+4||opt.scroll)scrollTo({top,behavior:'smooth'});
+ if(opt.focus!==false)app.focus({preventScroll:true});}
+function stepOf(r){return({discover:'discover',mentors:'mentors',book:'book',prep:'prep',done:'done',sessions:'sessions',points:'points',earn:'earn',jobs:'jobs'})[r]}
+function render(){
+ const r=S.route;
+ app.innerHTML=(V[r]||V.discover)();
+ $('#url').textContent='wedevx.co/'+({discover:'mentors',mentors:'mentors/search',book:'mentors/'+S.m,prep:'mentors/'+S.m+'/book',done:'bookings/confirmed',sessions:'dashboard/sessions',points:'dashboard/skillpoints',earn:'skillpoints/earn',jobs:'dashboard/jobs'})[r];
+ $('#navMentor').setAttribute('aria-current',['discover','mentors','book','prep','done'].includes(r));
+ const i=STEPS.findIndex(s=>s[0]===stepOf(r));
+ document.querySelectorAll('.steps button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+ const cur=document.querySelector('.steps [aria-current=true]');cur&&cur.parentNode.scrollTo({left:cur.offsetLeft-20,behavior:'smooth'});
+ $('#hint').textContent=HINT[r]||'';$('#cnt').textContent='Экран '+(i+1)+' из '+STEPS.length;
+ (A[r]||(()=>{}))();
+}
+
+/* ===== фильтрация менторов ===== */
+function list(){
+ let L=ORDER.map(k=>[k,M[k]]);const q=S.q.trim().toLowerCase(),f=S.f;
+ if(q)L=L.filter(([k,m])=>(m.n+' '+m.bio+' '+m.tags.join(' ')+' '+m.spec+' '+m.co).toLowerCase().split(/[^a-z0-9→+]+/).some(w=>w&&q.split(/\s+/).some(x=>x.length>1&&w.startsWith(x.replace(/[^a-z0-9]/g,'')))));
+ if(f.spec)L=L.filter(([k,m])=>m.spec===f.spec);
+ if(f.lvl)L=L.filter(([k,m])=>m.lvl===f.lvl);
+ if(f.price)L=L.filter(([k,m])=>m.usd<=+f.price);
+ if(f.avail==='today')L=L.filter(([k,m])=>m.today);
+ return L;
+}
+function sorted(L){
+ if(S.tab==='today')L=L.filter(([k,m])=>m.today);
+ if(S.tab==='top')L=L.filter(([k,m])=>m.r>=4.5);
+ if(S.sort==='price')L=[...L].sort((a,b)=>a[1].usd-b[1].usd);
+ if(S.sort==='rating')L=[...L].sort((a,b)=>b[1].r-a[1].r);
+ return L;
+}
+const FL={spec:['Specialization',[['','Any specialization'],['Product','Product'],['Design','Design'],['Research','UX Research'],['Engineering','Engineering']]],
+ lvl:['Level',[['','Any level'],['Junior','For juniors'],['Career switch','Career switch'],['Middle+','Middle and up']]],
+ price:['Price',[['','Any price'],['80','Up to $80'],['125','Up to $125']]],
+ avail:['Availability',[['','Any time'],['today','Available today']]]};
+function selects(){return Object.entries(FL).map(([k,[lab,o]])=>`<label class="sr" style="position:absolute;left:-9999px" for="f-${k}">${lab}</label><select class="sel" id="f-${k}" data-f="${k}">${o.map(([v,t])=>`<option value="${v}"${S.f[k]===v?' selected':''}>${v===''?lab:t}</option>`).join('')}</select>`).join('')}
+
+/* ===== экраны ===== */
+const V={
+discover(){return`<section class="hero"><div class="tabs" role="tablist"><button role="tab" aria-selected="true">Mentors</button><button role="tab" aria-selected="false" data-soon>Group session</button></div>
+ <h2 class="h1">Find a mentor to grow faster in&nbsp;your&nbsp;career</h2><p class="sub">Book 1:1 sessions with experts from top tech companies. Clear guidance and actionable feedback for your next step.</p>
+ <form class="search" id="sf" role="search"><span class="ic">${svg.search}</span><input id="q" type="search" value="${esc(S.q)}" placeholder='Try “Product Manager”, “UX portfolio review” or “Interview prep”' aria-label="Search mentors"><button class="btn" type="submit">Search</button></form>
+ <div class="ex">Try: <button type="button" data-ex="Product Manager">Product Manager</button><button type="button" data-ex="Portfolio review">UX portfolio review</button><button type="button" data-ex="Interview prep">Interview prep</button></div>
+ <div class="filters">${selects()}</div>
+ <p class="trust"><span class="star">★</span> <b>4.8 average</b> · Verified mentors · reviews after every session</p></section>`},
+mentors(){const base=list();const L=sorted(base);const today=base.filter(([k,m])=>m.today).length;
+ const act=[];if(S.q)act.push(['q','“'+S.q+'”']);Object.entries(S.f).forEach(([k,v])=>{if(v)act.push([k,FL[k][1].find(o=>o[0]===v)[1]])});
+ return`<div class="pad"><div class="lhead"><div class="tabs" role="tablist" style="border:0">
+ <button role="tab" data-tab="top" aria-selected="${S.tab==='top'}">★ Top mentors</button><button role="tab" data-tab="today" aria-selected="${S.tab==='today'}">Available today (${today})</button><button role="tab" data-tab="all" aria-selected="${S.tab==='all'}">All mentors (${base.length})</button></div>
+ <label class="mut" style="font-size:14px">Sort by: <select class="sel" id="sort" style="height:40px"><option value="best"${S.sort==='best'?' selected':''}>Best match</option><option value="price"${S.sort==='price'?' selected':''}>Price: low to high</option><option value="rating"${S.sort==='rating'?' selected':''}>Rating</option></select></label></div>
+ ${act.length?`<div class="active">${act.map(([k,t])=>`<button type="button" data-clr="${k}" aria-label="Remove filter ${esc(t)}">${esc(t)} ✕</button>`).join('')}<button type="button" data-clr="all" style="background:#fff">Reset all</button></div>`:''}
+ ${S.loading?`<div class="grid3" aria-busy="true">${'<div class="skel"></div>'.repeat(6)}</div>`:
+ L.length?`<div class="grid3">${L.map(([k,m],i)=>`<article class="card mc${i===0&&S.sort==='best'?' best':''}">${i===0&&S.sort==='best'?'<span class="tagbest">Best match</span>':''}${img(k)}<h3>${m.n} <span class="dot" title="Online"></span></h3>
+ <div style="font-size:15px"><span class="star">★</span> <b>${m.r.toFixed(1)}</b> <span class="mut">(${m.rc} reviews)</span></div><p class="bio">${m.bio}</p>
+ <div class="tags">${m.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+ <div class="price"><span class="star">★</span><span class="spv">${fmt(m.sp)} SP</span><span class="mut">·</span>$${m.usd}</div>
+ <button class="btn" type="button" data-book="${k}">Book session</button><span class="slot"><span class="dot"></span>Next slot: ${m.next}</span></article>`).join('')}</div>`:
+ `<div class="card empty"><div class="ico">${svg.search}</div><h3 class="h3">No mentors match your filters</h3><p class="mut">Try removing a filter or broaden your search — mentor prices on WeDevX start from $75.</p><div class="acts" style="justify-content:center"><button class="btn btn--sm" type="button" data-clr="all">Reset filters</button><button class="btn btn--2 btn--sm" type="button" data-all>Browse all mentors</button></div></div>`}</div>`},
+book(){const m=M[S.m],day=DAYS.find(d=>d.k===S.day);const can=S.bal>=m.sp;
+ return`<div class="pad"><div class="pb"><section>
+ <div class="prof"><img class="ph ph--lg" src="${IMG+S.m}.webp" alt="" width="112" height="112"><div><h2 class="h2">${m.n}</h2><p style="margin:6px 0" class="mut">${m.bio}</p>
+ <div style="font-size:15px;display:flex;gap:14px;flex-wrap:wrap"><span><span class="star">★</span> <b>${m.r.toFixed(1)}</b> <span class="mut">(${m.rc} reviews)</span></span><span style="color:var(--gtx);font-weight:600"><span class="dot"></span> Next slot: ${m.next}</span></div>
+ <div class="soc" aria-hidden="true"><span>🌐</span><span>▶</span><span>in</span><span>Bē</span></div></div></div>
+ <div class="tabs sec" role="tablist"><button role="tab" data-ptab="overview" aria-selected="${S.ptab==='overview'}">Overview</button><button role="tab" data-ptab="reviews" aria-selected="${S.ptab==='reviews'}">Reviews (${m.rc})</button><button role="tab" data-ptab="group" aria-selected="${S.ptab==='group'}">Group Session</button></div>
+ ${S.ptab==='overview'?`<p style="margin-top:18px">Hi, I'm ${m.n.split(' ')[0]}, ${m.exp[0][1].split(' · ')[0].toLowerCase()} at ${m.exp[0][0]}. I help WeDevX students turn a course into a first role: we pick one concrete goal and work on it in 30 minutes.</p>
+ <div class="sec"><h3 class="h3">Experience</h3><ul class="exp">${m.exp.map(e=>`<li><span><b>${e[0]}</b> <span class="r">${e[1]}</span></span><span class="mut">${e[2]}</span></li>`).join('')}</ul></div>
+ <div class="sec"><h3 class="h3">Expertise</h3><div class="tags" style="justify-content:flex-start">${m.tags.map(t=>`<span class="chip b-p" style="border-color:var(--lav)">${t}</span>`).join('')}</div></div>
+ <div class="sec"><h3 class="h3">Fluent in</h3><div class="tags" style="justify-content:flex-start">${m.langs.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>`:
+ S.ptab==='reviews'?`<div class="rev"><b>★★★★★ Aidana K.</b> · Mock interview<br><span class="mut">Clear structure, I knew exactly what to fix before my interview.</span></div><div class="rev"><b>★★★★★ Timur S.</b> · CV review<br><span class="mut">Got three concrete edits and a plan for the next two weeks.</span></div><div class="rev"><b>★★★★☆ Maria L.</b> · Career plan<br><span class="mut">Helpful session, would book again with SkillPoints.</span></div><p class="mut" style="font-size:14px">Отзывы — демо-наполнение.</p>`:
+ `<div class="card empty" style="margin-top:18px"><h3 class="h3">No group sessions this week</h3><p class="mut">${m.n.split(' ')[0]} runs group sessions twice a month.</p></div>`}
+ </section>
+ <aside class="card book" aria-labelledby="bk"><h3 class="h3" id="bk">Book a session</h3><p class="stepn">Step 1 of 2 · Time and payment</p>
+ ${S.err?`<div class="err" style="margin-top:16px" role="alert"><b>!</b><span><b>This slot was just booked.</b> ${S.err} on ${day.d} May is no longer available. You were not charged. Choose another time below.</span></div>`:''}
+ <label class="lbl" for="topic">Select topic</label><select class="sel" id="topic" style="width:100%">${m.tags.map(t=>`<option${S.topic===t?' selected':''}>${t}</option>`).join('')}</select>
+ <span class="lbl">Select date</span><div class="dates" role="group" aria-label="Date">${DAYS.map(d=>`<button type="button" data-day="${d.k}" aria-pressed="${S.day===d.k}">${d.w}<b>${d.d} May</b>${d.n} slots</button>`).join('')}<button type="button" class="more" data-soon aria-label="Next days">›</button></div>
+ <span class="lbl">Available time slots</span><p class="tz">In your local timezone (Asia/Bishkek) · <button type="button" data-tzu>Update</button></p>
+ <div class="slots" role="group" aria-label="Time slot">${SLOTS[S.day].map(s=>{const dis=S.taken[S.day+s];return`<button type="button" data-slot="${s}" aria-pressed="${S.slot===s}"${dis?' disabled':''}>${s} – ${endOf(s)} GMT+6</button>`}).join('')}</div>
+ <span class="lbl">Pay with</span><div class="pay" role="group" aria-label="Payment"><button type="button" data-pay="usd" aria-pressed="${S.pay==='usd'}">$${m.usd}</button><button type="button" data-pay="sp" aria-pressed="${S.pay==='sp'}"${can?'':' disabled'}>${fmt(m.sp)} SP</button></div>
+ <p class="small">${can?`You have ${fmt(S.bal)} SP · enough to pay with SkillPoints`:`You have ${fmt(S.bal)} SP · ${fmt(m.sp-S.bal)} SP more to pay with SkillPoints. <button type="button" data-go="earn" style="border:0;background:none;color:var(--p);font-weight:600;padding:0;text-decoration:underline">How to earn</button>`}</p>
+ <div class="total"><span>Total</span><span><b>${S.pay==='usd'?'$'+m.usd:fmt(m.sp)+' SP'}</b><small>${S.pay==='usd'?'or '+fmt(m.sp)+' SP':'or $'+m.usd}</small></span></div>
+ ${S.slot?`<button class="btn btn--w" type="button" data-cont>Continue · ${day.d} May, ${S.slot}</button>`:`<button class="btn btn--w" type="button" disabled>Choose a time slot</button>`}
+ </aside></div></div>`},
+prep(){const m=M[S.m],day=DAYS.find(d=>d.k===S.day),mt=mentorTime(m,day,S.slot);const len=S.question.length;
+ return`<div class="pad"><div class="two"><section class="card" style="padding:26px"><p class="k" style="color:var(--p)">Step 2 of 2</p><h2 class="h2">Prepare your session</h2><p class="mut">${m.n.split(' ')[0]} reads this before the call, so you spend 30 minutes on your question, not on context.</p>
+ <label class="lbl" for="topic2">Topic</label><select class="sel" id="topic2" style="width:100%">${m.tags.map(t=>`<option${(S.topic||m.tags[0])===t?' selected':''}>${t}</option>`).join('')}</select>
+ <span class="lbl">Goal of the session</span><div class="goals" role="group" aria-label="Goal">${['Mock interview','CV review','Career plan','Other'].map(g=>`<button type="button" data-goal="${g}" aria-pressed="${S.goal===g}">${g}</button>`).join('')}</div>
+ <label class="lbl" for="qq">Your question for ${m.n.split(' ')[0]}</label><textarea class="field" id="qq" rows="4" maxlength="500" placeholder="I have a PM interview at a fintech startup next week. Can we run a mock product-sense round and go through my answers?">${esc(S.question)}</textarea><div class="cntr"><span id="qc">${len}</span> / 500</div>
+ <span class="lbl">Attach CV or portfolio <span style="text-transform:none;font-weight:500">(optional)</span></span><button type="button" class="drop" data-file>${S.file?'📎 '+S.file+' · remove':'+ Add file'}</button></section>
+ <aside class="card sum" style="padding:26px"><h3 class="h3">Booking summary</h3><div class="minis" style="margin:14px 0 0"><img src="${IMG+S.m}.webp" alt=""><div><b>${m.n}</b><br><span class="mut" style="font-size:14px">${m.exp[0][1].split(' · ')[0]} · <span class="star">★</span> ${m.r.toFixed(1)}</span></div></div>
+ <dl><dt>Date</dt><dd>${day.w}, ${day.d} May 2023</dd><dt>Time</dt><dd>${S.slot} – ${endOf(S.slot)} GMT+6<br><span class="mut" style="font-weight:400;font-size:13px">your time · Asia/Bishkek</span></dd><dt>Format</dt><dd>1:1 video call · 30 min</dd><dt>Goal</dt><dd>${S.goal}</dd></dl>
+ <div class="warn"><b>⚠</b><span><b>Different time zones.</b> ${m.n.split(' ')[0]} is in ${m.tz} (${gmt(m.gmt)}). For them the session starts at ${mt.label}${mt.t}.</span></div>
+ <div class="total"><span>Total</span><b>${S.pay==='usd'?'$'+m.usd:fmt(m.sp)+' SP'}</b></div><p class="small" style="margin:-8px 0 14px">${S.pay==='usd'?`Paying in $ · you have ${fmt(S.bal)} of ${fmt(m.sp)} SP`:`Paying with SkillPoints · ${fmt(S.bal-m.sp)} SP will remain`}</p>
+ <button class="btn btn--w" type="button" data-confirm>Confirm and pay ${S.pay==='usd'?'$'+m.usd:fmt(m.sp)+' SP'}</button><button class="btn btn--2 btn--w" type="button" data-back style="margin-top:10px">Back to time</button>
+ <p class="small" style="text-align:center">Reschedule or cancel later in My sessions.</p></aside></div></div>`},
+done(){const s=S.up[0];if(!s)return V.discover();const m=M[s.m];
+ return`<div class="pad"><div class="card done"><div class="ok">✓</div><h2 class="h2">Session booked!</h2><p class="mut">${m.n.split(' ')[0]} will see your topic and question before the call.</p>
+ <div class="minis"><img src="${IMG+s.m}.webp" alt=""><div><b>${s.dw}, ${s.d} May 2023</b><br>${s.slot} – ${endOf(s.slot)} GMT+6 (Asia/Bishkek)<br><span class="mut" style="font-size:14px">${esc(s.topic)} · 30 min · Paid ${s.paid}</span></div></div>
+ <div class="acts" style="justify-content:center"><button class="btn btn--sm" type="button" data-cal>Add to calendar</button><button class="btn btn--2 btn--sm" type="button" data-go="sessions">Go to My sessions</button></div>
+ <p class="small">A confirmation and the meeting link are sent to your email.</p></div></div>`},
+sessions(){return dash('sessions',`<h2 class="h2">My sessions</h2>
+ <div class="tabs" role="tablist" style="margin-top:14px"><button role="tab" data-st="upcoming" aria-selected="${S.sessTab==='upcoming'}">Upcoming (${S.up.length})</button><button role="tab" data-st="past" aria-selected="${S.sessTab==='past'}">Past (${S.past.length})</button><button role="tab" data-st="cancelled" aria-selected="${S.sessTab==='cancelled'}">Cancelled (${S.canc.length})</button></div>
+ ${S.sessTab==='upcoming'?(S.up.length?S.up.map(s=>{const m=M[s.m],mt=mentorTime(m,DAYS.find(d=>d.k===s.day),s.slot);return`<article class="card sess" style="margin-top:18px"><div class="sess__top"><img src="${IMG+s.m}.webp" alt=""><div style="flex:1"><h3 class="h3">${esc(s.goal)} · ${esc(s.topic)}</h3><span class="mut" style="font-size:15px">with ${m.n} · 30 min video call</span></div><span class="badge b-ok">✓ Confirmed</span></div>
+ <div class="sess__grid"><div><span class="k">When</span><b>${s.dw}, ${s.d} May 2023</b>${s.slot} – ${endOf(s.slot)} GMT+6</div><div><span class="k">Mentor time</span><b>${mt.label}${mt.t} · ${m.tz}</b>${gmt(m.gmt)}</div><div><span class="k">Payment</span><b>${s.paid} · paid</b>${s.pay==='usd'?'Returns to you if you cancel':'SP return to balance if you cancel'}</div></div>
+ ${s.question?`<div class="q"><b>Your question:</b> ${esc(s.question)}</div>`:''}
+ <div class="acts"><button class="btn btn--sm" type="button" data-msg="${s.m}">Message mentor</button><button class="btn btn--2 btn--sm" type="button" disabled title="Opens 10 minutes before the start">Join call</button><button class="btn btn--2 btn--sm" type="button" data-resch="${s.id}">Reschedule</button><button class="btn btn--red btn--sm" type="button" data-cancel="${s.id}">Cancel session</button></div>
+ ${S.cancelAsk===s.id?`<div class="confirm" role="alertdialog" aria-label="Cancel session?"><b>Cancel this session?</b><p style="margin:6px 0 12px;font-size:15px">${s.pay==='usd'?`${s.paid} returns to your card within 3–5 days.`:`${s.paid} returns to your SkillPoints balance right away.`} ${m.n.split(' ')[0]} gets a notification.</p><div class="acts" style="margin:0"><button class="btn btn--red btn--sm" type="button" data-cancel-yes="${s.id}">Yes, cancel</button><button class="btn btn--2 btn--sm" type="button" data-cancel-no>Keep session</button></div></div>`:''}
+ <p class="small">The call link opens 10 minutes before the start.</p></article>`}).join(''):
+ `<div class="card empty" style="margin-top:18px"><div class="ico">🗓</div><h3 class="h3">No upcoming sessions</h3><p class="mut">Book a mentor — sessions you book appear here with time in your zone.</p><button class="btn btn--sm" type="button" data-go="discover">Find a mentor</button></div>`):
+ S.sessTab==='past'?`<div class="list">${S.past.map(p=>{const m=M[p.m];return`<div class="card row"><img src="${IMG+p.m}.webp" alt=""><div class="grow1"><b>${p.t}</b><br><span class="mut" style="font-size:14px">${m.n} · ${p.d}</span></div><span class="badge b-ok">✓ Completed</span>${p.rev?`<button class="btn btn--2 btn--sm" type="button" data-book="${p.m}">Book again</button>`:`<button class="btn btn--2 btn--sm" type="button" data-review="${p.id}">Review · +50 SP</button>`}</div>`}).join('')}</div>`:
+ `<div class="list">${S.canc.map(p=>{const m=M[p.m];return`<div class="card row"><img src="${IMG+p.m}.webp" alt=""><div class="grow1"><b>${p.t}</b><br><span class="mut" style="font-size:14px">${m.n} · ${p.d} · ${p.note}</span></div><span class="badge b-off">✕ Cancelled</span><button class="btn btn--2 btn--sm" type="button" data-book="${p.m}">Book again</button></div>`}).join('')}</div>`}`)},
+points(){const tgt=M.daniel;const pct=Math.min(100,Math.floor(S.bal/tgt.sp*100));
+ return dash('points',`<h2 class="h2">SkillPoints</h2><p class="mut" style="margin:4px 0 18px">Your balance, rewards and every operation with its status.</p>
+ <div class="bal"><div><span class="k">Current balance</span><div class="num"><span class="star">★</span>${fmt(S.bal)} <small>SP</small></div></div>
+ <div class="prog"><div style="display:flex;justify-content:space-between;gap:10px"><b>Session with ${tgt.n}</b><b style="color:var(--p)">${pct}%</b></div><span class="mut" style="font-size:14px">${S.bal>=tgt.sp?'Enough to pay fully with SkillPoints':'Paid fully with SkillPoints · '+fmt(tgt.sp-S.bal)+' SP left'}</span><div class="bar"><i style="width:${pct}%"></i></div><div style="display:flex;justify-content:space-between;font-size:13px" class="mut"><span>${fmt(S.bal)} SP</span><span>${fmt(tgt.sp)} SP</span></div></div></div>
+ <section class="card" style="margin-top:20px;padding:20px;overflow-x:auto"><div class="lhead"><div><h3 class="h3">Transaction history</h3><span class="mut" style="font-size:14px">Pending — waiting for a condition · Cancelled — returned to balance</span></div><button class="btn btn--3 btn--sm" type="button" data-go="earn">How to earn more →</button></div>
+ <table class="tbl" style="margin-top:12px"><thead><tr><th>Activity</th><th>Date · 2023</th><th style="text-align:right">SP</th><th>Status</th></tr></thead><tbody>
+ ${S.tx.map(t=>`<tr><td><b>${t.a}</b><small>${esc(t.s)}</small></td><td>${t.d}</td><td class="n ${t.st==='off'?'strike':t.v>0?'plus':'minus'}">${t.v>0?'+':'−'}${fmt(Math.abs(t.v))}</td><td>${t.st==='ok'?'<span class="badge b-ok">✓ Success</span>':t.st==='wait'?'<span class="badge b-wait">◷ Pending</span><small>until onboarding</small>':'<span class="badge b-off">✕ Cancelled</span>'}</td></tr>`).join('')}
+ </tbody></table></section>`)},
+earn(){const you=S.week;const rank=LB.filter(x=>x[1]>you).length+1;const need=rank>1?LB[rank-2][1]-you:0;
+ return`<section class="earnhero"><div style="font-size:30px" class="star">★</div><h2 class="h1" style="font-size:clamp(26px,3vw,36px)">Earn SkillPoints, unlock mentors</h2><p class="mut" style="max-width:560px;margin:10px auto 0">Every course lesson gives +100 SP. Pay for a session with SkillPoints instead of $ — at the mentor’s price, from 6,900 SP.</p></section>
+ <div class="pad"><p class="k" style="text-align:center">Ways to earn</p><h3 class="h3" style="text-align:center">Beyond lessons: 6 more ways</h3>
+ <div class="ways">${[['book','Complete a session','+100 SP','Every completed 1:1 session.'],['star','Leave a review','+50 SP','Review your mentor after the call.'],['user','Refer a friend','+300 SP','When your friend finishes onboarding.'],['fire','7-day streak','+75 SP','Learn 7 days in a row.'],['check','Complete onboarding','+75 SP','Set up your profile and goals.'],['target','Hit a milestone','+200 SP','Reach a career goal you set.']].map(w=>`<div class="card way"><div class="ic">${svg[w[0]]}</div><b>${w[1]}</b><div class="v">${w[2]}</div><span class="mut" style="font-size:14px">${w[3]}</span></div>`).join('')}</div>
+ <div class="invite"><div><h3 class="h2" style="font-size:24px">Invite friends, earn 300 SP</h3><p style="margin:8px 0 0;opacity:.9">You both get 300 SP when your friend finishes onboarding. Until then it shows as Pending in your history.</p></div>
+ <div><div class="lnk"><label for="inv" style="position:absolute;left:-9999px">Invite link</label><input id="inv" readonly value="wedevx.co/invite/alina-r"><button class="btn btn--sm" type="button" data-copy>${S.invited?'Copied ✓':'Copy'}</button></div><div class="share"><button type="button" data-share="Telegram">Telegram</button><button type="button" data-share="WhatsApp">WhatsApp</button><button type="button" data-share="LinkedIn">LinkedIn</button></div></div></div>
+ <section class="card lb" aria-labelledby="lbt"><h3 class="h3" id="lbt" style="text-align:center;margin-top:10px">See where you stand</h3><p class="mut" style="text-align:center;margin:2px 0 10px;font-size:14px">Weekly rating · resets every 7 days</p>
+ ${LB.map((x,i)=>`<div class="lbr${i<3?' g'+(i+1):''}"><span class="pos">${i+1}</span><span class="av" style="background:${x[2]}">${x[0].split(' ').map(s=>s[0]).join('')}</span><span class="nm">${x[0]}</span><span class="pts">★ ${x[1]} SP</span></div>`).join('')}
+ <div class="lbr you"><span class="pos">${rank}</span><span class="av" style="background:#fff;color:var(--p)">AR</span><span class="nm">Alina R. · you</span><span class="pts">★ ${you} SP</span></div>
+ <p class="small" style="text-align:center">${need?need+' SP to reach #'+(rank-1)+' · ':''}the board resets every 7 days</p><div style="text-align:center;margin:10px 0"><button class="btn btn--2 btn--sm" type="button" data-soon>Start learning to climb</button></div></section></div>`},
+jobs(){const cats=['All','Product','Design','Engineering','Data'];const q=S.jq.toLowerCase();
+ const L=JOBS.map((j,i)=>[j,i]).filter(([j])=>(S.jcat==='All'||j.cat===S.jcat)&&(!q||(j.t+' '+j.co).toLowerCase().includes(q)));
+ return dash('jobs',`<div class="jhead"><span class="badge b-p" style="background:#fff">OPPORTUNITIES</span><h2 class="h2" style="margin-top:10px">Find your next role</h2><p class="mut" style="margin:4px 0 0">Entry-level roles from companies where WeDevX mentors work.</p></div>
+ <div class="fchips" role="group" aria-label="Category">${cats.map(c=>`<button type="button" data-jc="${c}" aria-pressed="${S.jcat===c}">${c}</button>`).join('')}</div>
+ <div style="position:relative;margin-top:12px"><label for="jq" style="position:absolute;left:-9999px">Search roles or companies</label><input class="field" id="jq" type="search" placeholder="Search roles or companies" value="${esc(S.jq)}"></div>
+ <div class="lhead" style="margin-top:18px"><h3 class="h3">All opportunities</h3><span class="mut" style="font-size:14px">${L.length} roles</span></div>
+ ${L.length?`<div class="grid2">${L.map(([j,i])=>`<article class="card job${j.rec?' rec':''}">${j.rec?'<div class="rect">RECOMMENDED FOR YOU</div>':''}<div class="jtop"><span class="lg" style="background:${j.c}">${j.lg}</span><button class="bm" type="button" data-save="${i}" aria-pressed="${!!S.saved[i]}" aria-label="Save ${esc(j.t)}">${S.saved[i]?svg.bmf:svg.bm}</button></div>
+ <h3 class="h3">${j.t}</h3><span class="mut">${j.co}</span><div class="meta"><span class="chip m-loc">📍 ${j.loc}</span><span class="chip m-rem">${j.f}</span><span class="chip m-sal">${j.sal}</span></div>
+ ${j.m?`<div class="who"><img src="${IMG+j.m}.webp" alt=""><div><b>Mentor works here</b><br><span class="mut">${M[j.m].n}</span></div></div>`:`<div class="who" style="color:var(--mut)">Curated by the WeDevX careers team</div>`}<div class="sp1"></div>
+ ${S.applied[i]?`<button class="btn btn--3 btn--w" type="button" disabled style="background:#E3F7EE;border-color:#E3F7EE;color:var(--gtx)">✓ Applied via WeDevX</button>`:`<button class="btn btn--w" type="button" data-apply="${i}">Apply via WeDevX →</button>`}</article>`).join('')}</div>`:
+ `<div class="card empty" style="margin-top:16px"><h3 class="h3">No roles found</h3><p class="mut">Try another category or search.</p><button class="btn btn--sm" type="button" data-jreset>Show all roles</button></div>`}`)}
+};
+function dash(cur,inner){const it=[['sessions','🗓','My sessions'],['points','★','SkillPoints'],['jobs','💼','Job Portal']];
+ return`<div class="pad"><div class="dash"><aside class="card side"><h4>Student dashboard</h4><p>Your WeDevX journey</p><nav aria-label="Dashboard">
+ <button type="button" data-go="sessions">▦ Overview</button>${it.map(([k,i,t])=>`<button type="button" data-go="${k}" aria-current="${cur===k}">${i} ${t}</button>`).join('')}<button type="button" data-soon>⚙ Settings</button></nav>
+ <button class="grow" type="button" data-go="earn"><b>Earn as you grow</b>Sessions, reviews and referrals bring you closer to a session paid with SP.</button></aside><section>${inner}</section></div></div>`}
+
+/* ===== действия после отрисовки ===== */
+const A={
+discover(){const f=$('#sf');f.onsubmit=e=>{e.preventDefault();S.q=$('#q').value.trim();load()};
+ document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{S.q=b.dataset.ex;load()});
+ document.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{S.f[s.dataset.f]=s.value})},
+mentors(){const so=$('#sort');so&&(so.onchange=()=>{S.sort=so.value;render()})},
+book(){const t=$('#topic');t&&(t.onchange=()=>{S.topic=t.value})},
+prep(){const q=$('#qq');q.oninput=()=>{S.question=q.value;$('#qc').textContent=q.value.length};const t=$('#topic2');t.onchange=()=>{S.topic=t.value}},
+jobs(){const q=$('#jq');q.oninput=()=>{S.jq=q.value;const p=q.selectionStart;render();const n=$('#jq');n.focus();n.setSelectionRange(p,p)}}
+};
+function load(){S.tab=S.q||Object.values(S.f).some(Boolean)?'all':'top';S.loading=true;go('mentors');setTimeout(()=>{S.loading=false;if(S.route==='mentors')render()},650)}
+
+/* ===== клики ===== */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if('soon'in d){toast('В кейс входит Mentor on Demand — этот раздел не прототипировался');return}
+ if(d.go){go(d.go,{scroll:true});return}
+ if(d.tab){S.tab=d.tab;render();return}
+ if(d.clr){if(d.clr==='all'){S.q='';S.f={spec:'',lvl:'',price:'',avail:''};S.tab='all'}else if(d.clr==='q')S.q='';else S.f[d.clr]='';render();return}
+ if('all'in d){S.q='';S.f={spec:'',lvl:'',price:'',avail:''};S.tab='all';render();return}
+ if(d.book){Object.assign(S,{m:d.book,day:'thu',slot:'',err:'',ptab:'overview',topic:M[d.book].tags[0],pay:'usd'});go('book',{scroll:true});return}
+ if(d.ptab){S.ptab=d.ptab;render();return}
+ if(d.day){S.day=d.day;S.slot='';S.err='';render();return}
+ if(d.slot){S.slot=d.slot;render();return}
+ if('tzu'in d){toast('Пояс определяется автоматически: Asia/Bishkek (GMT+6)');return}
+ if(d.pay){S.pay=d.pay;render();return}
+ if('cont'in d){if(TAKEN[S.day]===S.slot&&!S.taken[S.day+S.slot]){S.taken[S.day+S.slot]=1;S.err=S.slot+' – '+endOf(S.slot)+' GMT+6';S.slot='';render();toast('Состояние ошибки: слот заняли, пока вы выбирали');return}
+  S.err='';if(!S.question)S.question='';go('prep',{scroll:true});return}
+ if(d.goal){S.goal=d.goal;render();return}
+ if('file'in d){S.file=S.file?'':'Alina_CV.pdf';render();return}
+ if('back'in d){go('book');return}
+ if('confirm'in d){const m=M[S.m],day=DAYS.find(x=>x.k===S.day);const id='u'+Date.now();
+  const s={id,m:S.m,day:S.day,dw:DOW[day.w],d:day.d,slot:S.slot,topic:S.topic||m.tags[0],goal:S.goal,question:S.question,pay:S.pay,paid:S.pay==='usd'?'$'+m.usd:fmt(m.sp)+' SP'};
+  S.up.unshift(s);S.taken[S.day+S.slot]=1;
+  if(S.pay==='sp'){setBal(-m.sp);S.tx.unshift({a:'Session booked',s:s.topic+' with '+m.n,d:'24 May, 12:10',v:-m.sp,st:'ok'})}
+  S.sessTab='upcoming';go('done',{scroll:true});return}
+ if('cal'in d){toast('Событие добавлено в календарь (демо)');return}
+ if(d.st){S.sessTab=d.st;S.cancelAsk=null;render();return}
+ if(d.msg){toast('Чат с ментором откроется здесь (демо)');return}
+ if(d.resch){const s=S.up.find(x=>x.id===d.resch);Object.assign(S,{m:s.m,day:s.day,slot:'',err:'',pay:s.pay,topic:s.topic});S.up=S.up.filter(x=>x.id!==s.id);delete S.taken[s.day+s.slot];
+  if(s.pay==='sp'){setBal(M[s.m].sp)}toast('Выберите новое время — старый слот освобождён');go('book',{scroll:true});return}
+ if(d.cancel){S.cancelAsk=d.cancel;render();return}
+ if('cancelNo'in d){S.cancelAsk=null;render();return}
+ if(d.cancelYes){const s=S.up.find(x=>x.id===d.cancelYes);S.up=S.up.filter(x=>x.id!==s.id);delete S.taken[s.day+s.slot];S.cancelAsk=null;
+  S.canc.unshift({id:'c'+s.id,m:s.m,t:s.topic,d:s.d+' May 2023',note:s.pay==='usd'?s.paid+' refunded':s.paid+' returned to balance'});
+  if(s.pay==='sp'){setBal(M[s.m].sp);S.tx=S.tx.map(t=>t.v===-M[s.m].sp&&t.d==='24 May, 12:10'?{...t,a:'Session booking cancelled',st:'off'}:t)}
+  S.sessTab='cancelled';render();toast('Сессия отменена — '+(s.pay==='usd'?'деньги вернутся на карту':'баллы вернулись на баланс'));return}
+ if(d.review){openReview(d.review);return}
+ if(d.copy!==undefined&&'copy'in d){const v='https://wedevx.co/invite/alina-r';(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Ссылка скопирована'),()=>toast('Ссылка: '+v));S.invited=true;render();return}
+ if(d.share){toast('Откроется '+d.share+' с готовым текстом приглашения (демо)');return}
+ if(d.jc){S.jcat=d.jc;render();return}
+ if('jreset'in d){S.jcat='All';S.jq='';render();return}
+ if(d.save){S.saved[d.save]=!S.saved[d.save];render();toast(S.saved[d.save]?'Вакансия сохранена':'Убрано из сохранённых');return}
+ if(d.apply){S.applied[d.apply]=1;render();toast('Отклик отправлен через WeDevX (демо)');return}
+});
+
+/* ===== отзыв ===== */
+function openReview(id){const p=S.past.find(x=>x.id===id),m=M[p.m];let st=0;const md=$('#modal'),bx=md.querySelector('.modal__b');
+ bx.innerHTML=`<h3 class="h3" id="mt">How was your session?</h3><p class="mut" style="margin:6px 0 0">${p.t} with ${m.n} · ${p.d}</p><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-pressed="false" aria-label="${i} of 5">★</button>`).join('')}</div>
+ <label class="lbl" for="rt" style="margin-top:0">What helped most?</label><textarea class="field" id="rt" rows="3" placeholder="e.g. Clear structure for the interview"></textarea>
+ <div class="acts"><button class="btn" type="button" id="rsend" disabled>Send review · +50 SP</button><button class="btn btn--2" type="button" id="rclose">Later</button></div>`;
+ md.hidden=false;bx.querySelector('[data-s]').focus();
+ bx.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st=+b.dataset.s;bx.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s<=st));$('#rsend').disabled=false});
+ const close=()=>{md.hidden=true};$('#rclose').onclick=close;md.onclick=e=>{if(e.target===md)close()};
+ document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
+ $('#rsend').onclick=()=>{p.rev=true;S.week+=50;setBal(50);S.tx.unshift({a:'Review written',s:'Feedback for '+m.n,d:'24 May, 12:20',v:50,st:'ok'});close();render();toast('Спасибо за отзыв! +50 SP на балансе')};
+}
+
+/* ===== шаги сценария ===== */
+const nav=$('.steps');
+STEPS.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>jump(k);nav.appendChild(b)});
+function jump(k){
+ if(k==='mentors'&&!S.q){load();return}
+ if(k==='book'){Object.assign(S,{m:S.m||'daniel',err:''});if(!S.topic)S.topic=M[S.m].tags[0]}
+ if(k==='prep'||k==='done'){if(!S.slot&&!S.up.length){Object.assign(S,{m:'daniel',day:'thu',slot:'20:30',topic:'Product management',goal:'Mock interview',question:S.question||'I have a PM interview at a fintech startup next week. Can we run a mock product-sense round and go through my answers?'})}}
+ if(k==='done'&&!S.up.length){const m=M[S.m],day=DAYS.find(x=>x.k===S.day);S.up.unshift({id:'u0',m:S.m,day:S.day,dw:DOW[day.w],d:day.d,slot:S.slot||'20:30',topic:S.topic||m.tags[0],goal:S.goal,question:S.question,pay:'usd',paid:'$'+m.usd});S.taken[S.day+(S.slot||'20:30')]=1}
+ if(k==='prep'&&!S.slot){S.slot='20:30'}
+ go(k,{scroll:true});
+}
+$('#reset').onclick=()=>{S=fresh();$('#spVal').textContent='830';go('discover',{scroll:true})};
+render();
+</script>
+</body></html>
