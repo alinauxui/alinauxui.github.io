@@ -486,3 +486,19 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .js .rv{transform:translateY(12px)}
   .c-title{font-size:clamp(44px,13.4vw,58px)}
 }
+
+/* Телефон: крупный фрагмент главного слайда, весь слайд — по нажатию */
+.board .board__m,.board .board__hint{display:none}
+@media (max-width:820px){
+  .board.has-m > img:not(.board__m){display:none}
+  .board.has-m .board__m{display:block;width:100%;height:auto}
+  .board.has-m .board__hint{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px 14px;background:var(--white);color:var(--wine);font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+  .board__hint b{font-weight:500;font-size:15px}
+}
+
+/* Телефон: слайды с полями и отступами, не вплотную к краям */
+@media (max-width:820px){
+  .boards{gap:16px;padding:0 12px}
+  .board{border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(21,16,18,.45)}
+  .boards-more{padding:0 12px}
+}
