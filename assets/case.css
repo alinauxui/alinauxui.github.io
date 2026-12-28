@@ -390,7 +390,7 @@ ul,ol{padding:0;list-style:none}
 .c-back:hover{text-decoration:underline}
 .c-hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,90px);align-items:center}
 .c-hero .case__meta{margin-bottom:22px}
-.c-title{font-size:clamp(58px,9vw,150px);color:var(--wine);margin-bottom:24px;overflow:hidden}
+.c-title{font-size:clamp(58px,9vw,130px);color:var(--wine);margin-bottom:24px;overflow:hidden}
 .c-title span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
 .loaded .c-title span{transform:none}
 .c-hero p{max-width:34em;margin-bottom:16px}
