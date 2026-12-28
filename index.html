@@ -186,21 +186,14 @@ ul,ol{padding:0;list-style:none}
 .cover--web .cover__dev{top:14%;right:9%;width:54%;aspect-ratio:16/11;border-radius:8px;transform:rotate(-4deg)}
 .cover--web .cover__dev::before{content:"";position:absolute;left:0;right:0;top:12%;border-top:1.5px solid currentColor}
 .cover__s{font-size:clamp(44px,5.4vw,88px);transform:rotate(-6deg);transform-origin:left bottom}
-/* Обложки кейсов: «отпечаток» на светлой подложке, в покое — в бордовом тоне сайта, при наведении — в цвете */
+/* Обложки кейсов: «отпечаток» на светлой подложке, в цвете */
 .cover--img{display:block;aspect-ratio:auto;padding:clamp(10px,1.1vw,16px) clamp(10px,1.1vw,16px) 0;background:var(--white);color:var(--wine);box-shadow:0 34px 60px -34px rgba(21,16,18,.45),0 2px 0 rgba(21,16,18,.04)}
 .cover--img::before{display:none}
 .cover--img:hover{transform:rotate(-1deg) translateY(-4px)}
 .cover__pic{position:relative;display:block;aspect-ratio:808/632;overflow:hidden;background:var(--ink)}
 .cover__pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .6s var(--ease)}
 .cover--img:hover .cover__pic img,.cover--img:focus-visible .cover__pic img{transform:scale(1.035)}
-@media (hover:hover){
-  .cover__pic img{filter:grayscale(1) contrast(1.08)}
-  .cover__pic::before,.cover__pic::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .6s var(--ease)}
-  .cover__pic::before{background:var(--cream);mix-blend-mode:multiply}
-  .cover__pic::after{background:var(--wine);mix-blend-mode:lighten}
-  .cover--img:hover .cover__pic img,.cover--img:focus-visible .cover__pic img{filter:none}
-  .cover--img:hover .cover__pic::before,.cover--img:hover .cover__pic::after,.cover--img:focus-visible .cover__pic::before,.cover--img:focus-visible .cover__pic::after{opacity:0}
-}
+
 .cover__cap{display:flex;align-items:baseline;gap:14px;padding:14px 4px 16px}
 .cover__no{font:400 13px/1 var(--sans);letter-spacing:.22em;color:var(--muted)}
 .cover__cap .script{font-size:clamp(30px,2.6vw,42px);line-height:1;color:var(--wine)}
@@ -470,6 +463,25 @@ ul,ol{padding:0;list-style:none}
 .about__rec q{display:block;font:italic 500 clamp(20px,1.8vw,26px)/1.35 var(--italic);color:var(--wine);quotes:"«" "»"}
 .about__rec p{margin-top:10px;font-size:16px}
 .about__rec a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+
+/* Экраны в первом экране */
+.ph--screen{background:#fff;box-shadow:0 24px 48px -28px rgba(21,16,18,.45)}
+.ph--screen img{object-fit:cover;object-position:50% 0}
+.ph--phone{background:#0d0e18;border:6px solid #1b1c22;border-radius:28px}
+.ph--phone img{object-position:50% 0}
+/* Карточки кейсов: проблема → решение → результат */
+.chain{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line)}
+.chain li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--ink)}
+.chain p{margin:0}
+.chain .label{padding-top:3px;color:var(--wine)}
+.chain li:last-child p{color:var(--wine)}
+@media (max-width:720px){
+  :root{--pad:24px}
+  .chain li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .hero__title{font-size:14.2vw}
+  .js .rv{transform:translateY(12px)}
+  .ph--phone{border-width:4px;border-radius:20px}
+}
 </style>
 </head>
 <body>
@@ -525,7 +537,7 @@ ul,ol{padding:0;list-style:none}
 
   <div class="collage">
     <div class="hero__col hero__col--l">
-      <figure class="ph ph--left duo rv"><img src="assets/about_bg_night.jpg" alt=""></figure>
+      <figure class="ph ph--left ph--screen rv"><img src="assets/hero/wedevx-search.webp" alt="Экран WeDevX: поиск ментора" width="1140" height="798"></figure>
       <span class="hero__script script" aria-hidden="true">Алина</span>
     </div>
     <figure class="ph ph--main face rv" id="face" style="--d:.12s"><img class="on" src="assets/face/px0_py0.webp" onerror="this.onerror=null;this.src='assets/hero_portrait.png'" alt="Алина Рысмендиева — продуктовый дизайнер" fetchpriority="high"></figure>
@@ -536,7 +548,7 @@ ul,ol{padding:0;list-style:none}
         <a href="#services">Прототипы</a>
       </nav>
       <div class="ph-wrap">
-        <figure class="ph ph--right rv" style="--d:.24s"><img src="assets/about_tunnel.jpg" alt=""></figure>
+        <figure class="ph ph--right ph--screen ph--phone rv" style="--d:.24s"><img src="cases/tumar-wallet-proto/home.webp" alt="Экран Tumar Wallet: главная" width="786" height="1704"></figure>
         <a class="badge badge--win" href="https://economist.kg/novosti/2023/10/24/tri-stratapa-prietienduiut-na-inviestitsii-do-10-tysiach-ot-accelerate-prosperity/" target="_blank" rel="noopener"><b>Один из трёх</b> <span>победителей Prosperity Cup</span> <small>из 71 команды</small></a>
       </div>
     </div>
@@ -580,13 +592,10 @@ ul,ol{padding:0;list-style:none}
           <h3 class="case__t display">Healthy Back</h3>
           <p class="case__role"><b>Роль.</b> Сооснователь и продуктовый дизайнер: исследование, продукт, UX/UI.</p>
           <p class="case__res"><b>Результат.</b> <a href="https://economist.kg/novosti/2023/10/24/tri-stratapa-prietienduiut-na-inviestitsii-do-10-tysiach-ot-accelerate-prosperity/" target="_blank" rel="noopener">Один из трёх победителей Prosperity Cup Kyrgyzstan 2023</a> (команда выступала как «Йога дом Атма»). MVP на Flutter собран, к пользователям не выпускался.</p>
-          <p class="stats__cap label">Масштаб исследования</p>
-          <ul class="stats">
-            <li><b>219</b> ответов в 4 анкетах</li>
-            <li><b>63</b> разговора с клиентами студии</li>
-            <li><b>30</b> глубинных интервью</li>
-            <li><b>15</b> человек проверили дизайн: 10 — прототип, 5 женщин 40+ — концепт</li>
-            <li><b>101</b> переход из рекламы в мессенджер за 3 дня</li>
+          <ul class="chain">
+            <li><span class="label">Проблема</span><p>7 из 10 участников теста прототипа споткнулись на регистрации</p></li>
+            <li><span class="label">Решение</span><p>В концепте — вход по номеру телефона и коду из SMS</p></li>
+            <li><span class="label">Результат</span><p>Экран с кодом 5 женщин 40+ оценили на 3,8 из 5; повторно не тестировали</p></li>
           </ul>
           <div class="case__links">
             <a class="btn btn--ghost" href="cases/healthy-back.html">Открыть кейс <span aria-hidden="true">→</span></a>
@@ -604,11 +613,10 @@ ul,ol{padding:0;list-style:none}
           <h3 class="case__t display">WeDevX</h3>
           <p class="case__role"><b>Роль.</b> Product Designer (стажировка), единственный дизайнер в команде.</p>
           <p class="case__res"><b>Результат.</b> Кликабельный MVP-прототип прошёл 3 раунда тестов с 17 участниками; после правок — 21 из 24 и 18 из 20 задач на новых сценариях.</p>
-          <ul class="stats">
-            <li><b>80</b> студентов в опросе</li>
-            <li><b>12</b> интервью со студентами</li>
-            <li><b>17</b> участников в 3 раундах тестов</li>
-            <li><b>9</b> экранов и 4 состояния одного пути</li>
+          <ul class="chain">
+            <li><span class="label">Проблема</span><p>57 из 80 студентов сложно найти ментора</p></li>
+            <li><span class="label">Решение</span><p>Поиск по цели, сравнение и бронь 1-на-1, баллы SkillPoints</p></li>
+            <li><span class="label">Результат</span><p>После правок — 21 из 24 и 18 из 20 задач без подсказок на новых сценариях</p></li>
           </ul>
           <div class="case__links">
             <a class="btn btn--ghost" href="cases/wedevx.html">Открыть кейс <span aria-hidden="true">→</span></a>
@@ -626,11 +634,10 @@ ul,ol{padding:0;list-style:none}
           <h3 class="case__t display">Tumar Wallet</h3>
           <p class="case__role"><b>Роль.</b> Одна, целиком: опрос, аудит по Нильсену, юзабилити-тесты, UX, UI и прототип криптокошелька. Тестовое задание, 2 дня.</p>
           <p class="case__res"><b>Результат.</b> Тест нашёл главную ошибку: 2 из 6 ошиблись в сумме перевода. В v4 появился экран «Проверьте перевод» — у 2 новых участников ошибок в сумме 0. Выборка маленькая: это сигнал, а не статистика.</p>
-          <ul class="stats">
-            <li><b>24</b> ответа в опросе</li>
-            <li><b>8</b> участников юзабилити-тестов</li>
-            <li><b>2 → 0</b> ошибки в сумме перевода: v3 → v4</li>
-            <li><b>6</b> версий экранов</li>
+          <ul class="chain">
+            <li><span class="label">Проблема</span><p>2 из 6 участников ошиблись в сумме перевода: 51 и 979 вместо 50 USDT</p></li>
+            <li><span class="label">Решение</span><p>Экран «Проверьте перевод»: сумма крупно, доля от баланса и вопрос</p></li>
+            <li><span class="label">Результат</span><p>У 2 новых участников ошибок в сумме не было; выборка маленькая</p></li>
           </ul>
           <div class="case__links">
             <a class="btn btn--ghost" href="cases/tumar-wallet.html">Открыть кейс <span aria-hidden="true">→</span></a>
@@ -648,14 +655,10 @@ ul,ol{padding:0;list-style:none}
           <h3 class="case__t display">Сайт тренера</h3>
           <p class="case__role"><b>Роль.</b> Одна, целиком: исследование, структура, тексты, UI-дизайн, вёрстка и запуск.</p>
           <p class="case__res"><b>Результат.</b> Сайт запущен; 6 из 7 учеников назвали его понятным, тренер отвечает на вопросы одной ссылкой.</p>
-          <ul class="stats">
-            <li><b>1</b> день на дизайн и вёрстку</li>
-            <li><b>6 из 7</b> учеников назвали сайт понятным</li>
-          </ul>
-          <p class="stats__cap label">Исследование</p>
-          <ul class="stats">
-            <li><b>63</b> разговора — тот же обзвон, что для Healthy Back</li>
-            <li><b>64%</b> клиентов студии старше 40 (36 из 56, назвавших возраст)</li>
+          <ul class="chain">
+            <li><span class="label">Проблема</span><p>Расписание и цены жили в сообщениях WhatsApp: ~40 одинаковых вопросов в день, со слов тренера</p></li>
+            <li><span class="label">Решение</span><p>Сайт, где на виду и залы, и сама Василя; данные тренер правит сама в Google Таблице</p></li>
+            <li><span class="label">Результат</span><p>Одна ссылка вместо вопросов; 6 из 7 учеников назвали сайт понятным</p></li>
           </ul>
           <div class="case__links">
             <a class="btn btn--ghost" href="cases/vasilya.html">Открыть кейс <span aria-hidden="true">→</span></a>

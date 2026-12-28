@@ -479,3 +479,10 @@ ul,ol{padding:0;list-style:none}
 .lb__in img{display:block;width:100%;height:auto}
 .lb.is-zoom .lb__in{width:250%}
 html.lb-open,html.lb-open body{overflow:hidden}
+
+/* Телефон: поля и заголовки (2026-12-29) */
+@media (max-width:720px){
+  :root{--pad:24px}
+  .js .rv{transform:translateY(12px)}
+  .c-title{font-size:clamp(44px,13.4vw,58px)}
+}
