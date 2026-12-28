@@ -464,11 +464,6 @@ ul,ol{padding:0;list-style:none}
 .about__rec p{margin-top:10px;font-size:16px}
 .about__rec a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
 
-/* Экраны в первом экране */
-.ph--screen{background:#fff;box-shadow:0 24px 48px -28px rgba(21,16,18,.45)}
-.ph--screen img{object-fit:cover;object-position:50% 0}
-.ph--phone{background:#0d0e18;border:6px solid #1b1c22;border-radius:28px}
-.ph--phone img{object-position:50% 0}
 /* Карточки кейсов: проблема → решение → результат */
 .chain{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line)}
 .chain li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--ink)}
@@ -480,7 +475,6 @@ ul,ol{padding:0;list-style:none}
   .chain li{grid-template-columns:minmax(0,1fr);gap:4px}
   .hero__title{font-size:14.2vw}
   .js .rv{transform:translateY(12px)}
-  .ph--phone{border-width:4px;border-radius:20px}
 }
 </style>
 </head>
@@ -537,7 +531,7 @@ ul,ol{padding:0;list-style:none}
 
   <div class="collage">
     <div class="hero__col hero__col--l">
-      <figure class="ph ph--left ph--screen rv"><img src="assets/hero/wedevx-search.webp" alt="Экран WeDevX: поиск ментора" width="1140" height="798"></figure>
+      <figure class="ph ph--left duo rv"><img src="assets/about_bg_night.jpg" alt=""></figure>
       <span class="hero__script script" aria-hidden="true">Алина</span>
     </div>
     <figure class="ph ph--main face rv" id="face" style="--d:.12s"><img class="on" src="assets/face/px0_py0.webp" onerror="this.onerror=null;this.src='assets/hero_portrait.png'" alt="Алина Рысмендиева — продуктовый дизайнер" fetchpriority="high"></figure>
@@ -548,7 +542,7 @@ ul,ol{padding:0;list-style:none}
         <a href="#services">Прототипы</a>
       </nav>
       <div class="ph-wrap">
-        <figure class="ph ph--right ph--screen ph--phone rv" style="--d:.24s"><img src="cases/tumar-wallet-proto/home.webp" alt="Экран Tumar Wallet: главная" width="786" height="1704"></figure>
+        <figure class="ph ph--right rv" style="--d:.24s"><img src="assets/about_tunnel.jpg" alt=""></figure>
         <a class="badge badge--win" href="https://economist.kg/novosti/2023/10/24/tri-stratapa-prietienduiut-na-inviestitsii-do-10-tysiach-ot-accelerate-prosperity/" target="_blank" rel="noopener"><b>Один из трёх</b> <span>победителей Prosperity Cup</span> <small>из 71 команды</small></a>
       </div>
     </div>
