@@ -57,10 +57,10 @@ ul,ol{padding:0;list-style:none}
 
 /* ===== Общие элементы ===== */
 .wrap{width:min(1320px,100%);margin:0 auto;padding:0 var(--pad)}
-.label{font:500 11px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.label{font:500 13px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase}
 .script{font-family:var(--script);font-weight:400;line-height:1;letter-spacing:0;text-transform:none}
 .display{font-family:var(--serif);font-weight:400;line-height:.9;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border:1px solid var(--wine);background:var(--wine);color:var(--cream);font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border:1px solid var(--wine);background:var(--wine);color:var(--cream);font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
 .btn:hover{background:var(--ink);border-color:var(--ink)}
 .btn span{transition:transform .3s var(--ease)}
 .btn:hover span{transform:translateX(4px)}
@@ -91,7 +91,7 @@ ul,ol{padding:0;list-style:none}
 @media (max-width:640px){.logo__mark{height:26px}}
 .logo em{font:italic 500 1.1em/1 var(--italic);letter-spacing:0;text-transform:none}
 .nav{display:flex;gap:clamp(14px,2vw,32px)}
-.nav a{position:relative;padding:8px 0;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.nav a{position:relative;padding:8px 0;white-space:nowrap;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
 .nav a[aria-current]{color:var(--wine)}
@@ -133,6 +133,9 @@ ul,ol{padding:0;list-style:none}
 .ph--main img{object-position:50% 20%}
 .ph-wrap{position:relative}
 .ph--right{height:clamp(140px,22vw,calc((100vh - 520px) * .68))}
+.ph--app{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.ph--app picture{display:block;height:100%}
+.ph--app img{object-position:50% 0}
 .hero__script{margin:14px 0 0 8%;font-size:clamp(44px,5.6vw,110px);color:var(--wine-lt);transform:translateY(.32em) rotate(-8deg);transform-origin:left center}
 .hero__tags{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:clamp(16px,2.2vw,30px);color:var(--wine)}
 .hero__tags a{border-bottom:1px solid transparent;transition:border-color .3s}
@@ -140,7 +143,7 @@ ul,ol{padding:0;list-style:none}
 .hero__tags--m{display:none}
 .badge{position:absolute;z-index:4;top:36%;right:-5%;width:clamp(124px,12vw,180px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;border-radius:50%;background:var(--sand);color:var(--ink);text-align:center;transform:rotate(-8deg)}
 .badge b{font:400 clamp(30px,3.2vw,48px)/.9 var(--serif)}
-.badge span{margin-top:6px;font:500 9px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.badge span{margin-top:6px;font:500 10px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 .badge small{max-width:8em;margin-top:4px;font:italic 500 clamp(12px,1.05vw,15px)/1.1 var(--italic)}
 .hero__title{position:relative;z-index:2;display:flex;justify-content:center;gap:.24em;margin-top:clamp(12px,1.4vw,24px);font-size:clamp(46px,7.1vw,150px);line-height:.84;white-space:nowrap;color:var(--wine)}
 .hero__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(20px,3vw,40px);padding-top:clamp(18px,2.4vw,28px);border-top:1px solid var(--line)}
@@ -197,10 +200,10 @@ ul,ol{padding:0;list-style:none}
 .cover__cap{display:flex;align-items:baseline;gap:14px;padding:14px 4px 16px}
 .cover__no{font:400 13px/1 var(--sans);letter-spacing:.22em;color:var(--muted)}
 .cover__cap .script{font-size:clamp(30px,2.6vw,42px);line-height:1;color:var(--wine)}
-.cover__go{margin-left:auto;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--wine);opacity:.55;transition:opacity .3s,transform .3s var(--ease)}
+.cover__go{margin-left:auto;font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wine);opacity:.55;transition:opacity .3s,transform .3s var(--ease)}
 .cover--img:hover .cover__go{opacity:1;transform:translateX(4px)}
 .case__links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
-.lnk{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--wine);border-bottom:1px solid currentColor;padding-bottom:6px;transition:color .3s}
+.lnk{font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wine);border-bottom:1px solid currentColor;padding-bottom:6px;transition:color .3s}
 .lnk span{display:inline-block;transition:transform .3s var(--ease)}
 .lnk:hover{color:var(--wine-lt)}.lnk:hover span{transform:translate(2px,-2px)}
 @media (prefers-reduced-motion:reduce){.cover__pic img,.cover--img{transition:none}}
@@ -339,7 +342,7 @@ ul,ol{padding:0;list-style:none}
 .stage__list li:first-child{padding-top:0;border-top:0}
 .stage__list li::before{content:"→";position:absolute;top:14px;left:0;color:var(--sand)}
 .stage__list li:first-child::before{top:0}
-.stage__list b{display:block;margin-bottom:4px;font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+.stage__list b{display:block;margin-bottom:4px;font:500 13px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
 .stage--now{position:relative;border-bottom:0}
 .stage--now::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);z-index:-1;background:var(--wine)}
 .stage--now .stage__n,.stage--now .stage__k{color:var(--rose)}
@@ -375,7 +378,7 @@ ul,ol{padding:0;list-style:none}
 .contact__s{position:relative;z-index:1;margin:0 0 -.26em .06em;font-size:clamp(44px,5.4vw,90px);color:var(--rose);transform:rotate(-5deg);transform-origin:left bottom}
 .contact__t{font-size:clamp(76px,13vw,224px);line-height:.84}
 .contact__lead{max-width:25em;margin-top:18px;font-size:clamp(17px,1.4vw,20px);color:rgba(241,236,228,.9)}
-.contact__status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 14px;border:1px solid rgba(216,185,174,.45);border-radius:999px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.contact__status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 14px;border:1px solid rgba(216,185,174,.45);border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
 .contact__status i{width:8px;height:8px;border-radius:50%;background:#7FD48B;box-shadow:0 0 0 0 rgba(127,212,139,.6);animation:live 2s infinite}
 @keyframes live{70%{box-shadow:0 0 0 8px rgba(127,212,139,0)}100%{box-shadow:0 0 0 0 rgba(127,212,139,0)}}
 .contact__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -395,7 +398,7 @@ ul,ol{padding:0;list-style:none}
 .contact__list .label{width:100%;color:var(--sand)}
 .contact__list a{font:italic 500 clamp(24px,2.6vw,38px)/1.15 var(--italic);overflow-wrap:anywhere;border-bottom:1px solid transparent;transition:border-color .3s}
 .contact__list a:hover{border-color:currentColor}
-.copy{padding:8px 14px;border:1px solid var(--line-lt);border-radius:999px;font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
+.copy{padding:8px 14px;border:1px solid var(--line-lt);border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
 .copy:hover{background:var(--cream);color:var(--wine)}
 .ftr{position:relative;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:calc(var(--r) * -1);padding:calc(var(--r) + 28px) var(--pad) 28px;border-radius:var(--r) var(--r) 0 0;background:var(--ink);color:rgba(241,236,228,.7)}
 .ftr .logo{color:var(--cream)}
@@ -406,7 +409,7 @@ ul,ol{padding:0;list-style:none}
 .js .rv.in{opacity:1;transform:none}
 
 /* ===== Адаптив ===== */
-@media (max-width:1080px){.nav{display:none}.burger{display:block}}
+@media (max-width:1240px){.nav{display:none}.burger{display:block}}
 @media (max-width:900px){
   .case,.pane__grid,.about__grid,.stage,.svc-grid,.contact__grid{grid-template-columns:1fr}
   .case:nth-child(even) .cover{order:0}
@@ -526,7 +529,7 @@ ul,ol{padding:0;list-style:none}
 <section class="hero" id="home">
   <div class="hero__top label">
     <span>Алина Рысмендиева · Бишкек</span>
-    <span class="status"><i aria-hidden="true"></i>Открыта к работе · Junior+ / Middle</span>
+    <span class="status"><i aria-hidden="true"></i>Открыта к работе · Бишкек или удалённо</span>
   </div>
 
   <div class="collage">
@@ -542,7 +545,7 @@ ul,ol{padding:0;list-style:none}
         <a href="#services">Прототипы</a>
       </nav>
       <div class="ph-wrap">
-        <figure class="ph ph--right rv" style="--d:.24s"><img src="assets/about_tunnel.jpg" alt=""></figure>
+        <figure class="ph ph--right ph--app rv" style="--d:.24s"><picture><source media="(max-width:720px)" srcset="cases/healthy-back-proto/b1.webp"><img src="assets/hero/hb-home.webp" alt="Экран приложения Healthy Back: главная с тренировкой дня" width="750" height="500"></picture></figure>
         <a class="badge badge--win" href="https://economist.kg/novosti/2023/10/24/tri-stratapa-prietienduiut-na-inviestitsii-do-10-tysiach-ot-accelerate-prosperity/" target="_blank" rel="noopener"><b>Один из трёх</b> <span>победителей Prosperity Cup</span> <small>из 71 команды</small></a>
       </div>
     </div>
@@ -551,7 +554,7 @@ ul,ol{padding:0;list-style:none}
   <h1 class="hero__title display" aria-label="Продуктовый дизайнер (UX/UI)"><span>Продуктовый</span><span>дизайнер</span></h1>
 
   <div class="hero__bottom">
-    <p class="hero__lead">— Исследую, проектирую, проверяю на людях и сама запускаю сайты. EdTech, Health&nbsp;Tech и&nbsp;Fintech</p>
+    <p class="hero__lead">— Исследую, проектирую и проверяю интерфейсы на людях. EdTech и Health&nbsp;Tech</p>
     <nav class="hero__tags hero__tags--m label" aria-label="Навыки">
       <a href="#services">UX-исследования</a>
       <a href="#services">UI-дизайн</a>
@@ -585,11 +588,11 @@ ul,ol{padding:0;list-style:none}
           <p class="case__meta label"><span>01 / 04</span><span>сен 2023 — н. в.</span><span>Мобильное приложение</span><span>Health tech</span></p>
           <h3 class="case__t display">Healthy Back</h3>
           <p class="case__role"><b>Роль.</b> Сооснователь и продуктовый дизайнер: исследование, продукт, UX/UI.</p>
-          <p class="case__res"><b>Результат.</b> <a href="https://economist.kg/novosti/2023/10/24/tri-stratapa-prietienduiut-na-inviestitsii-do-10-tysiach-ot-accelerate-prosperity/" target="_blank" rel="noopener">Один из трёх победителей Prosperity Cup Kyrgyzstan 2023</a> (команда выступала как «Йога дом Атма»). MVP на Flutter собран, к пользователям не выпускался.</p>
+          <p class="case__res"><b>Результат.</b> <a href="https://economist.kg/novosti/2023/10/24/tri-stratapa-prietienduiut-na-inviestitsii-do-10-tysiach-ot-accelerate-prosperity/" target="_blank" rel="noopener">Один из трёх победителей Prosperity Cup Kyrgyzstan 2023</a> (команда выступала как «Йога дом Атма»). MVP собран, готовится к запуску.</p>
           <ul class="chain">
             <li><span class="label">Проблема</span><p>7 из 10 участников теста прототипа споткнулись на регистрации</p></li>
             <li><span class="label">Решение</span><p>В концепте — вход по номеру телефона и коду из SMS</p></li>
-            <li><span class="label">Результат</span><p>Экран с кодом 5 женщин 40+ оценили на 3,8 из 5; повторно не тестировали</p></li>
+            <li><span class="label">Результат</span><p>Сместила фокус на женщин 40+: высокая готовность платить у 8 из 10 клиентов студии</p></li>
           </ul>
           <div class="case__links">
             <a class="btn btn--ghost" href="cases/healthy-back.html">Открыть кейс <span aria-hidden="true">→</span></a>
@@ -737,7 +740,7 @@ ul,ol{padding:0;list-style:none}
       <p class="about__kicker label">Бишкек • удалённо</p>
       <h3 class="about__t display">Из архитектуры — в&nbsp;продуктовый дизайн</h3>
       <p class="about__what"><span class="label">Чем занимаюсь</span> <span>UX • UI • исследования • вёрстка</span></p>
-      <p class="about__p">Архитектор по образованию (КРСУ): проектировала здания, интерьеры и системы хранения, где каждый сантиметр подчинён удобству человека. В 2022 перенесла этот подход в цифровые продукты: стажировка продуктовым дизайнером в WeDevX — онлайн-школе программирования из Чикаго (среди инвесторов — Antler), затем стала сооснователем Healthy Back (<a href="https://economist.kg/novosti/2023/10/24/tri-stratapa-prietienduiut-na-inviestitsii-do-10-tysiach-ot-accelerate-prosperity/" target="_blank" rel="noopener">один из трёх победителей Prosperity Cup Kyrgyzstan 2023</a>). В 2026 сделала и запустила сайт тренера по пилатесу — от исследования до вёрстки. Ищу команду в EdTech, Health Tech или Fintech — в компании или стартапе из Кыргызстана, где смогу расти как продуктовый дизайнер.</p>
+      <p class="about__p">Архитектор по образованию (КРСУ): проектировала здания, интерьеры и системы хранения, где каждый сантиметр подчинён удобству человека. В 2022 перенесла этот подход в цифровые продукты: стажировка продуктовым дизайнером в WeDevX — онлайн-школе программирования из Чикаго (среди инвесторов — Antler), затем стала сооснователем Healthy Back (<a href="https://economist.kg/novosti/2023/10/24/tri-stratapa-prietienduiut-na-inviestitsii-do-10-tysiach-ot-accelerate-prosperity/" target="_blank" rel="noopener">один из трёх победителей Prosperity Cup Kyrgyzstan 2023</a>). В 2026 сделала и запустила сайт тренера по пилатесу — от исследования до вёрстки. Ищу команду в EdTech, Health Tech или Fintech, где смогу расти как продуктовый дизайнер.</p>
       <blockquote class="about__rec"><q>Я ценю её инициативность, структурное мышление и подход, построенный вокруг пользователя, и с радостью рекомендую её любой команде, которой нужен талантливый продуктовый дизайнер.</q><p>Аскар Мусакунов, сооснователь WeDevX, мой непосредственный руководитель · <a href="cases/wedevx.html#rec">рекомендация целиком</a></p></blockquote>
       <div class="about__btns">
         <a class="btn" href="#contacts" data-smile>Написать мне <span aria-hidden="true">→</span></a>
@@ -813,7 +816,7 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <header class="services__head">
       <h2 class="services__t display" id="services-t">Что умею</h2>
-      <p class="services__sub">Продуктовый дизайн (UX/UI). Ищу позицию Junior+ или Middle в EdTech, Health Tech и Fintech, в компаниях и стартапах Кыргызстана — в офисе в Бишкеке или удалённо.</p>
+      <p class="services__sub">Продуктовый дизайн (UX/UI). Ищу работу в EdTech, Health Tech и Fintech — в офисе в Бишкеке или удалённо.</p>
       <ul class="chips"><li>Figma</li><li>Adobe Photoshop</li><li>Прототипирование</li><li>Опросы и интервью</li><li>Юзабилити-тесты</li><li>CJM</li><li>Веб-интерфейсы</li><li>Графический дизайн</li><li>HTML/CSS-вёрстка</li><li>Русский</li><li>Английский B2</li><li>Турецкий разговорный</li><li>Кыргызский родной</li></ul>
     </header>
 
